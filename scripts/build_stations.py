@@ -105,7 +105,10 @@ def build_dataset():
     if len(selected) < TOP_N:
         print(f"警告：候选池不够，只生成了 {len(selected)} 家，考虑把 CANDIDATE_POOL 调大。")
 
-    random.shuffle(selected)
+    # Deterministic ordering: a reshuffle on every build churns the ranking for
+    # no readership benefit and makes the page unstable for crawlers.
+    seed = str(raw.get("updatedDate") or raw.get("sourceUpdatedDate") or "static")
+    random.Random(seed).shuffle(selected)
 
     out = []
     for idx, site in enumerate(selected):
@@ -201,13 +204,13 @@ PAGE_TEMPLATE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI API 中转站推荐榜 Top {count}（{date} 更新）| AI中转站推荐</title>
-<meta name="description" content="收录 {count} 家 AI API 中转站，按模型覆盖数、在线率、延迟、用户评分整理，含支付方式与退款/发票信息，方便挑选前先做对比。">
+<title>AI API 中转站推荐榜 Top {count}：在线率、延迟与退款发票对比（{date}）</title>
+<meta name="description" content="收录 {count} 家 AI API 中转站（GPT、Claude、Gemini、Codex、DeepSeek 等），按模型覆盖、在线率、延迟、用户评分整理，逐家列出支付方式、退款与发票政策，适合挑选前先做对比。">
 <link rel="canonical" href="{site_url}/stations/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AI API 中转站推荐榜 Top {count}">
-<meta property="og:description" content="收录 {count} 家 AI API 中转站，按模型覆盖数、在线率、延迟、用户评分整理，方便对比挑选。">
+<meta property="og:description" content="收录 {count} 家 AI API 中转站，按模型覆盖、在线率、延迟、用户评分整理，含支付方式与退款发票政策。">
 <meta property="og:url" content="{site_url}/stations/">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
@@ -228,7 +231,7 @@ var _hmt = _hmt || [];
   <div class="container">
     <a class="brand" href="/">
       <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#eef1ec"/><path d="M16 40 L28 22 L36 34 L48 18" stroke="#2f6b3a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="18" r="4" fill="#2f6b3a"/></svg>
-      AI中转站推荐
+      中转站科普
     </a>
     <nav class="main-nav">
       <a href="/">科普与避坑指南</a>
@@ -240,7 +243,7 @@ var _hmt = _hmt || [];
 
 <main>
   <div class="container">
-    <h1 style="margin-top:32px;">AI API 中转站推荐榜（Top {count}）</h1>
+    <h1 style="margin-top:32px;">AI API 中转站推荐榜（Top {count}）：在线率、延迟与退款发票对比</h1>
     <p style="color:var(--text-muted);max-width:720px;">按模型覆盖、在线率、延迟和用户评分整理的中转站列表，数据每次更新时间见下方说明。点进任何一家之前，建议先看首页的<a href="/#checklist">《怎么判断一个中转站靠不靠谱》</a>，再小额测试。</p>
 
     <div class="disclaimer">
@@ -261,7 +264,7 @@ var _hmt = _hmt || [];
 
 <footer class="site-footer">
   <div class="container">
-    <span>&copy; {year} AI中转站推荐</span>
+    <span>&copy; {year} 中转站科普</span>
     <span><a href="/">返回首页</a></span>
   </div>
 </footer>
