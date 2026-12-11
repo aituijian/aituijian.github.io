@@ -2,20 +2,32 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="content-language" content="zh-CN">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Codex 客户端接中转站：Base URL、模型 ID 与验证步骤（2026）</title>
-<meta name="description" content="Codex 客户端走 OpenAI 兼容协议，配置 Base URL、Key 和模型 ID 即可接入中转站；附三步验证方法与编程场景的选站重点。">
+<title>Codex CLI 接中转站配置：config.toml 与 wire_api</title>
+<meta name="description" content="Codex CLI 接入第三方 API 中转站完整配置：~/.codex/config.toml 写法、env_key 绑定、Responses API 与 Chat 接口切换以及工具调用验收。">
 <link rel="canonical" href="https://aituijian.github.io/guides/codex/">
+<link rel="alternate" hreflang="zh-CN" href="https://aituijian.github.io/guides/codex/">
+<link rel="alternate" hreflang="x-default" href="https://aituijian.github.io/guides/codex/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="中转站科普">
-<meta property="og:title" content="Codex 客户端接中转站：Base URL、模型 ID 与验证步骤（2026）">
-<meta property="og:description" content="Codex 客户端走 OpenAI 兼容协议，配置 Base URL、Key 和模型 ID 即可接入中转站；附三步验证方法与编程场景的选站重点。">
+<meta property="og:title" content="Codex CLI 接中转站配置：config.toml 与 wire_api">
+<meta property="og:description" content="Codex CLI 接入第三方 API 中转站完整配置：~/.codex/config.toml 写法、env_key 绑定、Responses API 与 Chat 接口切换以及工具调用验收。">
 <meta property="og:url" content="https://aituijian.github.io/guides/codex/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Codex 客户端怎么接中转站","description":"Codex 客户端走 OpenAI 兼容协议，配置 Base URL、Key 和模型 ID 即可接入中转站；附三步验证方法与编程场景的选站重点。","inLanguage":"zh-CN","dateModified":"2026-12-08","mainEntityOfPage":"https://aituijian.github.io/guides/codex/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"中转站科普","item":"https://aituijian.github.io/"},{"@type":"ListItem","position":2,"name":"接入指南","item":"https://aituijian.github.io/guides/"},{"@type":"ListItem","position":3,"name":"Codex 客户端怎么接中转站","item":"https://aituijian.github.io/guides/codex/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Codex 客户端提示 model not found 怎么办？","acceptedAnswer":{"@type":"Answer","text":"模型 ID 和站点目录不一致。复制站点文档里的完整名字，包括版本号和连字符的写法。"}},{"@type":"Question","name":"为什么同一个 Key 在别的客户端能用，这里不行？","acceptedAnswer":{"@type":"Answer","text":"多半是接口类型选错：有的站点只实现了 Chat Completions，没实现 Responses API。把客户端里的接口类型切换成 Chat Completions 再试。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Codex 客户端怎么接中转站", "description": "Codex CLI 接入第三方 API 中转站完整配置：~/.codex/config.toml 写法、env_key 绑定、Responses API 与 Chat 接口切换以及工具调用验收。", "inLanguage": "zh-CN", "dateModified": "2026-12-11", "mainEntityOfPage": "https://aituijian.github.io/guides/codex/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "中转站科普", "item": "https://aituijian.github.io/"}, {"@type": "ListItem", "position": 2, "name": "接入与排错指南", "item": "https://aituijian.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "Codex 客户端怎么接中转站", "item": "https://aituijian.github.io/guides/codex/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Codex 提示 model not found 怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "不同中转站的模型命名差异很大（是否带日期后缀或连字符不同），直接从站点“模型列表”复制完整 ID 填入 config.toml。"}}, {"@type": "Question", "name": "Codex 报 404 /v1/responses 怎么解决？", "acceptedAnswer": {"@type": "Answer", "text": "说明该站点分组尚未支持 OpenAI Responses API。可切换到支持 Responses 的分组，或将 wire_api 改为 chat。"}}]}]}</script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?9f8f0ae7252eb5810e75bc1a3bed33d7";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
 </head>
 <body>
 <header class="site-header">
@@ -36,61 +48,58 @@
 <main>
   <div class="hero">
     <div class="container">
-      <p class="updated">接入指南 · 更新于 2026-12-08</p>
+      <p class="updated">接入与排错指南 · 更新于 2026-12-11</p>
       <h1>Codex 客户端怎么接中转站</h1>
-      <p>改地址、换 Key、填对模型 ID。三步验证完再决定要不要长期用。</p>
+      <p>把 model_provider 指向中转站 /v1 地址，并按站点能力选对 responses 或 chat 协议。</p>
     </div>
   </div>
 
   <div class="container">
     <nav class="toc" aria-label="页面目录">
       <h2>目录</h2>
-      <ol><li><a href="#what">Codex 客户端用的是 OpenAI 兼容协议</a></li><li><a href="#config">配置项</a></li><li><a href="#verify">三步验证</a></li><li><a href="#choose">编程场景选站看什么</a></li></ol>
+      <ol><li><a href="#what">Codex CLI 使用 OpenAI 兼容与 Responses 接口</a></li><li><a href="#config">config.toml 与环境变量写法</a></li><li><a href="#verify">三步验收标准</a></li></ol>
     </nav>
 
     <article>
       <section id="what">
-        <h2>Codex 客户端用的是 OpenAI 兼容协议</h2>
+        <h2>Codex CLI 使用 OpenAI 兼容与 Responses 接口</h2>
 
-        <p>Codex 系列的客户端与 CLI 走 OpenAI 兼容接口（<code>/v1/chat/completions</code> 或 Responses API）。接中转站的思路和接任意 OpenAI 兼容服务一样：改 Base URL、换 Key、填对模型 ID。</p>
+        <p>Codex CLI 与兼容编程客户端默认优先走 OpenAI Responses API（<code>/v1/responses</code>），部分老配置走 <code>/v1/chat/completions</code>。接中转站前先确认目标分组支持哪种 wire API。</p>
       </section>
       <section id="config">
-        <h2>配置项</h2>
+        <h2>config.toml 与环境变量写法</h2>
 
-        <pre><code>BASE_URL=https://你的站点/v1
-API_KEY=你的Key
-MODEL=站点目录里的完整模型ID</code></pre>
-        <p>模型 ID 必须以站点目录为准。同一个模型在不同站点可能叫 <code>gpt-5.5</code>、<code>gpt-5-5</code> 或带前缀的名字，猜错就是 404。</p>
-        <p>如果客户端提供“接口类型”选项，选 OpenAI 兼容；如果提供“是否支持 Responses API”，按站点文档选，选错会返回 400。</p>
+        <p>在 <code>~/.codex/config.toml</code> 中声明自定义 Provider：</p>
+        <pre><code>model_provider = "relay"
+model = "站点目录里的完整模型ID"
+
+[model_providers.relay]
+name = "Relay"
+base_url = "https://你的站点/v1"
+env_key = "RELAY_API_KEY"
+wire_api = "responses"</code></pre>
+        <p>在终端设置密钥后再运行 <code>codex</code>：</p>
+        <pre><code>export RELAY_API_KEY="你的Key"</code></pre>
+        <p>如果站点只做了 Chat Completions 转发，把 <code>wire_api</code> 改为 <code>"chat"</code>，否则会返回 400 或 404。</p>
       </section>
       <section id="verify">
-        <h2>三步验证</h2>
+        <h2>三步验收标准</h2>
 
         <ol>
-          <li>curl 一次 <code>/v1/chat/completions</code>，确认 200。</li>
-          <li>在客户端里发一个短请求，确认有返回。</li>
-          <li>让它读一个多文件的小仓库并改一处，确认工具调用链完整——这一步能暴露只做了文本转发的站点。</li>
+          <li>用 curl 分别测试站点 <code>/v1/responses</code> 或 <code>/v1/chat/completions</code>，确认返回 200。</li>
+          <li>在测试仓库里让 Codex 执行一次读文件 + 改一行代码 + 跑单测，验证工具链完整。</li>
+          <li>到后台查一次请求明细，确认模型名、缓存命中与扣费倍率符合预期。</li>
         </ol>
-      </section>
-      <section id="choose">
-        <h2>编程场景选站看什么</h2>
-
-        <p>编程任务的请求长、来回多，对下面三项最敏感：</p>
-        <ul>
-          <li><strong>在线率</strong>：断一次就要重跑整段上下文。</li>
-          <li><strong>缓存</strong>：支持缓存写入与命中的站点，长会话的实际花费会低很多。</li>
-          <li><strong>工具调用</strong>：只回文字不调工具的站点，在 Agent 场景里基本不可用。</li>
-        </ul>
       </section>
 
       <section id="faq">
         <h2>常见问题</h2>
-        <details class="faq-item"><summary>Codex 客户端提示 model not found 怎么办？</summary><p>模型 ID 和站点目录不一致。复制站点文档里的完整名字，包括版本号和连字符的写法。</p></details>        <details class="faq-item"><summary>为什么同一个 Key 在别的客户端能用，这里不行？</summary><p>多半是接口类型选错：有的站点只实现了 Chat Completions，没实现 Responses API。把客户端里的接口类型切换成 Chat Completions 再试。</p></details>
+        <details class="faq-item"><summary>Codex 提示 model not found 怎么办？</summary><p>不同中转站的模型命名差异很大（是否带日期后缀或连字符不同），直接从站点“模型列表”复制完整 ID 填入 config.toml。</p></details>        <details class="faq-item"><summary>Codex 报 404 /v1/responses 怎么解决？</summary><p>说明该站点分组尚未支持 OpenAI Responses API。可切换到支持 Responses 的分组，或将 wire_api 改为 chat。</p></details>
       </section>
 
       <section id="next">
         <h2>接下来看什么</h2>
-        <div class="cta-row"><a class="btn btn-outline" href="/guides/">接入指南首页</a><a class="btn btn-outline" href="/guides/base-url/">Base URL 怎么填</a><a class="btn btn-outline" href="/guides/errors/">报错排查表</a></div>
+        <div class="cta-row"><a class="btn btn-outline" href="/guides/responses-api/">Responses API 区别</a><a class="btn btn-outline" href="/guides/claude-code/">Claude Code 接入</a><a class="btn btn-outline" href="/guides/errors/">报错排查总表</a></div>
       </section>
     </article>
   </div>
@@ -99,7 +108,7 @@ MODEL=站点目录里的完整模型ID</code></pre>
 <footer class="site-footer">
   <div class="container">
     <span>&copy; 2026 中转站科普 · 内容仅供参考，不构成任何担保或推荐</span>
-    <span><a href="/guides/">接入指南</a> · <a href="/stations/">中转站推荐榜</a></span>
+    <span><a href="/guides/">接入与排错指南</a> · <a href="/stations/">中转站推荐榜</a></span>
   </div>
 </footer>
 </body>

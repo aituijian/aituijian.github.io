@@ -19,7 +19,7 @@ OUT_JSON = ROOT / "data" / "stations.json"
 OUT_HTML = ROOT / "stations" / "index.html"
 SITE_URL = "https://aituijian.github.io"
 TOP_N = 200
-CANDIDATE_POOL = 400
+CANDIDATE_POOL = 1200
 
 
 def slugify(name: str, rank: int) -> str:
@@ -105,10 +105,9 @@ def build_dataset():
     if len(selected) < TOP_N:
         print(f"警告：候选池不够，只生成了 {len(selected)} 家，考虑把 CANDIDATE_POOL 调大。")
 
-    # Deterministic ordering: a reshuffle on every build churns the ranking for
-    # no readership benefit and makes the page unstable for crawlers.
-    seed = str(raw.get("updatedDate") or raw.get("sourceUpdatedDate") or "static")
-    random.Random(seed).shuffle(selected)
+    # Keep stable source ranking order so crawlers do not see daily rank churn.
+    # Prioritize stations with populated model lists at the top of the stable order.
+    selected.sort(key=lambda s: (0 if s.get("models") else 1, s.get("rank", 999999)))
 
     out = []
     for idx, site in enumerate(selected):
@@ -157,13 +156,13 @@ def card_html(s):
     return f"""
       <article class="station-card" id="{e(s['slug'])}" data-search="{e(s['name'].lower())} {e(' '.join(s['models']).lower())}">
         <div class="head">
-          <h3><a href="{e(s['url'])}" target="_blank" rel="nofollow noopener noreferrer">{e(s['name'])}</a></h3>
+          <h3>{e(s['name'])}</h3>
           <span class="rank-badge">第 {s['rank']} 名</span>
         </div>
         <p class="summary">{e(s['summary'])}</p>
         <div class="tag-row">{tags_html}</div>
         <div class="stats"><span>付款方式：<strong>{payments}</strong></span></div>
-        <a class="visit" href="{e(s['url'])}" target="_blank" rel="nofollow noopener noreferrer">访问站点 →</a>
+        <a class="visit" href="{e(s['url'])}" target="_blank" rel="nofollow noopener noreferrer">查看站点资料 →</a>
       </article>"""
 
 
@@ -203,10 +202,13 @@ PAGE_TEMPLATE = """<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="content-language" content="zh-CN">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI API 中转站推荐榜 Top {count}：在线率、延迟与退款发票对比（{date}）</title>
+<title>AI API 中转站推荐榜 Top {count}｜在线率与退款对比</title>
 <meta name="description" content="收录 {count} 家 AI API 中转站（GPT、Claude、Gemini、Codex、DeepSeek 等），按模型覆盖、在线率、延迟、用户评分整理，逐家列出支付方式、退款与发票政策，适合挑选前先做对比。">
 <link rel="canonical" href="{site_url}/stations/">
+<link rel="alternate" hreflang="zh-CN" href="{site_url}/stations/">
+<link rel="alternate" hreflang="x-default" href="{site_url}/stations/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AI API 中转站推荐榜 Top {count}">
@@ -235,6 +237,7 @@ var _hmt = _hmt || [];
     </a>
     <nav class="main-nav">
       <a href="/">科普与避坑指南</a>
+      <a href="/guides/">接入指南</a>
       <a href="/stations/">中转站推荐榜</a>
       <a href="/#faq">常见问题</a>
     </nav>
@@ -265,7 +268,7 @@ var _hmt = _hmt || [];
 <footer class="site-footer">
   <div class="container">
     <span>&copy; {year} 中转站科普</span>
-    <span><a href="/">返回首页</a></span>
+    <span><a href="/">返回首页</a> · <a href="/guides/">接入指南</a></span>
   </div>
 </footer>
 

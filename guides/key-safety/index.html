@@ -2,20 +2,32 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="content-language" content="zh-CN">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>中转站密钥与额度管理：按项目发 Key、限额与泄露处理（2026）</title>
-<meta name="description" content="中转站 Key 怎么管：一个项目一把 Key、给测试 Key 设低额度、限制可用模型、泄露后先禁用再排查，以及为什么不要囤大额余额。">
+<title>中转站密钥与额度管理：分项目发 Key、限额与防泄露</title>
+<meta name="description" content="AI 中转站 API Key 安全规范：按项目/客户端拆分令牌、设置额度上限与模型白名单、泄露后 4 步急救，以及小额充值与备用线路习惯。">
 <link rel="canonical" href="https://aituijian.github.io/guides/key-safety/">
+<link rel="alternate" hreflang="zh-CN" href="https://aituijian.github.io/guides/key-safety/">
+<link rel="alternate" hreflang="x-default" href="https://aituijian.github.io/guides/key-safety/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="中转站科普">
-<meta property="og:title" content="中转站密钥与额度管理：按项目发 Key、限额与泄露处理（2026）">
-<meta property="og:description" content="中转站 Key 怎么管：一个项目一把 Key、给测试 Key 设低额度、限制可用模型、泄露后先禁用再排查，以及为什么不要囤大额余额。">
+<meta property="og:title" content="中转站密钥与额度管理：分项目发 Key、限额与防泄露">
+<meta property="og:description" content="AI 中转站 API Key 安全规范：按项目/客户端拆分令牌、设置额度上限与模型白名单、泄露后 4 步急救，以及小额充值与备用线路习惯。">
 <meta property="og:url" content="https://aituijian.github.io/guides/key-safety/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"中转站密钥与额度管理","description":"中转站 Key 怎么管：一个项目一把 Key、给测试 Key 设低额度、限制可用模型、泄露后先禁用再排查，以及为什么不要囤大额余额。","inLanguage":"zh-CN","dateModified":"2026-12-08","mainEntityOfPage":"https://aituijian.github.io/guides/key-safety/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"中转站科普","item":"https://aituijian.github.io/"},{"@type":"ListItem","position":2,"name":"接入指南","item":"https://aituijian.github.io/guides/"},{"@type":"ListItem","position":3,"name":"中转站密钥与额度管理","item":"https://aituijian.github.io/guides/key-safety/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"中转站会看到我的请求内容吗？","acceptedAnswer":{"@type":"Answer","text":"会。请求要经过站点网关再转发给上游，所以按“站点可能接触请求与响应内容”来评估。敏感数据先脱敏，关键业务优先官方 API。"}},{"@type":"Question","name":"余额能退吗？","acceptedAnswer":{"@type":"Answer","text":"各站规则不同，多数不支持随时提现。按近期用量充值，不囤大额余额，是最省心的做法。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "中转站密钥与额度管理", "description": "AI 中转站 API Key 安全规范：按项目/客户端拆分令牌、设置额度上限与模型白名单、泄露后 4 步急救，以及小额充值与备用线路习惯。", "inLanguage": "zh-CN", "dateModified": "2026-12-11", "mainEntityOfPage": "https://aituijian.github.io/guides/key-safety/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "中转站科普", "item": "https://aituijian.github.io/"}, {"@type": "ListItem", "position": 2, "name": "接入与排错指南", "item": "https://aituijian.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "中转站密钥与额度管理", "item": "https://aituijian.github.io/guides/key-safety/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "中转站会看到我的请求内容吗？", "acceptedAnswer": {"@type": "Answer", "text": "会。请求必须经过中转网关才能转发上游，因此涉及核心机密、客户隐私或合规要求的数据应先脱敏，或直接走官方企业 API。"}}, {"@type": "Question", "name": "余额一般能退吗？", "acceptedAnswer": {"@type": "Answer", "text": "各站规则差异很大，多数不支持随时提现。控制单次充值金额是最稳妥的资金安全策略。"}}]}]}</script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?9f8f0ae7252eb5810e75bc1a3bed33d7";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
 </head>
 <body>
 <header class="site-header">
@@ -36,59 +48,53 @@
 <main>
   <div class="hero">
     <div class="container">
-      <p class="updated">接入指南 · 更新于 2026-12-08</p>
+      <p class="updated">接入与排错指南 · 更新于 2026-12-11</p>
       <h1>中转站密钥与额度管理</h1>
-      <p>Key 泄露的代价是余额，管理的成本只是多建几把 Key。这几条能省掉大部分麻烦。</p>
+      <p>多建几把限额 Key 只要一分钟，却能省掉余额被刷空或泄露后的全部麻烦。</p>
     </div>
   </div>
 
   <div class="container">
     <nav class="toc" aria-label="页面目录">
       <h2>目录</h2>
-      <ol><li><a href="#scope">一个项目一把 Key</a></li><li><a href="#limit">把额度上限写进配置</a></li><li><a href="#leak">泄露之后先做什么</a></li><li><a href="#rotate">定期轮换不是形式</a></li></ol>
+      <ol><li><a href="#scope">一个项目 / 客户端一把 Key</a></li><li><a href="#limit">创建令牌时必开的三项限制</a></li><li><a href="#leak">发现 Key 泄露后 4 步急救</a></li></ol>
     </nav>
 
     <article>
       <section id="scope">
-        <h2>一个项目一把 Key</h2>
+        <h2>一个项目 / 客户端一把 Key</h2>
 
-        <p>中转站的 Key 通常可以绑定不同分组和额度。给每个项目单独发一把，好处是：某个项目被滥用时能立刻停掉，不用影响其他项目；用量账单也能分清是谁花的。</p>
+        <p>中转站后台通常支持创建多把令牌，并分别绑定不同分组、可用模型和额度。按用途拆分（例如 <code>claude-code</code>、<code>translate</code>、<code>prod-app</code>），好处是单点泄露能秒级止损，账单也能按项目核对。</p>
       </section>
       <section id="limit">
-        <h2>把额度上限写进配置</h2>
+        <h2>创建令牌时必开的三项限制</h2>
 
-        <p>大多数面板支持给单把 Key 设置额度上限、可用模型和过期时间。把这些打开，比事后查账单有用得多。</p>
         <ul>
-          <li>给测试用的 Key 设很低的额度，跑通再说。</li>
-          <li>生产用的 Key 限制可用模型范围，避免误调用昂贵模型。</li>
-          <li>临时给同事用的 Key 设过期时间。</li>
+          <li><strong>额度上限</strong>：测试 Key 设极低额度，插件 Key 设月预算上限，防止死循环刷空余额。</li>
+          <li><strong>可用模型白名单</strong>：给翻译或摘要任务锁定便宜模型，杜绝误调昂贵旗舰模型。</li>
+          <li><strong>过期时间</strong>：临时借给同事或 CI 测试的 Key 一律设短期有效期。</li>
         </ul>
       </section>
       <section id="leak">
-        <h2>泄露之后先做什么</h2>
+        <h2>发现 Key 泄露后 4 步急救</h2>
 
         <ol>
-          <li>立刻在站点后台禁用这把 Key，而不是先改代码——禁用是即时的。</li>
-          <li>查用量明细，看有没有异常模型或异常时段的调用。</li>
-          <li>重新生成新 Key，更新部署配置。</li>
-          <li>检查日志和截图里有没有留下完整 Key，清理掉。</li>
+          <li>立刻登录中转站后台<strong>禁用或删除该令牌</strong>（禁用立即生效，比改代码快）。</li>
+          <li>查调用日志，确认异常时段、来源与损失额度。</li>
+          <li>生成新 Key 并更新环境变量与部署密钥（不要提交进 Git 仓库）。</li>
+          <li>清理公开群截图、Issue、客户端导出日志中残留的明文请求头。</li>
         </ol>
-        <div class="callout"><strong>不要在公开群里贴完整报错</strong>：请求头里的 Authorization 会一起贴出去，等于公开密钥。</div>
-      </section>
-      <section id="rotate">
-        <h2>定期轮换不是形式</h2>
-
-        <p>把 Key 当成密码管理：换人、换机器、怀疑泄露时都换一次。轮换成本很低，泄露成本很高。</p>
+        <div class="callout"><strong>余额管理原则</strong>：按 1–2 周用量小额充值，不囤大额余额，并始终维护一条测试通过的备用线路。</div>
       </section>
 
       <section id="faq">
         <h2>常见问题</h2>
-        <details class="faq-item"><summary>中转站会看到我的请求内容吗？</summary><p>会。请求要经过站点网关再转发给上游，所以按“站点可能接触请求与响应内容”来评估。敏感数据先脱敏，关键业务优先官方 API。</p></details>        <details class="faq-item"><summary>余额能退吗？</summary><p>各站规则不同，多数不支持随时提现。按近期用量充值，不囤大额余额，是最省心的做法。</p></details>
+        <details class="faq-item"><summary>中转站会看到我的请求内容吗？</summary><p>会。请求必须经过中转网关才能转发上游，因此涉及核心机密、客户隐私或合规要求的数据应先脱敏，或直接走官方企业 API。</p></details>        <details class="faq-item"><summary>余额一般能退吗？</summary><p>各站规则差异很大，多数不支持随时提现。控制单次充值金额是最稳妥的资金安全策略。</p></details>
       </section>
 
       <section id="next">
         <h2>接下来看什么</h2>
-        <div class="cta-row"><a class="btn btn-outline" href="/guides/">接入指南首页</a><a class="btn btn-outline" href="/guides/errors/">报错排查表</a><a class="btn btn-outline" href="/stations/">中转站推荐榜</a></div>
+        <div class="cta-row"><a class="btn btn-outline" href="/guides/error-401/">401 排查</a><a class="btn btn-outline" href="/guides/errors/">报错排查总表</a><a class="btn btn-outline" href="/stations/">中转站推荐榜</a></div>
       </section>
     </article>
   </div>
@@ -97,7 +103,7 @@
 <footer class="site-footer">
   <div class="container">
     <span>&copy; 2026 中转站科普 · 内容仅供参考，不构成任何担保或推荐</span>
-    <span><a href="/guides/">接入指南</a> · <a href="/stations/">中转站推荐榜</a></span>
+    <span><a href="/guides/">接入与排错指南</a> · <a href="/stations/">中转站推荐榜</a></span>
   </div>
 </footer>
 </body>

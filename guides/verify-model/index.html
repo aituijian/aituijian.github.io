@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="content-language" content="zh-CN">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中转站怎么检测是否降智或套壳？5 个实测核验方法</title>
+<meta name="description" content="不要靠问“你是谁”检验模型真伪。用 5 个可复现方法核验 AI 中转站是否纯血：Tool Use 连续调用、长上下文回忆、缓存账单明细、响应字段与真实业务盲测。">
+<link rel="canonical" href="https://aituijian.github.io/guides/verify-model/">
+<link rel="alternate" hreflang="zh-CN" href="https://aituijian.github.io/guides/verify-model/">
+<link rel="alternate" hreflang="x-default" href="https://aituijian.github.io/guides/verify-model/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="中转站科普">
+<meta property="og:title" content="中转站怎么检测是否降智或套壳？5 个实测核验方法">
+<meta property="og:description" content="不要靠问“你是谁”检验模型真伪。用 5 个可复现方法核验 AI 中转站是否纯血：Tool Use 连续调用、长上下文回忆、缓存账单明细、响应字段与真实业务盲测。">
+<meta property="og:url" content="https://aituijian.github.io/guides/verify-model/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "怎么检测中转站是否降智或套壳", "description": "不要靠问“你是谁”检验模型真伪。用 5 个可复现方法核验 AI 中转站是否纯血：Tool Use 连续调用、长上下文回忆、缓存账单明细、响应字段与真实业务盲测。", "inLanguage": "zh-CN", "dateModified": "2026-12-11", "mainEntityOfPage": "https://aituijian.github.io/guides/verify-model/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "中转站科普", "item": "https://aituijian.github.io/"}, {"@type": "ListItem", "position": 2, "name": "接入与排错指南", "item": "https://aituijian.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "怎么检测中转站是否降智或套壳", "item": "https://aituijian.github.io/guides/verify-model/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "问模型“你的知识截止日期”或“你是哪个版本”有用吗？", "acceptedAnswer": {"@type": "Answer", "text": "参考意义很有限，因为可以通过系统提示词伪造。相比之下，工具调用稳定性、长上下文回忆和真实业务代码一次通过率更难造假。"}}, {"@type": "Question", "name": "为什么同一个中转站白天聪明、晚上感觉变笨了？", "acceptedAnswer": {"@type": "Answer", "text": "部分低价站点会在高峰期把流量自动降级路由到便宜的备用渠道或逆向池。建议白天与晚高峰各用同一套基准题测一次。"}}]}]}</script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?9f8f0ae7252eb5810e75bc1a3bed33d7";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#eef1ec"/><path d="M16 40 L28 22 L36 34 L48 18" stroke="#2f6b3a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="18" r="4" fill="#2f6b3a"/></svg>
+      中转站科普
+    </a>
+    <nav class="main-nav">
+      <a href="/#what-is">科普</a>
+      <a href="/guides/">接入指南</a>
+      <a href="/stations/">中转站推荐榜</a>
+      <a href="/#faq">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="container">
+      <p class="updated">接入与排错指南 · 更新于 2026-12-11</p>
+      <h1>怎么检测中转站是否降智或套壳</h1>
+      <p>模型身份可以靠提示词伪装，但工具调用稳定性、长上下文精度与缓存账单很难造假。</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <nav class="toc" aria-label="页面目录">
+      <h2>目录</h2>
+      <ol><li><a href="#why">别靠问“你是谁”检测模型</a></li><li><a href="#methods">5 个可复现的实测核验方法</a></li><li><a href="#red-flags">高风险信号清单</a></li></ol>
+    </nav>
+
+    <article>
+      <section id="why">
+        <h2>别靠问“你是谁”检测模型</h2>
+
+        <p>直接问模型“你是 Claude 还是 GPT”几乎没有参考价值——任何低配模型加一行 System Prompt 就能按指定身份自报家门。真正可靠的核验要测<strong>行为特征、接口能力与账单一致性</strong>。</p>
+      </section>
+      <section id="methods">
+        <h2>5 个可复现的实测核验方法</h2>
+
+        <ol>
+          <li><strong>多工具连续调用测试（Tool Use）</strong>：给客户端 2 个真实工具（读文件 + 修改代码）跑一次复杂重构。套壳或弱转译通道经常出现 JSON 参数断裂、乱编文件路径或退化成纯文本口头建议。</li>
+          <li><strong>长上下文“大海捞针”复核</strong>：把一份 3 万～5 万 Token 的代码或文档发给模型，在末尾追问中段某一行具体配置。窗口被截断或偷换小模型的线路会明显答非所问或直接丢失前文细节。</li>
+          <li><strong>查看 Prompt Caching 账单明细</strong>：连续两轮发送相同长前缀后，到中转站后台看日志里是否有 <code>cache_creation</code> / <code>cache_read</code> 字段及对应折扣。正规高缓存通道二次请求费用会断崖下降；频繁掉号池或假透传线路缓存命中率极低。</li>
+          <li><strong>对比官方响应字段与 <code>model</code> 返回值</strong>：用 <code>curl -i</code> 观察返回 JSON 中的 <code>model</code> 字段、<code>usage</code> 统计（是否包含 <code>reasoning_tokens</code> / <code>cached_tokens</code>）以及流式首字延迟特征。</li>
+          <li><strong>固定基准题盲测对比</strong>：准备 3 道你自己业务里最难的真实题（如复杂 SQL 排错、边界条件单测、跨文件重构），分别在官方渠道与目标中转站各跑一次，直接对比一次通过率与返工次数。</li>
+        </ol>
+      </section>
+      <section id="red-flags">
+        <h2>高风险信号清单</h2>
+
+        <div class="callout danger"><strong>出现以下任意两条，建议立刻止损换站：</strong>后台查不到单次 Token 明细；价格长期远低于合理成本线且频繁要求大额预充；回复里夹带无关固定系统提示词痕迹；复杂代码能力比官网明显滑坡。</div>
+      </section>
+
+      <section id="faq">
+        <h2>常见问题</h2>
+        <details class="faq-item"><summary>问模型“你的知识截止日期”或“你是哪个版本”有用吗？</summary><p>参考意义很有限，因为可以通过系统提示词伪造。相比之下，工具调用稳定性、长上下文回忆和真实业务代码一次通过率更难造假。</p></details>        <details class="faq-item"><summary>为什么同一个中转站白天聪明、晚上感觉变笨了？</summary><p>部分低价站点会在高峰期把流量自动降级路由到便宜的备用渠道或逆向池。建议白天与晚高峰各用同一套基准题测一次。</p></details>
+      </section>
+
+      <section id="next">
+        <h2>接下来看什么</h2>
+        <div class="cta-row"><a class="btn btn-outline" href="/#checklist">五条选站标准</a><a class="btn btn-outline" href="/guides/claude-code/">Claude Code 验收</a><a class="btn btn-outline" href="/stations/">中转站推荐榜</a></div>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>&copy; 2026 中转站科普 · 内容仅供参考，不构成任何担保或推荐</span>
+    <span><a href="/guides/">接入与排错指南</a> · <a href="/stations/">中转站推荐榜</a></span>
+  </div>
+</footer>
+</body>
+</html>

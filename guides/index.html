@@ -2,20 +2,32 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="content-language" content="zh-CN">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 中转站接入指南：Base URL、密钥与报错排查（2026）</title>
-<meta name="description" content="把中转站接进 Claude Code、Codex、Cursor 或自己的脚本：三样必备信息、一条 curl 验证命令、Base URL 的正确写法，以及 401/404/429 的排查顺序。">
+<title>AI 中转站接入与排错指南｜17 篇工具配置与报错手册</title>
+<meta name="description" content="把 AI API 中转站接入 Claude Code、Codex、Cursor、Cline、OpenCode、Cherry Studio、Chatbox 与沉浸式翻译，附 401/404/429/529 报错排查和防降智核验方法。">
 <link rel="canonical" href="https://aituijian.github.io/guides/">
+<link rel="alternate" hreflang="zh-CN" href="https://aituijian.github.io/guides/">
+<link rel="alternate" hreflang="x-default" href="https://aituijian.github.io/guides/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="中转站科普">
-<meta property="og:title" content="AI 中转站接入指南：Base URL、密钥与报错排查（2026）">
-<meta property="og:description" content="把中转站接进 Claude Code、Codex、Cursor 或自己的脚本：三样必备信息、一条 curl 验证命令、Base URL 的正确写法，以及 401/404/429 的排查顺序。">
+<meta property="og:title" content="AI 中转站接入与排错指南｜17 篇工具配置与报错手册">
+<meta property="og:description" content="把 AI API 中转站接入 Claude Code、Codex、Cursor、Cline、OpenCode、Cherry Studio、Chatbox 与沉浸式翻译，附 401/404/429/529 报错排查和防降智核验方法。">
 <meta property="og:url" content="https://aituijian.github.io/guides/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"AI 中转站接入指南","description":"把中转站接进 Claude Code、Codex、Cursor 或自己的脚本：三样必备信息、一条 curl 验证命令、Base URL 的正确写法，以及 401/404/429 的排查顺序。","inLanguage":"zh-CN","dateModified":"2026-12-08","mainEntityOfPage":"https://aituijian.github.io/guides/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"中转站科普","item":"https://aituijian.github.io/"},{"@type":"ListItem","position":2,"name":"接入指南","item":"https://aituijian.github.io/guides/"},{"@type":"ListItem","position":3,"name":"AI 中转站接入指南","item":"https://aituijian.github.io/guides/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么同样的站点，别人能用我不能用？","acceptedAnswer":{"@type":"Answer","text":"先确认三件事：你的 Key 是否绑定了可用分组、模型 ID 是否和你填的完全一致、你的网络是否能访问站点域名。客户端版本过旧也可能导致请求格式不兼容。"}},{"@type":"Question","name":"中转站的 Base URL 需要结尾加斜杠吗？","acceptedAnswer":{"@type":"Answer","text":"大多数客户端会自己拼接路径，结尾多一个斜杠就可能变成双斜杠导致 404。以站点文档给的写法为准，不要自己补。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "AI 中转站接入与排错指南", "description": "把 AI API 中转站接入 Claude Code、Codex、Cursor、Cline、OpenCode、Cherry Studio、Chatbox 与沉浸式翻译，附 401/404/429/529 报错排查和防降智核验方法。", "inLanguage": "zh-CN", "dateModified": "2026-12-11", "mainEntityOfPage": "https://aituijian.github.io/guides/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "中转站科普", "item": "https://aituijian.github.io/"}, {"@type": "ListItem", "position": 2, "name": "接入与排错指南", "item": "https://aituijian.github.io/guides/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么同样的站点，别人能用我不能用？", "acceptedAnswer": {"@type": "Answer", "text": "先确认三件事：你的 Key 是否绑定了可用分组、模型 ID 是否和你填的完全一致、本地网络或代理是否拦截了该域名。客户端版本过旧也可能导致请求字段不兼容。"}}, {"@type": "Question", "name": "中转站的 Base URL 需要结尾加斜杠吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。大多数客户端会自己拼接路径，结尾多一个斜杠容易变成双斜杠导致 404，严格按站点文档示例填写即可。"}}]}]}</script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?9f8f0ae7252eb5810e75bc1a3bed33d7";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
 </head>
 <body>
 <header class="site-header">
@@ -36,29 +48,29 @@
 <main>
   <div class="hero">
     <div class="container">
-      <p class="updated">接入指南 · 更新于 2026-12-08</p>
-      <h1>AI 中转站接入指南</h1>
-      <p>接不上的原因通常只有三种：地址写错、密钥无效、模型 ID 不对。这几页按这个顺序把每种情况拆开讲清楚，你照着排查就行。</p>
+      <p class="updated">接入与排错指南 · 更新于 2026-12-11</p>
+      <h1>AI 中转站接入与排错指南</h1>
+      <p>整理 8 类热门客户端的实操配置与 9 篇高频报错排查手册。每一篇都只写可复制验证的字段、命令和排查顺序。</p>
     </div>
   </div>
 
   <div class="container">
     <nav class="toc" aria-label="页面目录">
       <h2>目录</h2>
-      <ol><li><a href="#three-things">接一个中转站，只需要三样东西</a></li><li><a href="#verify">先用一条命令确认能通</a></li><li><a href="#which-guide">按你遇到的问题选下一篇</a></li></ol>
+      <ol><li><a href="#three-things">接一个中转站，只需要三样东西</a></li><li><a href="#verify">先用一条命令确认能通</a></li><li><a href="#clients">一、按客户端与编程工具查接入教程（8 篇）</a></li><li><a href="#errors-list">二、按报错状态码与防坑核验排查（9 篇）</a></li></ol>
     </nav>
 
     <article>
       <section id="three-things">
         <h2>接一个中转站，只需要三样东西</h2>
 
-        <p>不管是 Claude Code、Cursor、Cherry Studio 还是自己写的脚本，接入中转站都围绕三样东西：</p>
+        <p>不管是 Claude Code、Cursor、Cline、Cherry Studio 还是自己写的脚本，接入中转站都围绕三样东西：</p>
         <ol>
-          <li><strong>Base URL</strong>：站点提供的接口地址，通常形如 <code>https://站点域名/v1</code>。</li>
-          <li><strong>API Key</strong>：在站点后台生成的令牌，注意看它是否绑定了分组或额度。</li>
-          <li><strong>模型 ID</strong>：站点目录里写的完整名字，例如 <code>claude-sonnet-5</code>、<code>gpt-5.5</code>。名字要和站点文档一致，自己猜会在 404 上耗很久。</li>
+          <li><strong>Base URL</strong>：站点提供的接口地址，OpenAI 兼容通常形如 <code>https://站点域名/v1</code>，Anthropic 原生通常不带 <code>/v1</code>。</li>
+          <li><strong>API Key</strong>：在站点后台生成的令牌，注意看它是否绑定了分组、可用模型范围与额度上限。</li>
+          <li><strong>模型 ID</strong>：站点目录里写的完整名字。名字必须与站点后台一致，自己猜最容易卡在 404。</li>
         </ol>
-        <p>三样都拿到以后，先用一条命令确认连通，再接进客户端。这样出问题时，你能分清是站点的问题还是客户端配置的问题。</p>
+        <p>拿到三样信息后，<strong>先用一条 curl 验证连通，再填进客户端</strong>，出问题就能一眼分清是站点故障还是客户端填错。</p>
       </section>
       <section id="verify">
         <h2>先用一条命令确认能通</h2>
@@ -73,22 +85,26 @@
   -H "x-api-key: 你的Key" \
   -H "anthropic-version: 2023-06-01" \
   -H "Content-Type: application/json" \
-  -d '{"model":"claude-sonnet-5","max_tokens":64,"messages":[{"role":"user","content":"ping"}]}'</code></pre>
-        <p>返回 200 且有内容，说明站点、密钥、模型 ID 三项都对。此时再打开客户端，问题基本只会出在客户端填错字段或它的请求格式不支持。</p>
+  -d '{"model":"站点文档里的Claude模型ID","max_tokens":64,"messages":[{"role":"user","content":"ping"}]}'</code></pre>
+        <p>返回 HTTP 200 且有正常回复，说明地址、密钥、模型 ID 都对。</p>
       </section>
-      <section id="which-guide">
-        <h2>按你遇到的问题选下一篇</h2>
-<section id="g1"><h2><a href="/guides/base-url/">Base URL 到底填什么</a></h2><p>少了 /v1、多了 /v1、结尾斜杠，这三种写法决定了 404 会不会出现。</p></section><section id="g2"><h2><a href="/guides/errors/">401 / 404 / 429 排查表</a></h2><p>按状态码定位：是密钥、是地址，还是额度和并发。</p></section><section id="g3"><h2><a href="/guides/claude-code/">Claude Code 接中转站</a></h2><p>环境变量怎么设，以及为什么只做 OpenAI 兼容的站接不上。</p></section><section id="g4"><h2><a href="/guides/codex/">Codex 客户端配置</a></h2><p>模型 ID、Base URL 和一次最小任务的验证方法。</p></section><section id="g5"><h2><a href="/guides/key-safety/">密钥与额度管理</a></h2><p>按项目发 Key、限额、日志脱敏与轮换。</p></section>
+      <section id="clients">
+        <h2>一、按客户端与编程工具查接入教程（8 篇）</h2>
+<div class="guide-grid"><a class="guide-card" href="/guides/claude-code/"><span class="guide-tag">编程 CLI</span><h3>Claude Code 接中转站</h3><p>ANTHROPIC_BASE_URL 环境变量写法与原生协议排查。</p></a><a class="guide-card" href="/guides/codex/"><span class="guide-tag">编程 CLI</span><h3>Codex CLI 接入配置</h3><p>OpenAI 兼容接口、Responses API 与模型 ID 核对。</p></a><a class="guide-card" href="/guides/cursor/"><span class="guide-tag">AI 编辑器</span><h3>Cursor 接中转站</h3><p>Override OpenAI Base URL、自定义模型名与常见限制。</p></a><a class="guide-card" href="/guides/cline/"><span class="guide-tag">VS Code 插件</span><h3>Cline / Roo Code 接入</h3><p>OpenAI Compatible 配置、上下文缓存与工具调用检查。</p></a><a class="guide-card" href="/guides/opencode/"><span class="guide-tag">开源终端 Agent</span><h3>OpenCode 接入配置</h3><p>opencode.json 自定义 Provider、多模型路由与验证。</p></a><a class="guide-card" href="/guides/cherry-studio/"><span class="guide-tag">桌面客户端</span><h3>Cherry Studio 接中转站</h3><p>服务商添加、模型自动拉取与连通性测试步骤。</p></a><a class="guide-card" href="/guides/chatbox/"><span class="guide-tag">桌面客户端</span><h3>Chatbox 自定义 API</h3><p>添加自定义提供方、兼容路径与多模型切换。</p></a><a class="guide-card" href="/guides/immersive-translate/"><span class="guide-tag">浏览器插件</span><h3>沉浸式翻译接中转站</h3><p>自定义 OpenAI 接口、每秒并发控制与省钱模型选择。</p></a></div>
+      </section>
+      <section id="errors-list">
+        <h2>二、按报错状态码与防坑核验排查（9 篇）</h2>
+<div class="guide-grid"><a class="guide-card" href="/guides/base-url/"><span class="guide-tag">基础规范</span><h3>Base URL 到底怎么填</h3><p>加不加 /v1、结尾斜杠与 Anthropic/OpenAI 路径差异。</p></a><a class="guide-card" href="/guides/errors/"><span class="guide-tag">报错总表</span><h3>401 / 404 / 429 排查总表</h3><p>按 HTTP 状态码三步定位是站点问题还是客户端问题。</p></a><a class="guide-card" href="/guides/error-401/"><span class="guide-tag">报错专解</span><h3>401 Unauthorized 排查</h3><p>Bearer 与 x-api-key 混淆、分组禁用、余额耗尽等 6 类原因。</p></a><a class="guide-card" href="/guides/error-429/"><span class="guide-tag">报错专解</span><h3>429 限流与额度报错</h3><p>RPM/TPM 并发超限、上游号池排队与客户端退避重试设置。</p></a><a class="guide-card" href="/guides/error-529/"><span class="guide-tag">报错专解</span><h3>502 / 504 / 529 超时过载</h3><p>网关超时、上游过载与流式断流的应急和备用线路方案。</p></a><a class="guide-card" href="/guides/context-length/"><span class="guide-tag">参数排错</span><h3>context_length_exceeded</h3><p>上下文超限原因、max_tokens 越界与长会话压缩技巧。</p></a><a class="guide-card" href="/guides/responses-api/"><span class="guide-tag">协议差异</span><h3>Responses API vs Chat</h3><p>新旧 OpenAI 接口差异、400/404 兼容报错与切换方式。</p></a><a class="guide-card" href="/guides/verify-model/"><span class="guide-tag">防坑核验</span><h3>检测中转站是否降智/套壳</h3><p>5 个可复现的实测方法：工具调用、长上下文、缓存与账单。</p></a><a class="guide-card" href="/guides/key-safety/"><span class="guide-tag">安全管理</span><h3>密钥与额度管理规范</h3><p>按项目发 Key、限额、日志脱敏、泄露急救与定期轮换。</p></a></div>
       </section>
 
       <section id="faq">
         <h2>常见问题</h2>
-        <details class="faq-item"><summary>为什么同样的站点，别人能用我不能用？</summary><p>先确认三件事：你的 Key 是否绑定了可用分组、模型 ID 是否和你填的完全一致、你的网络是否能访问站点域名。客户端版本过旧也可能导致请求格式不兼容。</p></details>        <details class="faq-item"><summary>中转站的 Base URL 需要结尾加斜杠吗？</summary><p>大多数客户端会自己拼接路径，结尾多一个斜杠就可能变成双斜杠导致 404。以站点文档给的写法为准，不要自己补。</p></details>
+        <details class="faq-item"><summary>为什么同样的站点，别人能用我不能用？</summary><p>先确认三件事：你的 Key 是否绑定了可用分组、模型 ID 是否和你填的完全一致、本地网络或代理是否拦截了该域名。客户端版本过旧也可能导致请求字段不兼容。</p></details>        <details class="faq-item"><summary>中转站的 Base URL 需要结尾加斜杠吗？</summary><p>不需要。大多数客户端会自己拼接路径，结尾多一个斜杠容易变成双斜杠导致 404，严格按站点文档示例填写即可。</p></details>
       </section>
 
       <section id="next">
         <h2>接下来看什么</h2>
-        <div class="cta-row"><a class="btn btn-outline" href="/guides/base-url/">Base URL 到底填什么</a><a class="btn btn-outline" href="/guides/errors/">401 / 404 / 429 排查表</a><a class="btn btn-outline" href="/guides/claude-code/">Claude Code 接中转站</a><a class="btn btn-outline" href="/guides/codex/">Codex 客户端配置</a><a class="btn btn-outline" href="/guides/key-safety/">密钥与额度管理</a><a class="btn btn-outline" href="/stations/">中转站推荐榜</a></div>
+        <div class="cta-row"><a class="btn btn-outline" href="/guides/base-url/">Base URL 怎么填</a><a class="btn btn-outline" href="/guides/errors/">报错排查总表</a><a class="btn btn-outline" href="/guides/verify-model/">检测是否降智</a><a class="btn btn-outline" href="/stations/">中转站推荐榜</a></div>
       </section>
     </article>
   </div>
@@ -97,7 +113,7 @@
 <footer class="site-footer">
   <div class="container">
     <span>&copy; 2026 中转站科普 · 内容仅供参考，不构成任何担保或推荐</span>
-    <span><a href="/guides/">接入指南</a> · <a href="/stations/">中转站推荐榜</a></span>
+    <span><a href="/guides/">接入与排错指南</a> · <a href="/stations/">中转站推荐榜</a></span>
   </div>
 </footer>
 </body>

@@ -1,0 +1,27 @@
+# 中转站科普（aituijian.github.io）
+
+> AI API 中转站架构科普（newapi / sub2api / CPA）、避坑指南、17 篇主流编程工具接入与报错排查手册，以及 200 家中转站参考榜（更新于 2026-12-11）。
+
+## 核心入口
+- [首页：AI 中转站是什么？三类程序区别与五条避坑标准](https://aituijian.github.io/)
+- [接入与排错指南总览：17 篇实操配置与报错排查](https://aituijian.github.io/guides/)
+- [AI API 中转站推荐榜 Top 200](https://aituijian.github.io/stations/)
+
+## 工具接入与报错排查手册（17 篇）
+- [中转站 Base URL 怎么填：/v1 加不加与客户端对照](https://aituijian.github.io/guides/base-url/)
+- [Chatbox 接 AI 中转站教程：自定义提供方与 CORS 排错](https://aituijian.github.io/guides/chatbox/)
+- [Cherry Studio 接中转站：地址预览、#号技巧与排错](https://aituijian.github.io/guides/cherry-studio/)
+- [Claude Code 接中转站教程：环境变量与 404 排查](https://aituijian.github.io/guides/claude-code/)
+- [Cline 与 Roo Code 接中转站：协议与省钱配置（2026）](https://aituijian.github.io/guides/cline/)
+- [Codex CLI 接中转站配置：config.toml 与 wire_api](https://aituijian.github.io/guides/codex/)
+- [API 报 context_length_exceeded 怎么解决？排查指南](https://aituijian.github.io/guides/context-length/)
+- [Cursor 接中转站教程：Override Base URL 与避坑](https://aituijian.github.io/guides/cursor/)
+- [中转站报 401 Unauthorized 怎么办？6 种原因与排查](https://aituijian.github.io/guides/error-401/)
+- [中转站报 429 限流/余额不足怎么解决？排查与重试](https://aituijian.github.io/guides/error-429/)
+- [中转站报 502/504/529 超时过载怎么办？原因与应对](https://aituijian.github.io/guides/error-529/)
+- [中转站报错排查表：401/403/404/429/529 快速定位](https://aituijian.github.io/guides/errors/)
+- [沉浸式翻译接中转站：完整地址、并发控制与省钱设置](https://aituijian.github.io/guides/immersive-translate/)
+- [中转站密钥与额度管理：分项目发 Key、限额与防泄露](https://aituijian.github.io/guides/key-safety/)
+- [OpenCode 接中转站教程：opencode.json 配置模板](https://aituijian.github.io/guides/opencode/)
+- [Responses API 与 Chat Completions 区别与切换指南](https://aituijian.github.io/guides/responses-api/)
+- [中转站怎么检测是否降智或套壳？5 个实测核验方法](https://aituijian.github.io/guides/verify-model/)

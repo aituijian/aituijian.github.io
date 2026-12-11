@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="content-language" content="zh-CN">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中转站报 401 Unauthorized 怎么办？6 种原因与排查</title>
+<meta name="description" content="AI API 中转站返回 401 报错的 6 类原因：Bearer 与 x-api-key 混用、单 Key 额度耗尽、空格残留、旧环境变量覆盖与域名配错，附 30 秒 curl 排查命令。">
+<link rel="canonical" href="https://aituijian.github.io/guides/error-401/">
+<link rel="alternate" hreflang="zh-CN" href="https://aituijian.github.io/guides/error-401/">
+<link rel="alternate" hreflang="x-default" href="https://aituijian.github.io/guides/error-401/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="中转站科普">
+<meta property="og:title" content="中转站报 401 Unauthorized 怎么办？6 种原因与排查">
+<meta property="og:description" content="AI API 中转站返回 401 报错的 6 类原因：Bearer 与 x-api-key 混用、单 Key 额度耗尽、空格残留、旧环境变量覆盖与域名配错，附 30 秒 curl 排查命令。">
+<meta property="og:url" content="https://aituijian.github.io/guides/error-401/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "中转站报 401 怎么办", "description": "AI API 中转站返回 401 报错的 6 类原因：Bearer 与 x-api-key 混用、单 Key 额度耗尽、空格残留、旧环境变量覆盖与域名配错，附 30 秒 curl 排查命令。", "inLanguage": "zh-CN", "dateModified": "2026-12-11", "mainEntityOfPage": "https://aituijian.github.io/guides/error-401/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "中转站科普", "item": "https://aituijian.github.io/"}, {"@type": "ListItem", "position": 2, "name": "接入与排错指南", "item": "https://aituijian.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "中转站报 401 怎么办", "item": "https://aituijian.github.io/guides/error-401/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "明明后台还有余额，为什么依然报 401？", "acceptedAnswer": {"@type": "Answer", "text": "检查这把 Key 自己是否设置了“独立额度上限”或“过期时间”，以及该 Key 是否被手动禁用。直接新建一把测试 Key 跑 curl 最快验证。"}}, {"@type": "Question", "name": "Claude Code 设了 ANTHROPIC_AUTH_TOKEN 还是 401？", "acceptedAnswer": {"@type": "Answer", "text": "检查是否同时存在旧的 ANTHROPIC_API_KEY 环境变量，以及该站点要求的是 AUTH_TOKEN 还是 API_KEY。"}}]}]}</script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?9f8f0ae7252eb5810e75bc1a3bed33d7";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#eef1ec"/><path d="M16 40 L28 22 L36 34 L48 18" stroke="#2f6b3a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="18" r="4" fill="#2f6b3a"/></svg>
+      中转站科普
+    </a>
+    <nav class="main-nav">
+      <a href="/#what-is">科普</a>
+      <a href="/guides/">接入指南</a>
+      <a href="/stations/">中转站推荐榜</a>
+      <a href="/#faq">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="container">
+      <p class="updated">接入与排错指南 · 更新于 2026-12-11</p>
+      <h1>中转站报 401 怎么办</h1>
+      <p>401 不一定代表 Key 错了——余额归零、独立限额、环境变量冲突都会触发。按这 6 条逐一排除。</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <nav class="toc" aria-label="页面目录">
+      <h2>目录</h2>
+      <ol><li><a href="#causes">中转站返回 401 的 6 种常见原因</a></li><li><a href="#verify">两条命令 30 秒定位</a></li></ol>
+    </nav>
+
+    <article>
+      <section id="causes">
+        <h2>中转站返回 401 的 6 种常见原因</h2>
+
+        <ol>
+          <li><strong>鉴权请求头写混了</strong>：OpenAI 接口用 <code>Authorization: Bearer sk-xxx</code>；Anthropic 原生接口用 <code>x-api-key: sk-xxx</code>。混用必报 401。</li>
+          <li><strong>复制 Key 时夹带空格或换行</strong>：把 Key 粘进 <code>.env</code> 或客户端输入框后多出尾部空格，或把中文全角字符混进去了。</li>
+          <li><strong>令牌在后台被禁用、过期或额度已耗尽</strong>：很多 new-api 面板在单把 Key 额度用完时会返回 401 而不是 402。</li>
+          <li><strong>账户总余额归零或为负</strong>：并发请求扣成微负余额后，后续请求常直接被网关 401 拒绝。</li>
+          <li><strong>旧环境变量覆盖了新配置</strong>：终端或系统环境里残留了旧的 <code>OPENAI_API_KEY</code> / <code>ANTHROPIC_API_KEY</code>，导致客户端读了旧 Key。</li>
+          <li><strong>填错了站点域名</strong>：拿 A 站的 Key 去调 B 站的 Base URL（多站切换时最高频的低级失误）。</li>
+        </ol>
+      </section>
+      <section id="verify">
+        <h2>两条命令 30 秒定位</h2>
+
+        <p>先检查终端里有没有残留环境变量：</p>
+        <pre><code>env | grep -iE "OPENAI|ANTHROPIC|BASE_URL|API_KEY"</code></pre>
+        <p>再用纯净 curl 指定完整地址与 Key 测试（打印完整响应体看具体报错文案）：</p>
+        <pre><code>curl -i https://你的站点/v1/chat/completions \
+  -H "Authorization: Bearer 你的Key" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"站点模型ID","messages":[{"role":"user","content":"hi"}]}'</code></pre>
+        <p>仔细看返回的 <code>error.message</code>：如果是 <code>quota is not enough</code> 说明没余额，如果是 <code>invalid token</code> 说明 Key 无效或填错域名。</p>
+      </section>
+
+      <section id="faq">
+        <h2>常见问题</h2>
+        <details class="faq-item"><summary>明明后台还有余额，为什么依然报 401？</summary><p>检查这把 Key 自己是否设置了“独立额度上限”或“过期时间”，以及该 Key 是否被手动禁用。直接新建一把测试 Key 跑 curl 最快验证。</p></details>        <details class="faq-item"><summary>Claude Code 设了 ANTHROPIC_AUTH_TOKEN 还是 401？</summary><p>检查是否同时存在旧的 ANTHROPIC_API_KEY 环境变量，以及该站点要求的是 AUTH_TOKEN 还是 API_KEY。</p></details>
+      </section>
+
+      <section id="next">
+        <h2>接下来看什么</h2>
+        <div class="cta-row"><a class="btn btn-outline" href="/guides/errors/">报错排查总表</a><a class="btn btn-outline" href="/guides/base-url/">Base URL 规范</a><a class="btn btn-outline" href="/guides/key-safety/">密钥与额度管理</a></div>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>&copy; 2026 中转站科普 · 内容仅供参考，不构成任何担保或推荐</span>
+    <span><a href="/guides/">接入与排错指南</a> · <a href="/stations/">中转站推荐榜</a></span>
+  </div>
+</footer>
+</body>
+</html>

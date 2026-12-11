@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="content-language" content="zh-CN">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenCode 接中转站教程：opencode.json 配置模板</title>
+<meta name="description" content="开源终端编程工具 OpenCode 接入 AI API 中转站：opencode.json 自定义 Provider 模板、环境变量读 Key、Anthropic 路径细节与双线路切换。">
+<link rel="canonical" href="https://aituijian.github.io/guides/opencode/">
+<link rel="alternate" hreflang="zh-CN" href="https://aituijian.github.io/guides/opencode/">
+<link rel="alternate" hreflang="x-default" href="https://aituijian.github.io/guides/opencode/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="中转站科普">
+<meta property="og:title" content="OpenCode 接中转站教程：opencode.json 配置模板">
+<meta property="og:description" content="开源终端编程工具 OpenCode 接入 AI API 中转站：opencode.json 自定义 Provider 模板、环境变量读 Key、Anthropic 路径细节与双线路切换。">
+<meta property="og:url" content="https://aituijian.github.io/guides/opencode/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "OpenCode 怎么接中转站", "description": "开源终端编程工具 OpenCode 接入 AI API 中转站：opencode.json 自定义 Provider 模板、环境变量读 Key、Anthropic 路径细节与双线路切换。", "inLanguage": "zh-CN", "dateModified": "2026-12-11", "mainEntityOfPage": "https://aituijian.github.io/guides/opencode/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "中转站科普", "item": "https://aituijian.github.io/"}, {"@type": "ListItem", "position": 2, "name": "接入与排错指南", "item": "https://aituijian.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "OpenCode 怎么接中转站", "item": "https://aituijian.github.io/guides/opencode/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "OpenCode 启动提示找不到模型怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "检查 model 字段是否写成 providerKey/modelId 的格式（如 my-relay/gpt-6.2），且右侧 modelId 与站点目录完全一致。"}}, {"@type": "Question", "name": "OpenCode 里怎么同时配主线路和备用中转站？", "acceptedAnswer": {"@type": "Answer", "text": "在 provider 对象里并行声明两个 key（如 relay-a 和 relay-b），主站波动时输入 /models 一键切换。"}}]}]}</script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?9f8f0ae7252eb5810e75bc1a3bed33d7";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#eef1ec"/><path d="M16 40 L28 22 L36 34 L48 18" stroke="#2f6b3a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="18" r="4" fill="#2f6b3a"/></svg>
+      中转站科普
+    </a>
+    <nav class="main-nav">
+      <a href="/#what-is">科普</a>
+      <a href="/guides/">接入指南</a>
+      <a href="/stations/">中转站推荐榜</a>
+      <a href="/#faq">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="container">
+      <p class="updated">接入与排错指南 · 更新于 2026-12-11</p>
+      <h1>OpenCode 怎么接中转站</h1>
+      <p>复制一份最小 opencode.json，用环境变量注入 Key，即可在终端里多线路切换模型。</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <nav class="toc" aria-label="页面目录">
+      <h2>目录</h2>
+      <ol><li><a href="#config">在 opencode.json 里添加自定义中转站</a></li><li><a href="#anthropic">如果要走 Anthropic 原生协议</a></li><li><a href="#verify">验证与切换模型</a></li></ol>
+    </nav>
+
+    <article>
+      <section id="config">
+        <h2>在 opencode.json 里添加自定义中转站</h2>
+
+        <p>OpenCode 支持通过项目根目录或 <code>~/.config/opencode/opencode.json</code> 定义自定义 OpenAI 兼容或 Anthropic Provider：</p>
+        <pre><code>{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "my-relay": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "My Relay",
+      "options": {
+        "baseURL": "https://你的站点/v1",
+        "apiKey": "{env:RELAY_API_KEY}"
+      },
+      "models": {
+        "站点模型ID": {
+          "name": "自定义显示名"
+        }
+      }
+    }
+  },
+  "model": "my-relay/站点模型ID"
+}</code></pre>
+        <p>用 <code>{env:RELAY_API_KEY}</code> 读取环境变量，避免把明文 Key 提交到 Git 仓库。</p>
+      </section>
+      <section id="anthropic">
+        <h2>如果要走 Anthropic 原生协议</h2>
+
+        <p>把 <code>npm</code> 换成 <code>@ai-sdk/anthropic</code>，并将 <code>baseURL</code> 设为 <code>https://你的站点/v1</code>（注意：Vercel AI SDK 的 Anthropic 适配器默认期望路径含 <code>/v1</code>，若报 404 再尝试去掉 <code>/v1</code> 并用日志确认最终请求路径）。</p>
+      </section>
+      <section id="verify">
+        <h2>验证与切换模型</h2>
+
+        <ol>
+          <li>执行 <code>export RELAY_API_KEY="你的Key"</code> 后启动 <code>opencode</code>。</li>
+          <li>在界面中输入 <code>/models</code>，确认列表中出现 <code>My Relay</code> 下的模型。</li>
+          <li>发送一个读取单文件的指令，确认流式响应与工具调用均无报错。</li>
+        </ol>
+      </section>
+
+      <section id="faq">
+        <h2>常见问题</h2>
+        <details class="faq-item"><summary>OpenCode 启动提示找不到模型怎么办？</summary><p>检查 model 字段是否写成 providerKey/modelId 的格式（如 my-relay/gpt-6.2），且右侧 modelId 与站点目录完全一致。</p></details>        <details class="faq-item"><summary>OpenCode 里怎么同时配主线路和备用中转站？</summary><p>在 provider 对象里并行声明两个 key（如 relay-a 和 relay-b），主站波动时输入 /models 一键切换。</p></details>
+      </section>
+
+      <section id="next">
+        <h2>接下来看什么</h2>
+        <div class="cta-row"><a class="btn btn-outline" href="/guides/claude-code/">Claude Code 接入</a><a class="btn btn-outline" href="/guides/codex/">Codex CLI 接入</a><a class="btn btn-outline" href="/guides/base-url/">Base URL 规范</a></div>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>&copy; 2026 中转站科普 · 内容仅供参考，不构成任何担保或推荐</span>
+    <span><a href="/guides/">接入与排错指南</a> · <a href="/stations/">中转站推荐榜</a></span>
+  </div>
+</footer>
+</body>
+</html>

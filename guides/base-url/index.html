@@ -2,20 +2,32 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="content-language" content="zh-CN">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>中转站 Base URL 怎么填：/v1 加不加、斜杠要不要（2026）</title>
-<meta name="description" content="Base URL 填错是 404 的第一原因。这篇给出口径：OpenAI 兼容与 Anthropic 原生各自的正确写法、常见客户端的填写位置，以及三步确认方法。">
+<title>中转站 Base URL 怎么填：/v1 加不加与客户端对照</title>
+<meta name="description" content="Base URL 填错是 404 的首要原因。对照表梳理 OpenAI 兼容、Anthropic 原生与常见客户端（Cursor/Claude Code/Cherry Studio/沉浸式翻译）的准确写法。">
 <link rel="canonical" href="https://aituijian.github.io/guides/base-url/">
+<link rel="alternate" hreflang="zh-CN" href="https://aituijian.github.io/guides/base-url/">
+<link rel="alternate" hreflang="x-default" href="https://aituijian.github.io/guides/base-url/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="中转站科普">
-<meta property="og:title" content="中转站 Base URL 怎么填：/v1 加不加、斜杠要不要（2026）">
-<meta property="og:description" content="Base URL 填错是 404 的第一原因。这篇给出口径：OpenAI 兼容与 Anthropic 原生各自的正确写法、常见客户端的填写位置，以及三步确认方法。">
+<meta property="og:title" content="中转站 Base URL 怎么填：/v1 加不加与客户端对照">
+<meta property="og:description" content="Base URL 填错是 404 的首要原因。对照表梳理 OpenAI 兼容、Anthropic 原生与常见客户端（Cursor/Claude Code/Cherry Studio/沉浸式翻译）的准确写法。">
 <meta property="og:url" content="https://aituijian.github.io/guides/base-url/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"中转站 Base URL 怎么填","description":"Base URL 填错是 404 的第一原因。这篇给出口径：OpenAI 兼容与 Anthropic 原生各自的正确写法、常见客户端的填写位置，以及三步确认方法。","inLanguage":"zh-CN","dateModified":"2026-12-08","mainEntityOfPage":"https://aituijian.github.io/guides/base-url/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"中转站科普","item":"https://aituijian.github.io/"},{"@type":"ListItem","position":2,"name":"接入指南","item":"https://aituijian.github.io/guides/"},{"@type":"ListItem","position":3,"name":"中转站 Base URL 怎么填","item":"https://aituijian.github.io/guides/base-url/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"填了 /v1 还是 404，怎么办？","acceptedAnswer":{"@type":"Answer","text":"把 /v1 去掉再试一次。有些站点把版本前缀做在服务端，客户端再拼一次就重复了。两种写法各试一次，能通的那个就是对的。"}},{"@type":"Question","name":"站点给了个 /v1/chat/completions 完整地址，该填吗？","acceptedAnswer":{"@type":"Answer","text":"不该。Base URL 只填到版本路径为止，把 /chat/completions 留空给客户端自己拼，否则请求会变成 /chat/completions/chat/completions。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "中转站 Base URL 怎么填", "description": "Base URL 填错是 404 的首要原因。对照表梳理 OpenAI 兼容、Anthropic 原生与常见客户端（Cursor/Claude Code/Cherry Studio/沉浸式翻译）的准确写法。", "inLanguage": "zh-CN", "dateModified": "2026-12-11", "mainEntityOfPage": "https://aituijian.github.io/guides/base-url/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "中转站科普", "item": "https://aituijian.github.io/"}, {"@type": "ListItem", "position": 2, "name": "接入与排错指南", "item": "https://aituijian.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "中转站 Base URL 怎么填", "item": "https://aituijian.github.io/guides/base-url/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "填了 /v1 还是 404，怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "去掉 /v1 再试一次，或者确认客户端是否在日志里拼出了 /v1/v1。如果两种写法都是 404，检查模型 ID 是否拼错。"}}, {"@type": "Question", "name": "站点给了 /v1/chat/completions 完整地址，客户端该怎么填？", "acceptedAnswer": {"@type": "Answer", "text": "除非客户端明确标注填“完整请求 URL”（如沉浸式翻译自定义接口），否则一律截断到 /v1 填入 Base URL。"}}]}]}</script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?9f8f0ae7252eb5810e75bc1a3bed33d7";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
 </head>
 <body>
 <header class="site-header">
@@ -36,64 +48,63 @@
 <main>
   <div class="hero">
     <div class="container">
-      <p class="updated">接入指南 · 更新于 2026-12-08</p>
+      <p class="updated">接入与排错指南 · 更新于 2026-12-11</p>
       <h1>中转站 Base URL 怎么填</h1>
-      <p>客户端会在你填的地址后面自己拼接路径。填多一段就 404，填少一段也 404——这篇把该填到哪一段讲清楚。</p>
+      <p>客户端会在你填的地址后面自动拼路径。多一段或少一段都会 404，对照下表一次填准。</p>
     </div>
   </div>
 
   <div class="container">
     <nav class="toc" aria-label="页面目录">
       <h2>目录</h2>
-      <ol><li><a href="#why">Base URL 不是“站点首页”，而是接口根路径</a></li><li><a href="#table">常见客户端填在哪</a></li><li><a href="#sync">同一站点的两种协议地址可能不一样</a></li><li><a href="#check">三步确认填对了</a></li></ol>
+      <ol><li><a href="#why">Base URL 不是“站点首页”，而是接口根路径</a></li><li><a href="#table">常见客户端 Base URL 填写对照</a></li><li><a href="#sync">同一站点的不同协议入口可能不同</a></li><li><a href="#check">三步确认路径填对了</a></li></ol>
     </nav>
 
     <article>
       <section id="why">
         <h2>Base URL 不是“站点首页”，而是接口根路径</h2>
 
-        <p>很多人第一反应是把站点首页地址填进去，例如 <code>https://api.example.com</code>，结果一直 404。原因是客户端会在这串地址后面自己拼路径：OpenAI 兼容客户端拼 <code>/chat/completions</code>，Anthropic 原生客户端拼 <code>/v1/messages</code>。</p>
-        <p>所以 Base URL 要填到“客户端要拼的那一段之前”。绝大多数站点给的是 <code>https://站点域名/v1</code>。</p>
+        <p>把站点首页直接填进客户端是最常见的 404 来源。客户端会在 Base URL 后面自动拼路径：OpenAI 兼容客户端拼 <code>/chat/completions</code> 或 <code>/responses</code>，Anthropic 原生客户端拼 <code>/v1/messages</code>。</p>
+        <p>因此 Base URL 应该填到“客户端自动拼接的前一段”为止，结尾不加斜杠。</p>
       </section>
       <section id="table">
-        <h2>常见客户端填在哪</h2>
+        <h2>常见客户端 Base URL 填写对照</h2>
 
         <table>
-          <thead><tr><th>客户端</th><th>填 Base URL 的位置</th><th>典型值</th></tr></thead>
+          <thead><tr><th>客户端 / SDK</th><th>配置项位置</th><th>典型写法</th></tr></thead>
           <tbody>
-            <tr><td>Cherry Studio / ChatBox 等桌面客户端</td><td>设置 → 模型服务 → API 地址</td><td><code>https://站点域名/v1</code></td></tr>
-            <tr><td>Cursor / Cline / Continue</td><td>自定义 OpenAI Base URL</td><td><code>https://站点域名/v1</code></td></tr>
+            <tr><td>Cherry Studio / Chatbox</td><td>设置 → 模型服务 → API 地址</td><td><code>https://站点域名/v1</code></td></tr>
+            <tr><td>Cursor / Cline / Roo Code</td><td>OpenAI Compatible Base URL</td><td><code>https://站点域名/v1</code></td></tr>
+            <tr><td>沉浸式翻译</td><td>自定义 OpenAI API 接口地址</td><td><code>https://站点域名/v1/chat/completions</code></td></tr>
             <tr><td>OpenAI SDK（Python / Node）</td><td><code>base_url</code> 参数</td><td><code>https://站点域名/v1</code></td></tr>
-            <tr><td>Anthropic SDK</td><td><code>base_url</code> 参数</td><td><code>https://站点域名</code>（SDK 自带 <code>/v1</code>）</td></tr>
-            <tr><td>Claude Code</td><td>环境变量 <code>ANTHROPIC_BASE_URL</code></td><td><code>https://站点域名</code></td></tr>
+            <tr><td>Anthropic SDK / Claude Code</td><td><code>ANTHROPIC_BASE_URL</code></td><td><code>https://站点域名</code>（不带 <code>/v1</code>）</td></tr>
           </tbody>
         </table>
-        <p>最后一行是最容易错的：Anthropic 的 SDK 和官方 CLI 会自己补 <code>/v1</code>，你再多写一次就变成 <code>/v1/v1/messages</code>。</p>
+        <p>特别注意最后两行：沉浸式翻译部分版本要求填完整 endpoint，而 Anthropic SDK 与 Claude Code 会自己补 <code>/v1</code>，多写一次就变成 <code>/v1/v1/messages</code>。</p>
       </section>
       <section id="sync">
-        <h2>同一站点的两种协议地址可能不一样</h2>
+        <h2>同一站点的不同协议入口可能不同</h2>
 
-        <p>不少中转站同时提供两套接口：OpenAI 兼容（<code>/v1/chat/completions</code>）和 Anthropic 原生（<code>/v1/messages</code>）。有的站点两者是同一域名，有的会分到不同子路径，例如 <code>/anthropic</code> 或 <code>/claude</code>。</p>
-        <p>判断办法只有一条：看站点文档里写的完整示例，然后拿它去 curl 一次。文档写什么就填什么，不要按别的站点的习惯类推。</p>
+        <p>部分站点把 OpenAI 兼容放在 <code>https://api.example.com/v1</code>，把 Anthropic 原生或 Gemini 原生放在 <code>/anthropic</code>、<code>/claude</code> 或独立子域名。不要按旧习惯猜测，以站点文档里的 curl 示例为准。</p>
       </section>
       <section id="check">
-        <h2>三步确认填对了</h2>
+        <h2>三步确认路径填对了</h2>
 
         <ol>
-          <li>浏览器直接打开 <code>Base URL</code> 加上 <code>/models</code>（部分站点支持），能返回 JSON 说明路径存在。</li>
-          <li>用 curl 发一次最小请求，看是 200、401 还是 404。</li>
-          <li>把请求贴进客户端，如果客户端失败而 curl 成功，问题在客户端：多半是它自动加了路径，或者需要单独填“模型名称”。</li>
+          <li>用 curl 请求 <code>GET BaseURL/models</code>（带 Authorization 头），若返回模型 JSON 说明根路径存在。</li>
+          <li>用最小请求体 POST 一次，看返回 200、401 还是 404（只要返回 401 就说明路径本身对了，只是密钥问题）。</li>
+          <li>curl 成功但客户端失败，检查客户端是否额外勾选了“自动补全 /v1”或使用了旧缓存配置。</li>
         </ol>
       </section>
 
       <section id="faq">
         <h2>常见问题</h2>
-        <details class="faq-item"><summary>填了 /v1 还是 404，怎么办？</summary><p>把 /v1 去掉再试一次。有些站点把版本前缀做在服务端，客户端再拼一次就重复了。两种写法各试一次，能通的那个就是对的。</p></details>        <details class="faq-item"><summary>站点给了个 /v1/chat/completions 完整地址，该填吗？</summary><p>不该。Base URL 只填到版本路径为止，把 /chat/completions 留空给客户端自己拼，否则请求会变成 /chat/completions/chat/completions。</p></details>
+        <details class="faq-item"><summary>填了 /v1 还是 404，怎么办？</summary><p>去掉 /v1 再试一次，或者确认客户端是否在日志里拼出了 /v1/v1。如果两种写法都是 404，检查模型 ID 是否拼错。</p></details>        <details class="faq-item"><summary>站点给了 /v1/chat/completions 完整地址，客户端该怎么填？</summary><p>除非客户端明确标注填“完整请求 URL”（如沉浸式翻译自定义接口），否则一律截断到 /v1 填入 Base URL。</p></details>
       </section>
 
       <section id="next">
         <h2>接下来看什么</h2>
-        <div class="cta-row"><a class="btn btn-outline" href="/guides/">接入指南首页</a><a class="btn btn-outline" href="/guides/errors/">401 / 404 / 429 排查表</a><a class="btn btn-outline" href="/stations/">中转站推荐榜</a></div>
+        <div class="cta-row"><a class="btn btn-outline" href="/guides/errors/">报错排查总表</a><a class="btn btn-outline" href="/guides/claude-code/">Claude Code 接入</a><a class="btn btn-outline" href="/guides/cursor/">Cursor 接入</a></div>
       </section>
     </article>
   </div>
@@ -102,7 +113,7 @@
 <footer class="site-footer">
   <div class="container">
     <span>&copy; 2026 中转站科普 · 内容仅供参考，不构成任何担保或推荐</span>
-    <span><a href="/guides/">接入指南</a> · <a href="/stations/">中转站推荐榜</a></span>
+    <span><a href="/guides/">接入与排错指南</a> · <a href="/stations/">中转站推荐榜</a></span>
   </div>
 </footer>
 </body>

@@ -2,20 +2,32 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="content-language" content="zh-CN">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claude Code 接中转站：环境变量、模型 ID 与 404 排查（2026）</title>
-<meta name="description" content="Claude Code 走 Anthropic 原生协议，用 ANTHROPIC_BASE_URL、ANTHROPIC_AUTH_TOKEN、ANTHROPIC_MODEL 三个变量接入中转站，附验证步骤与常见 404 原因。">
+<title>Claude Code 接中转站教程：环境变量与 404 排查</title>
+<meta name="description" content="Claude Code 通过 ANTHROPIC_BASE_URL 与 ANTHROPIC_AUTH_TOKEN 接入中转站：settings.json 写法、避免多写 /v1、以及工具调用与缓存命中验收步骤。">
 <link rel="canonical" href="https://aituijian.github.io/guides/claude-code/">
+<link rel="alternate" hreflang="zh-CN" href="https://aituijian.github.io/guides/claude-code/">
+<link rel="alternate" hreflang="x-default" href="https://aituijian.github.io/guides/claude-code/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="中转站科普">
-<meta property="og:title" content="Claude Code 接中转站：环境变量、模型 ID 与 404 排查（2026）">
-<meta property="og:description" content="Claude Code 走 Anthropic 原生协议，用 ANTHROPIC_BASE_URL、ANTHROPIC_AUTH_TOKEN、ANTHROPIC_MODEL 三个变量接入中转站，附验证步骤与常见 404 原因。">
+<meta property="og:title" content="Claude Code 接中转站教程：环境变量与 404 排查">
+<meta property="og:description" content="Claude Code 通过 ANTHROPIC_BASE_URL 与 ANTHROPIC_AUTH_TOKEN 接入中转站：settings.json 写法、避免多写 /v1、以及工具调用与缓存命中验收步骤。">
 <meta property="og:url" content="https://aituijian.github.io/guides/claude-code/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Claude Code 接中转站怎么配","description":"Claude Code 走 Anthropic 原生协议，用 ANTHROPIC_BASE_URL、ANTHROPIC_AUTH_TOKEN、ANTHROPIC_MODEL 三个变量接入中转站，附验证步骤与常见 404 原因。","inLanguage":"zh-CN","dateModified":"2026-12-08","mainEntityOfPage":"https://aituijian.github.io/guides/claude-code/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"中转站科普","item":"https://aituijian.github.io/"},{"@type":"ListItem","position":2,"name":"接入指南","item":"https://aituijian.github.io/guides/"},{"@type":"ListItem","position":3,"name":"Claude Code 接中转站怎么配","item":"https://aituijian.github.io/guides/claude-code/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Claude Code 报 404 /v1/messages，是什么问题？","acceptedAnswer":{"@type":"Answer","text":"多数是 Base URL 多了或少了 /v1。Claude Code 会自己拼 /v1/messages，所以环境变量只填到域名。也可能是站点根本没有实现这条接口。"}},{"@type":"Question","name":"能用 OpenAI 兼容地址跑 Claude Code 吗？","acceptedAnswer":{"@type":"Answer","text":"不能。Claude Code 走 Anthropic 原生协议，需要站点提供 /v1/messages。只有 OpenAI 兼容转发的站点，需要换成支持 Claude Code 的站点。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Claude Code 接中转站怎么配", "description": "Claude Code 通过 ANTHROPIC_BASE_URL 与 ANTHROPIC_AUTH_TOKEN 接入中转站：settings.json 写法、避免多写 /v1、以及工具调用与缓存命中验收步骤。", "inLanguage": "zh-CN", "dateModified": "2026-12-11", "mainEntityOfPage": "https://aituijian.github.io/guides/claude-code/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "中转站科普", "item": "https://aituijian.github.io/"}, {"@type": "ListItem", "position": 2, "name": "接入与排错指南", "item": "https://aituijian.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "Claude Code 接中转站怎么配", "item": "https://aituijian.github.io/guides/claude-code/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Claude Code 报 404 /v1/messages 怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "检查 ANTHROPIC_BASE_URL 是否多写了 /v1，导致拼出 /v1/v1/messages；若去掉后仍 404，说明站点未开放 Anthropic 原生接口。"}}, {"@type": "Question", "name": "为什么 Claude Code 能聊天但不会改文件？", "acceptedAnswer": {"@type": "Answer", "text": "说明中转站渠道未完整透传 Tool Use 字段，或后端把请求转译成了不兼容的模型。建议换标注“Claude Code 原生透传”的分组。"}}]}]}</script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?9f8f0ae7252eb5810e75bc1a3bed33d7";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
 </head>
 <body>
 <header class="site-header">
@@ -36,57 +48,61 @@
 <main>
   <div class="hero">
     <div class="container">
-      <p class="updated">接入指南 · 更新于 2026-12-08</p>
+      <p class="updated">接入与排错指南 · 更新于 2026-12-11</p>
       <h1>Claude Code 接中转站怎么配</h1>
-      <p>三个环境变量就能接上，但填错任何一个都会报错。这篇按“先 curl、再客户端”的顺序给出可验证的配置。</p>
+      <p>配好两个环境变量即可接入，但必须避开协议不匹配与缓存未命中两个大坑。</p>
     </div>
   </div>
 
   <div class="container">
     <nav class="toc" aria-label="页面目录">
       <h2>目录</h2>
-      <ol><li><a href="#why">Claude Code 要求的是 Anthropic 协议，不是 OpenAI 兼容</a></li><li><a href="#env">三个环境变量</a></li><li><a href="#verify">验证是否真的接上了</a></li></ol>
+      <ol><li><a href="#why">Claude Code 走 Anthropic 原生协议</a></li><li><a href="#env">环境变量配置（macOS / Linux / Windows）</a></li><li><a href="#verify">三步验收是否真正可用</a></li></ol>
     </nav>
 
     <article>
       <section id="why">
-        <h2>Claude Code 要求的是 Anthropic 协议，不是 OpenAI 兼容</h2>
+        <h2>Claude Code 走 Anthropic 原生协议</h2>
 
-        <p>Claude Code 由 Anthropic 官方发布，它调用的是 <code>/v1/messages</code> 这条原生接口，并且依赖流式输出、工具调用和较长的上下文。<strong>只做了 OpenAI 兼容转发的中转站接不上 Claude Code</strong>——这不是配置问题，是协议不匹配。</p>
-        <p>选站时先确认站点明确写了“支持 Claude Code”或“Anthropic 原生协议”，再去配置。</p>
+        <p>Claude Code 调用的是 <code>/v1/messages</code> 原生接口，并且强依赖流式输出、Tool Use 与 Prompt Caching。<strong>仅支持 OpenAI 兼容转发的中转站无法直接运行 Claude Code</strong>。</p>
+        <p>选站时先确认后台明确提供 Anthropic 原生分组或标注支持 Claude Code。</p>
       </section>
       <section id="env">
-        <h2>三个环境变量</h2>
+        <h2>环境变量配置（macOS / Linux / Windows）</h2>
 
         <pre><code>export ANTHROPIC_BASE_URL="https://你的站点"
 export ANTHROPIC_AUTH_TOKEN="你的Key"
-export ANTHROPIC_MODEL="站点目录里的模型ID"</code></pre>
+export ANTHROPIC_MODEL="站点目录里的Claude模型ID"</code></pre>
+        <p>也可以写入 <code>~/.claude/settings.json</code> 的 <code>env</code> 字段，避免每次开新终端重复输入：</p>
+        <pre><code>{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://你的站点",
+    "ANTHROPIC_AUTH_TOKEN": "你的Key"
+  }
+}</code></pre>
         <ul>
-          <li><code>ANTHROPIC_BASE_URL</code> 一般填到域名，不要带 <code>/v1</code>，客户端会自己拼。</li>
-          <li><code>ANTHROPIC_AUTH_TOKEN</code> 用站点生成的 Key；部分站点要求用 <code>ANTHROPIC_API_KEY</code>，以站点文档为准。</li>
-          <li><code>ANTHROPIC_MODEL</code> 写站点目录里的完整模型名，写错会直接 404。</li>
+          <li><code>ANTHROPIC_BASE_URL</code> 只填到域名（或站点指定的子路径），<strong>不要加 <code>/v1</code></strong>。</li>
+          <li>部分站点要求使用 <code>ANTHROPIC_API_KEY</code>，注意不要同时设置两个冲突变量。</li>
         </ul>
-        <p>不想污染全局环境，可以写进项目目录的 <code>.env</code>，或用 <code>env</code> 前缀只对一次会话生效。</p>
       </section>
       <section id="verify">
-        <h2>验证是否真的接上了</h2>
+        <h2>三步验收是否真正可用</h2>
 
         <ol>
-          <li>先 curl <code>/v1/messages</code>，确认 200。这一步不通，先不要动客户端。</li>
-          <li>启动 Claude Code，发一个需要读文件的小任务，观察是否有流式输出。</li>
-          <li>用一个中等长度的代码文件让它改一处，确认工具调用正常——只回文字、不调用工具，通常意味着站点转发不完整。</li>
+          <li>先用 curl 调 <code>/v1/messages</code>，拿到 200 再开 Claude Code。</li>
+          <li>启动后让它读取当前目录的 <code>README</code>，确认文件工具调用和流式输出正常。</li>
+          <li>连续对话 3 轮后到中转站后台查账单明细，确认 <code>cache_read_input_tokens</code> 有命中记录——没有缓存命中，长会话费用会成倍放大。</li>
         </ol>
-        <div class="callout"><strong>长会话更吃稳定性</strong>：Claude Code 单次会话 token 消耗大，一次中断往往要重来。选站时优先看在线率，其次才是延迟。</div>
       </section>
 
       <section id="faq">
         <h2>常见问题</h2>
-        <details class="faq-item"><summary>Claude Code 报 404 /v1/messages，是什么问题？</summary><p>多数是 Base URL 多了或少了 /v1。Claude Code 会自己拼 /v1/messages，所以环境变量只填到域名。也可能是站点根本没有实现这条接口。</p></details>        <details class="faq-item"><summary>能用 OpenAI 兼容地址跑 Claude Code 吗？</summary><p>不能。Claude Code 走 Anthropic 原生协议，需要站点提供 /v1/messages。只有 OpenAI 兼容转发的站点，需要换成支持 Claude Code 的站点。</p></details>
+        <details class="faq-item"><summary>Claude Code 报 404 /v1/messages 怎么办？</summary><p>检查 ANTHROPIC_BASE_URL 是否多写了 /v1，导致拼出 /v1/v1/messages；若去掉后仍 404，说明站点未开放 Anthropic 原生接口。</p></details>        <details class="faq-item"><summary>为什么 Claude Code 能聊天但不会改文件？</summary><p>说明中转站渠道未完整透传 Tool Use 字段，或后端把请求转译成了不兼容的模型。建议换标注“Claude Code 原生透传”的分组。</p></details>
       </section>
 
       <section id="next">
         <h2>接下来看什么</h2>
-        <div class="cta-row"><a class="btn btn-outline" href="/guides/">接入指南首页</a><a class="btn btn-outline" href="/guides/errors/">401 / 404 / 429 排查表</a><a class="btn btn-outline" href="/guides/codex/">Codex 客户端配置</a></div>
+        <div class="cta-row"><a class="btn btn-outline" href="/guides/base-url/">Base URL 规范</a><a class="btn btn-outline" href="/guides/verify-model/">检测是否降智</a><a class="btn btn-outline" href="/guides/codex/">Codex CLI 接入</a></div>
       </section>
     </article>
   </div>
@@ -95,7 +111,7 @@ export ANTHROPIC_MODEL="站点目录里的模型ID"</code></pre>
 <footer class="site-footer">
   <div class="container">
     <span>&copy; 2026 中转站科普 · 内容仅供参考，不构成任何担保或推荐</span>
-    <span><a href="/guides/">接入指南</a> · <a href="/stations/">中转站推荐榜</a></span>
+    <span><a href="/guides/">接入与排错指南</a> · <a href="/stations/">中转站推荐榜</a></span>
   </div>
 </footer>
 </body>

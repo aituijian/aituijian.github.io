@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="content-language" content="zh-CN">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursor 接中转站教程：Override Base URL 与避坑</title>
+<meta name="description" content="Cursor 配置第三方 AI 中转站步骤：OpenAI API Key 与 Override Base URL 填写、添加自定义模型 ID、取消默认模型避免 Verify 失败，以及海外出口与 Tab 补全限制说明。">
+<link rel="canonical" href="https://aituijian.github.io/guides/cursor/">
+<link rel="alternate" hreflang="zh-CN" href="https://aituijian.github.io/guides/cursor/">
+<link rel="alternate" hreflang="x-default" href="https://aituijian.github.io/guides/cursor/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="中转站科普">
+<meta property="og:title" content="Cursor 接中转站教程：Override Base URL 与避坑">
+<meta property="og:description" content="Cursor 配置第三方 AI 中转站步骤：OpenAI API Key 与 Override Base URL 填写、添加自定义模型 ID、取消默认模型避免 Verify 失败，以及海外出口与 Tab 补全限制说明。">
+<meta property="og:url" content="https://aituijian.github.io/guides/cursor/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Cursor 怎么接中转站", "description": "Cursor 配置第三方 AI 中转站步骤：OpenAI API Key 与 Override Base URL 填写、添加自定义模型 ID、取消默认模型避免 Verify 失败，以及海外出口与 Tab 补全限制说明。", "inLanguage": "zh-CN", "dateModified": "2026-12-11", "mainEntityOfPage": "https://aituijian.github.io/guides/cursor/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "中转站科普", "item": "https://aituijian.github.io/"}, {"@type": "ListItem", "position": 2, "name": "接入与排错指南", "item": "https://aituijian.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "Cursor 怎么接中转站", "item": "https://aituijian.github.io/guides/cursor/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么 curl 在本地能通，填进 Cursor 点 Verify 却 403？", "acceptedAnswer": {"@type": "Answer", "text": "常见原因有两个：一是 Cursor 默认测试了你分组里没权限的模型；二是 Cursor 服务器出口是海外 IP，而中转站开启了地区限制或 WAF 拦截。"}}, {"@type": "Question", "name": "Cursor 能通过 Override Base URL 调用 Claude 或 DeepSeek 吗？", "acceptedAnswer": {"@type": "Answer", "text": "只要你的中转站把这些模型封装在 OpenAI 兼容接口里，在 Cursor 手动 + Add model 填入站点对应的模型 ID，取消默认模型后即可尝试调用。"}}]}]}</script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?9f8f0ae7252eb5810e75bc1a3bed33d7";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#eef1ec"/><path d="M16 40 L28 22 L36 34 L48 18" stroke="#2f6b3a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="18" r="4" fill="#2f6b3a"/></svg>
+      中转站科普
+    </a>
+    <nav class="main-nav">
+      <a href="/#what-is">科普</a>
+      <a href="/guides/">接入指南</a>
+      <a href="/stations/">中转站推荐榜</a>
+      <a href="/#faq">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="container">
+      <p class="updated">接入与排错指南 · 更新于 2026-12-11</p>
+      <h1>Cursor 怎么接中转站</h1>
+      <p>填好 Override OpenAI Base URL 并只勾选站点支持的模型，避开 Verify 报错与海外出口拦截。</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <nav class="toc" aria-label="页面目录">
+      <h2>目录</h2>
+      <ol><li><a href="#where">Cursor 自定义 Base URL 在哪填</a></li><li><a href="#limits">必须提前知道的 3 个限制</a></li><li><a href="#troubleshoot">Verify 失败时的快速排查</a></li></ol>
+    </nav>
+
+    <article>
+      <section id="where">
+        <h2>Cursor 自定义 Base URL 在哪填</h2>
+
+        <p>打开 Cursor → <strong>Settings → Models</strong>：</p>
+        <ol>
+          <li>展开 <strong>OpenAI API Key</strong>，填入中转站生成的 API Key。</li>
+          <li>打开 <strong>Override OpenAI Base URL</strong>，填入 <code>https://你的站点/v1</code>（不要多加 <code>/chat/completions</code>）。</li>
+          <li>在上方模型列表里勾选或点击 <strong>+ Add model</strong> 添加站点支持的完整模型 ID，然后点 Verify 验证。</li>
+        </ol>
+      </section>
+      <section id="limits">
+        <h2>必须提前知道的 3 个限制</h2>
+
+        <ul>
+          <li><strong>Cursor Tab 自动补全不走自定义 Key</strong>：自定义 Base URL 主要用于 Chat / Composer 的普通对话调用，Tab 补全与部分 Agent 专属功能仍依赖 Cursor 官方服务。</li>
+          <li><strong>验证请求可能被默认模型挡住</strong>：点 Verify 时 Cursor 默认会拿 <code>gpt-4o</code> 或已勾选的第一个模型发测试请求。如果你的中转站 Key 分组里没有这个模型，就会报 404/403，先把不需要的默认模型取消勾选。</li>
+          <li><strong>请求仍会经 Cursor 服务器中转</strong>：Cursor 发起自定义 Key 请求时通常先发往其后端再请求你的 Base URL，因此<strong>本地 localhost 地址无法直接填入</strong>，中转站必须是公网 HTTPS 域名。</li>
+        </ul>
+      </section>
+      <section id="troubleshoot">
+        <h2>Verify 失败时的快速排查</h2>
+
+        <ol>
+          <li>只勾选 1 个你刚用 curl 测通的模型 ID，取消其他所有默认模型后再点 Verify。</li>
+          <li>检查中转站是否开启了“仅限国内 IP 访问”或 Cloudflare 质检拦截——Cursor 后端出口多为海外 IP，若站点拦截海外 IP 会直接 403/502。</li>
+          <li>如果你需要完整自主 Agent 体验且全流量直连中转站，可以同时了解 <a href="/guides/cline/">Cline / Roo Code</a> 或 <a href="/guides/claude-code/">Claude Code</a>。</li>
+        </ol>
+      </section>
+
+      <section id="faq">
+        <h2>常见问题</h2>
+        <details class="faq-item"><summary>为什么 curl 在本地能通，填进 Cursor 点 Verify 却 403？</summary><p>常见原因有两个：一是 Cursor 默认测试了你分组里没权限的模型；二是 Cursor 服务器出口是海外 IP，而中转站开启了地区限制或 WAF 拦截。</p></details>        <details class="faq-item"><summary>Cursor 能通过 Override Base URL 调用 Claude 或 DeepSeek 吗？</summary><p>只要你的中转站把这些模型封装在 OpenAI 兼容接口里，在 Cursor 手动 + Add model 填入站点对应的模型 ID，取消默认模型后即可尝试调用。</p></details>
+      </section>
+
+      <section id="next">
+        <h2>接下来看什么</h2>
+        <div class="cta-row"><a class="btn btn-outline" href="/guides/cline/">Cline / Roo Code 接入</a><a class="btn btn-outline" href="/guides/base-url/">Base URL 规范</a><a class="btn btn-outline" href="/guides/error-401/">401 报错排查</a></div>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>&copy; 2026 中转站科普 · 内容仅供参考，不构成任何担保或推荐</span>
+    <span><a href="/guides/">接入与排错指南</a> · <a href="/stations/">中转站推荐榜</a></span>
+  </div>
+</footer>
+</body>
+</html>

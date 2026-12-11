@@ -2,10 +2,13 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="content-language" content="zh-CN">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 中转站是什么？newapi、sub2api、CPA 三类程序区别与避坑指南（2026）</title>
+<title>AI 中转站是什么？newapi/sub2api/CPA 区别与避坑（2026）</title>
 <meta name="description" content="一篇讲清楚 AI API 中转站：newapi、sub2api、CPA 三类程序的区别，服务器和网络怎么选，倍率和真实成本怎么算，便宜渠道从哪来、风险在哪，以及挑选靠谱平台的五条判断标准。">
 <link rel="canonical" href="https://aituijian.github.io/">
+<link rel="alternate" hreflang="zh-CN" href="https://aituijian.github.io/">
+<link rel="alternate" hreflang="x-default" href="https://aituijian.github.io/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="中转站科普">
@@ -98,10 +101,11 @@ var _hmt = _hmt || [];
       <h1>AI API 中转站是什么？一篇讲清楚 newapi、sub2api、CPA 和怎么挑靠谱平台</h1>
       <p>中转站是介于你和 OpenAI、Anthropic、Google 等官方模型之间的一层转发服务：它帮你处理支付、网络和账号问题，把 API 用更低门槛的方式分发给你用。这篇整理了中转站常见的技术架构、计费原理、渠道风险，以及挑选时该看哪些指标，最后附了一份按数据整理的中转站参考榜。</p>
       <div class="cta-row">
-        <a class="btn" href="/stations/">查看 200 家中转站推荐 →</a>
+        <a class="btn" href="/guides/">查看 17 篇接入与排错手册 →</a>
+        <a class="btn btn-outline" href="/stations/">200 家中转站参考榜</a>
         <a class="btn btn-outline" href="#checklist">先看怎么避坑</a>
       </div>
-      <p class="updated">数据更新于 <!-- DATE_START -->2026-12-08<!-- DATE_END -->，内容会随行情持续更新。</p>
+      <p class="updated">数据更新于 <!-- DATE_START -->2026-12-11<!-- DATE_END -->，内容会随行情持续更新。</p>
     </div>
   </div>
 
@@ -240,7 +244,7 @@ print(resp.choices[0].message.content)
   -H "Content-Type: application/json" \
   -d '{"model": "模型名称", "messages": [{"role": "user", "content": "hello"}]}'
 </code></pre>
-        <p>如果主要是用 AI 写代码，很多中转站也提供一键配置文档，可以直接接进 Claude Code、Cline、Cursor 这类工具，不用自己写调用代码。</p>
+        <p>如果主要是用 AI 写代码，可以直接按工具查阅实操教程：<a href="/guides/claude-code/">Claude Code 接入</a>、<a href="/guides/codex/">Codex CLI 配置</a>、<a href="/guides/cursor/">Cursor 接中转站</a>、<a href="/guides/cline/">Cline / Roo Code</a>、<a href="/guides/cherry-studio/">Cherry Studio</a>；遇到报错可直接对照 <a href="/guides/errors/">401 / 404 / 429 排查表</a> 或 <a href="/guides/verify-model/">模型降智与套壳核验方法</a>。</p>
         <p class="callout">任何接入方式都只需要令牌，不需要你的官方账号密码。凡是要求账号密码或邮箱验证码"代开通"的，直接跳过。</p>
       </section>
 
@@ -264,80 +268,80 @@ print(resp.choices[0].message.content)
 
       <section id="picks">
         <h2>精选中转站参考（Top 12）</h2>
-        <p>下面按数据整理的榜单里排名靠前的 12 家（<!-- DATE_START -->2026-12-08<!-- DATE_END --> 更新），完整 200 家名单和详细指标在 <a href="/stations/">中转站推荐榜</a>。</p>
+        <p>下面按数据整理的榜单里排名靠前的 12 家（<!-- DATE_START -->2026-12-11<!-- DATE_END --> 更新），完整 200 家名单和详细指标在 <a href="/stations/">中转站推荐榜</a>。</p>
         <div class="pick-grid" id="picks-grid">
           <!-- PICKS_START -->
 
           <div class="pick-card">
             <div class="rank">第 1 名</div>
-            <div class="name"><a href="https://www.hvoyai.com/sites/tokenshophomes/" target="_blank" rel="nofollow noopener noreferrer">tokenshop</a></div>
-            <div class="meta">OpenAI、Anthropic、SpaceXAI</div>
+            <div class="name"><a href="https://www.hvoyai.com/sites/totokenscc/" target="_blank" rel="nofollow noopener noreferrer">ToTokens</a></div>
+            <div class="meta">OpenAI、Anthropic、Google</div>
           </div>
 
           <div class="pick-card">
             <div class="rank">第 2 名</div>
-            <div class="name"><a href="https://www.hvoyai.com/sites/guaguaguauk/" target="_blank" rel="nofollow noopener noreferrer">SunnyPumpkinAPI</a></div>
-            <div class="meta">暂未公开具体模型清单</div>
+            <div class="name"><a href="https://www.hvoyai.com/sites/yundulol/" target="_blank" rel="nofollow noopener noreferrer">云渡</a></div>
+            <div class="meta">OpenAI、Anthropic、DeepSeek</div>
           </div>
 
           <div class="pick-card">
             <div class="rank">第 3 名</div>
-            <div class="name"><a href="https://www.hvoyai.com/sites/traxnodecom/" target="_blank" rel="nofollow noopener noreferrer">Traxnode</a></div>
-            <div class="meta">暂未公开具体模型清单</div>
+            <div class="name"><a href="https://www.hvoyai.com/sites/originmodelflaredev/" target="_blank" rel="nofollow noopener noreferrer">Modelflare</a></div>
+            <div class="meta">Anthropic、OpenAI、Google</div>
           </div>
 
           <div class="pick-card">
             <div class="rank">第 4 名</div>
-            <div class="name"><a href="https://www.hvoyai.com/sites/huanapicom/" target="_blank" rel="nofollow noopener noreferrer">换API</a></div>
-            <div class="meta">暂未公开具体模型清单</div>
+            <div class="name"><a href="https://www.hvoyai.com/sites/toolcodecc/" target="_blank" rel="nofollow noopener noreferrer">ToolCode</a></div>
+            <div class="meta">OpenAI、Anthropic、DeepSeek</div>
           </div>
 
           <div class="pick-card">
             <div class="rank">第 5 名</div>
-            <div class="name"><a href="https://www.hvoyai.com/sites/aiflashapitop/" target="_blank" rel="nofollow noopener noreferrer">闪电API</a></div>
-            <div class="meta">暂未公开具体模型清单</div>
+            <div class="name"><a href="https://www.hvoyai.com/sites/lingsuansi/" target="_blank" rel="nofollow noopener noreferrer">灵算</a></div>
+            <div class="meta">OpenAI、Anthropic、DeepSeek</div>
           </div>
 
           <div class="pick-card">
             <div class="rank">第 6 名</div>
-            <div class="name"><a href="https://www.hvoyai.com/sites/aixlyunpro/" target="_blank" rel="nofollow noopener noreferrer">小流云</a></div>
-            <div class="meta">暂未公开具体模型清单</div>
+            <div class="name"><a href="https://www.hvoyai.com/sites/88apinet/" target="_blank" rel="nofollow noopener noreferrer">88API Token聚合平台</a></div>
+            <div class="meta">OpenAI、Anthropic、xAI</div>
           </div>
 
           <div class="pick-card">
             <div class="rank">第 7 名</div>
-            <div class="name"><a href="https://www.hvoyai.com/sites/aimonikertop/" target="_blank" rel="nofollow noopener noreferrer">Moniker</a></div>
-            <div class="meta">Anthropic、OpenAI、SpaceXAI</div>
+            <div class="name"><a href="https://www.hvoyai.com/sites/9527codes/" target="_blank" rel="nofollow noopener noreferrer">9527code</a></div>
+            <div class="meta">OpenAI、Anthropic、Google</div>
           </div>
 
           <div class="pick-card">
             <div class="rank">第 8 名</div>
-            <div class="name"><a href="https://www.hvoyai.com/sites/apitimebackwardcom/" target="_blank" rel="nofollow noopener noreferrer">FastCode</a></div>
-            <div class="meta">暂未公开具体模型清单</div>
+            <div class="name"><a href="https://www.hvoyai.com/sites/sudengcc/" target="_blank" rel="nofollow noopener noreferrer">速蹬</a></div>
+            <div class="meta">OpenAI、Anthropic、DeepSeek</div>
           </div>
 
           <div class="pick-card">
             <div class="rank">第 9 名</div>
-            <div class="name"><a href="https://www.hvoyai.com/sites/cooperapicom/" target="_blank" rel="nofollow noopener noreferrer">Cooper-API</a></div>
-            <div class="meta">暂未公开具体模型清单</div>
+            <div class="name"><a href="https://www.hvoyai.com/sites/linlongscom/" target="_blank" rel="nofollow noopener noreferrer">灵珑AI</a></div>
+            <div class="meta">OpenAI、Google、Anthropic</div>
           </div>
 
           <div class="pick-card">
             <div class="rank">第 10 名</div>
-            <div class="name"><a href="https://www.hvoyai.com/sites/sssaicodecom/" target="_blank" rel="nofollow noopener noreferrer">SSSAICode</a></div>
-            <div class="meta">暂未公开具体模型清单</div>
+            <div class="name"><a href="https://www.hvoyai.com/sites/chiyicncom/" target="_blank" rel="nofollow noopener noreferrer">词易</a></div>
+            <div class="meta">OpenAI、Anthropic、Google</div>
           </div>
 
           <div class="pick-card">
             <div class="rank">第 11 名</div>
-            <div class="name"><a href="https://www.hvoyai.com/sites/max20cn/" target="_blank" rel="nofollow noopener noreferrer">baby</a></div>
-            <div class="meta">暂未公开具体模型清单</div>
+            <div class="name"><a href="https://www.hvoyai.com/sites/znbcodecom/" target="_blank" rel="nofollow noopener noreferrer">ZNB.ai</a></div>
+            <div class="meta">Anthropic、OpenAI、DeepSeek</div>
           </div>
 
           <div class="pick-card">
             <div class="rank">第 12 名</div>
-            <div class="name"><a href="https://www.hvoyai.com/sites/apilelewebcn/" target="_blank" rel="nofollow noopener noreferrer">Ai乐</a></div>
-            <div class="meta">暂未公开具体模型清单</div>
+            <div class="name"><a href="https://www.hvoyai.com/sites/omniakeycom/" target="_blank" rel="nofollow noopener noreferrer">OmniaKey</a></div>
+            <div class="meta">阿里云、Anthropic、ByteDance</div>
           </div>
           <!-- PICKS_END -->
         </div>
@@ -362,7 +366,7 @@ print(resp.choices[0].message.content)
 <footer class="site-footer">
   <div class="container">
     <span>&copy; 2026 中转站科普 · 内容仅供参考，不构成任何担保或推荐</span>
-    <span><a href="/stations/">中转站推荐榜</a></span>
+    <span><a href="/guides/">接入与排错指南</a> · <a href="/stations/">中转站推荐榜</a></span>
   </div>
 </footer>
 </body>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="content-language" content="zh-CN">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>沉浸式翻译接中转站：完整地址、并发控制与省钱设置</title>
+<meta name="description" content="沉浸式翻译配置第三方 AI 中转站教程：自定义 API 接口地址写法、调低每秒并发防 429、合并段落省 Token，以及单独限额 Key 的安全习惯。">
+<link rel="canonical" href="https://aituijian.github.io/guides/immersive-translate/">
+<link rel="alternate" hreflang="zh-CN" href="https://aituijian.github.io/guides/immersive-translate/">
+<link rel="alternate" hreflang="x-default" href="https://aituijian.github.io/guides/immersive-translate/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="中转站科普">
+<meta property="og:title" content="沉浸式翻译接中转站：完整地址、并发控制与省钱设置">
+<meta property="og:description" content="沉浸式翻译配置第三方 AI 中转站教程：自定义 API 接口地址写法、调低每秒并发防 429、合并段落省 Token，以及单独限额 Key 的安全习惯。">
+<meta property="og:url" content="https://aituijian.github.io/guides/immersive-translate/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "沉浸式翻译怎么接中转站", "description": "沉浸式翻译配置第三方 AI 中转站教程：自定义 API 接口地址写法、调低每秒并发防 429、合并段落省 Token，以及单独限额 Key 的安全习惯。", "inLanguage": "zh-CN", "dateModified": "2026-12-11", "mainEntityOfPage": "https://aituijian.github.io/guides/immersive-translate/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "中转站科普", "item": "https://aituijian.github.io/"}, {"@type": "ListItem", "position": 2, "name": "接入与排错指南", "item": "https://aituijian.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "沉浸式翻译怎么接中转站", "item": "https://aituijian.github.io/guides/immersive-translate/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "沉浸式翻译测试通过，但浏览网页时一直报 429 怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "长网页瞬间并发太高触发了中转站 RPM 限制。把“每秒最大请求数”降到 2～3，把“每次请求最大段落数”调大以减少请求次数。"}}, {"@type": "Question", "name": "沉浸式翻译填了 https://站点/v1 却报 404？", "acceptedAnswer": {"@type": "Answer", "text": "沉浸式翻译的“自定义 API 接口地址”一般要求填到 /v1/chat/completions 为止，补全后再点测试。"}}]}]}</script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?9f8f0ae7252eb5810e75bc1a3bed33d7";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#eef1ec"/><path d="M16 40 L28 22 L36 34 L48 18" stroke="#2f6b3a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="18" r="4" fill="#2f6b3a"/></svg>
+      中转站科普
+    </a>
+    <nav class="main-nav">
+      <a href="/#what-is">科普</a>
+      <a href="/guides/">接入指南</a>
+      <a href="/stations/">中转站推荐榜</a>
+      <a href="/#faq">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="container">
+      <p class="updated">接入与排错指南 · 更新于 2026-12-11</p>
+      <h1>沉浸式翻译怎么接中转站</h1>
+      <p>填准完整接口路径，再把并发和模型配对，翻译长文章又稳又省钱。</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <nav class="toc" aria-label="页面目录">
+      <h2>目录</h2>
+      <ol><li><a href="#setup">沉浸式翻译接入中转站设置步骤</a></li><li><a href="#rate">最关键一步：把每秒最大请求数降下来</a></li><li><a href="#cost">给翻译插件单独配一把低额 Key</a></li></ol>
+    </nav>
+
+    <article>
+      <section id="setup">
+        <h2>沉浸式翻译接入中转站设置步骤</h2>
+
+        <ol>
+          <li>打开沉浸式翻译扩展 → <strong>设置 → 翻译服务</strong>，开启 <strong>OpenAI</strong>（或在底部添加“自定义 OpenAI 兼容服务”）。</li>
+          <li>填入中转站的 <strong>API Key</strong>。</li>
+          <li>展开 <strong>自定义 API 接口地址</strong>：沉浸式翻译通常要求填写完整接口地址 <code>https://你的站点/v1/chat/completions</code>（留意输入框自带的占位示例，若示例含 <code>/chat/completions</code> 就按完整地址填）。</li>
+          <li>在模型中选择“自定义模型”，填入轻量高性价比模型 ID（如 DeepSeek、Flash 或 Mini 系列），点“测试服务”确认通过。</li>
+        </ol>
+      </section>
+      <section id="rate">
+        <h2>最关键一步：把每秒最大请求数降下来</h2>
+
+        <p>沉浸式翻译打开一篇长网页时，会瞬间把几十个段落并发发给 API。<strong>如果不调并发，极易触发中转站 429 限流或把昂贵模型的余额几分钟刷光</strong>：</p>
+        <ul>
+          <li><strong>每秒最大请求数</strong>：建议先设为 <code>2</code>～<code>5</code>，稳定后再微调。</li>
+          <li><strong>每次请求最大段落数</strong>：调到 <code>4</code>～<code>8</code>，合并短段落能明显省掉重复 System Prompt 的输入 Token。</li>
+          <li><strong>不要用昂贵旗舰推理模型做全页翻译</strong>：推理模型会输出大量隐藏思考 Token，速度慢且贵 10 倍以上，优先选非思考类轻量模型。</li>
+        </ul>
+      </section>
+      <section id="cost">
+        <h2>给翻译插件单独配一把低额 Key</h2>
+
+        <p>去中转站后台专门建一把名为 <code>translate</code> 的令牌，限制只允许调用 1～2 个便宜模型，并设一个小额度上限。哪怕误点“翻译整本 PDF”，也绝不会误伤你的编程主力额度。</p>
+      </section>
+
+      <section id="faq">
+        <h2>常见问题</h2>
+        <details class="faq-item"><summary>沉浸式翻译测试通过，但浏览网页时一直报 429 怎么办？</summary><p>长网页瞬间并发太高触发了中转站 RPM 限制。把“每秒最大请求数”降到 2～3，把“每次请求最大段落数”调大以减少请求次数。</p></details>        <details class="faq-item"><summary>沉浸式翻译填了 https://站点/v1 却报 404？</summary><p>沉浸式翻译的“自定义 API 接口地址”一般要求填到 /v1/chat/completions 为止，补全后再点测试。</p></details>
+      </section>
+
+      <section id="next">
+        <h2>接下来看什么</h2>
+        <div class="cta-row"><a class="btn btn-outline" href="/guides/error-429/">429 限流解决</a><a class="btn btn-outline" href="/guides/key-safety/">单独限额 Key</a><a class="btn btn-outline" href="/guides/base-url/">Base URL 规范</a></div>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>&copy; 2026 中转站科普 · 内容仅供参考，不构成任何担保或推荐</span>
+    <span><a href="/guides/">接入与排错指南</a> · <a href="/stations/">中转站推荐榜</a></span>
+  </div>
+</footer>
+</body>
+</html>
