@@ -1,6 +1,6 @@
 {
-  "sourceUpdatedDate": "2026-12-11",
-  "generatedAt": "2026-12-11T01:47:27.135128+00:00",
+  "sourceUpdatedDate": "2026-12-12",
+  "generatedAt": "2026-12-12T12:38:27.038950+00:00",
   "count": 200,
   "stations": [
     {
@@ -16,10 +16,10 @@
         "Google",
         "xAI"
       ],
-      "uptime": 89.7,
-      "latencyMs": 4800,
-      "userRating": 4.2,
-      "ratingCount": 10,
+      "uptime": 96.6,
+      "latencyMs": 5110,
+      "userRating": 4.2727272727272725,
+      "ratingCount": 11,
       "paymentMethods": [
         "USDT",
         "微信",
@@ -29,7 +29,7 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-02-14",
-      "summary": "ToTokens 接入了 37 种模型，包含 OpenAI、Anthropic、Google 等，近期在线率 89.7%，平均响应约 4800ms。该站支持退款，可开发票。"
+      "summary": "ToTokens 接入了 37 种模型，包含 OpenAI、Anthropic、Google 等，近期在线率 96.6%，平均响应约 5110ms。该站支持退款，可开发票。"
     },
     {
       "slug": "2-site",
@@ -44,8 +44,8 @@
         "DeepSeek",
         "Google"
       ],
-      "uptime": 99.4,
-      "latencyMs": 4080,
+      "uptime": 100,
+      "latencyMs": 3890,
       "userRating": 5,
       "ratingCount": 4,
       "paymentMethods": [
@@ -79,8 +79,8 @@
         "MiniMax",
         "小米"
       ],
-      "uptime": 98.3,
-      "latencyMs": 7760,
+      "uptime": 98.1,
+      "latencyMs": 7380,
       "userRating": 3.9130434782608696,
       "ratingCount": 46,
       "paymentMethods": [
@@ -93,7 +93,7 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-06-27",
-      "summary": "上线于 2026-06-27，Modelflare 目前 接入了 62 种模型（Anthropic、OpenAI、Google 等），近期在线率 98.3%，用户评分 3.9130434782608696 分（46 人评价）。该站支持退款，可开发票。"
+      "summary": "上线于 2026-06-27，Modelflare 目前 接入了 62 种模型（Anthropic、OpenAI、Google 等），近期在线率 98.1%，用户评分 3.9130434782608696 分（46 人评价）。该站支持退款，可开发票。"
     },
     {
       "slug": "4-toolcode",
@@ -101,7 +101,7 @@
       "sourceRank": 4,
       "name": "ToolCode",
       "url": "https://www.hvoyai.com/sites/toolcodecc/",
-      "modelCount": 38,
+      "modelCount": 36,
       "models": [
         "OpenAI",
         "Anthropic",
@@ -111,7 +111,7 @@
         "Cursor"
       ],
       "uptime": 100,
-      "latencyMs": 3640,
+      "latencyMs": 3580,
       "userRating": 5,
       "ratingCount": 1,
       "paymentMethods": [
@@ -123,45 +123,12 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2025-12-01",
-      "summary": "ToolCode 接入了 38 种模型，包含 OpenAI、Anthropic、DeepSeek 等，近期在线率 100%，平均响应约 3640ms。该站支持退款，可开发票。"
+      "summary": "ToolCode 接入了 36 种模型，包含 OpenAI、Anthropic、DeepSeek 等，近期在线率 100%，平均响应约 3580ms。该站支持退款，可开发票。"
     },
     {
-      "slug": "5-site",
+      "slug": "5-88api-token",
       "rank": 5,
       "sourceRank": 5,
-      "name": "灵算",
-      "url": "https://www.hvoyai.com/sites/lingsuansi/",
-      "modelCount": 32,
-      "models": [
-        "OpenAI",
-        "Anthropic",
-        "DeepSeek",
-        "Google",
-        "月之暗面",
-        "智谱",
-        "MiniMax",
-        "xAI"
-      ],
-      "uptime": 98.1,
-      "latencyMs": 4490,
-      "userRating": 4.428571428571429,
-      "ratingCount": 14,
-      "paymentMethods": [
-        "USDT",
-        "微信",
-        "支付宝",
-        "对公转账",
-        "信用卡"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2026-01-01",
-      "summary": "灵算 支持 USDT、微信、支付宝、对公转账、信用卡 付款，接入了 32 种模型，其中含 OpenAI、Anthropic、DeepSeek，用户评分 4.428571428571429 分（14 人评价）。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "6-88api-token",
-      "rank": 6,
-      "sourceRank": 6,
       "name": "88API Token聚合平台",
       "url": "https://www.hvoyai.com/sites/88apinet/",
       "modelCount": 74,
@@ -179,8 +146,8 @@
         "腾讯",
         "小米"
       ],
-      "uptime": 97.2,
-      "latencyMs": 5360,
+      "uptime": 98.5,
+      "latencyMs": 5290,
       "userRating": 5,
       "ratingCount": 3,
       "paymentMethods": [
@@ -192,12 +159,68 @@
       "supportsRefund": false,
       "supportsInvoice": true,
       "establishedDate": "2026-05-01",
-      "summary": "上线于 2026-05-01，88API Token聚合平台 目前 接入了 74 种模型（OpenAI、Anthropic、xAI 等），近期在线率 97.2%，用户评分 5 分（3 人评价）。该站可开发票。"
+      "summary": "88API Token聚合平台 支持 USDT、支付宝、对公转账、信用卡 付款，接入了 74 种模型，其中含 OpenAI、Anthropic、xAI，用户评分 5 分（3 人评价）。该站可开发票。"
     },
     {
-      "slug": "7-9527code",
+      "slug": "6-site",
+      "rank": 6,
+      "sourceRank": 6,
+      "name": "词易",
+      "url": "https://www.hvoyai.com/sites/chiyicncom/",
+      "modelCount": 49,
+      "models": [
+        "OpenAI",
+        "Anthropic",
+        "Google",
+        "DeepSeek",
+        "MiniMax",
+        "智谱",
+        "xAI"
+      ],
+      "uptime": 96,
+      "latencyMs": 5690,
+      "userRating": 4.428571428571429,
+      "ratingCount": 7,
+      "paymentMethods": [
+        "微信",
+        "支付宝",
+        "对公转账"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": true,
+      "establishedDate": "2026-04-08",
+      "summary": "上线于 2026-04-08，词易 目前 接入了 49 种模型（OpenAI、Anthropic、Google 等），近期在线率 96%，用户评分 4.428571428571429 分（7 人评价）。该站支持退款，可开发票。"
+    },
+    {
+      "slug": "7-api",
       "rank": 7,
       "sourceRank": 7,
+      "name": "合聚API",
+      "url": "https://www.hvoyai.com/sites/hejuapicom/",
+      "modelCount": 27,
+      "models": [
+        "OpenAI",
+        "Anthropic",
+        "DeepSeek"
+      ],
+      "uptime": 99.5,
+      "latencyMs": 6050,
+      "userRating": null,
+      "ratingCount": 0,
+      "paymentMethods": [
+        "微信",
+        "支付宝",
+        "对公转账"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": true,
+      "establishedDate": "2026-08-08",
+      "summary": "合聚API 接入了 27 种模型，包含 OpenAI、Anthropic、DeepSeek 等，近期在线率 99.5%，平均响应约 6050ms。该站支持退款，可开发票。"
+    },
+    {
+      "slug": "8-9527code",
+      "rank": 8,
+      "sourceRank": 8,
       "name": "9527code",
       "url": "https://www.hvoyai.com/sites/9527codes/",
       "modelCount": 92,
@@ -213,8 +236,8 @@
         "ByteDance",
         "xAI"
       ],
-      "uptime": 95,
-      "latencyMs": 7790,
+      "uptime": 96.6,
+      "latencyMs": 8610,
       "userRating": 4.852459016393443,
       "ratingCount": 61,
       "paymentMethods": [
@@ -226,42 +249,38 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2025-10-20",
-      "summary": "9527code 接入了 92 种模型，包含 OpenAI、Anthropic、Google 等，近期在线率 95%，平均响应约 7790ms。该站支持退款，可开发票。"
+      "summary": "9527code 支持 USDT、微信、支付宝、对公转账 付款，接入了 92 种模型，其中含 OpenAI、Anthropic、Google，用户评分 4.852459016393443 分（61 人评价）。该站支持退款，可开发票。"
     },
     {
-      "slug": "8-site",
-      "rank": 8,
-      "sourceRank": 8,
-      "name": "速蹬",
-      "url": "https://www.hvoyai.com/sites/sudengcc/",
-      "modelCount": 32,
+      "slug": "9-aipipe",
+      "rank": 9,
+      "sourceRank": 9,
+      "name": "AIpipe",
+      "url": "https://www.hvoyai.com/sites/aipipepro/",
+      "modelCount": 33,
       "models": [
-        "OpenAI",
         "Anthropic",
         "DeepSeek",
-        "Google",
-        "智谱"
+        "OpenAI",
+        "xAI"
       ],
-      "uptime": 100,
-      "latencyMs": 4300,
-      "userRating": null,
-      "ratingCount": 0,
+      "uptime": 99.5,
+      "latencyMs": 6690,
+      "userRating": 5,
+      "ratingCount": 1,
       "paymentMethods": [
         "USDT",
-        "微信",
-        "支付宝",
-        "对公转账",
-        "信用卡"
+        "支付宝"
       ],
       "supportsRefund": true,
       "supportsInvoice": true,
-      "establishedDate": "2025-11-13",
-      "summary": "速蹬 支持 USDT、微信、支付宝、对公转账、信用卡 付款，接入了 32 种模型，其中含 OpenAI、Anthropic、DeepSeek，尚未积累足够评分。该站支持退款，可开发票。"
+      "establishedDate": "2026-05-10",
+      "summary": "上线于 2026-05-10，AIpipe 目前 接入了 33 种模型（Anthropic、DeepSeek、OpenAI 等），近期在线率 99.5%，用户评分 5 分（1 人评价）。该站支持退款，可开发票。"
     },
     {
-      "slug": "9-ai",
-      "rank": 9,
-      "sourceRank": 9,
+      "slug": "10-ai",
+      "rank": 10,
+      "sourceRank": 10,
       "name": "灵珑AI",
       "url": "https://www.hvoyai.com/sites/linlongscom/",
       "modelCount": 48,
@@ -276,7 +295,7 @@
         "xAI"
       ],
       "uptime": 100,
-      "latencyMs": 3380,
+      "latencyMs": 3600,
       "userRating": null,
       "ratingCount": 0,
       "paymentMethods": [
@@ -287,37 +306,7 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-06-01",
-      "summary": "上线于 2026-06-01，灵珑AI 目前 接入了 48 种模型（OpenAI、Google、Anthropic 等），近期在线率 100%，尚未积累足够评分。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "10-site",
-      "rank": 10,
-      "sourceRank": 10,
-      "name": "词易",
-      "url": "https://www.hvoyai.com/sites/chiyicncom/",
-      "modelCount": 49,
-      "models": [
-        "OpenAI",
-        "Anthropic",
-        "Google",
-        "DeepSeek",
-        "MiniMax",
-        "智谱",
-        "xAI"
-      ],
-      "uptime": 99.4,
-      "latencyMs": 6400,
-      "userRating": 4.428571428571429,
-      "ratingCount": 7,
-      "paymentMethods": [
-        "微信",
-        "支付宝",
-        "对公转账"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2026-04-08",
-      "summary": "词易 接入了 49 种模型，包含 OpenAI、Anthropic、Google 等，近期在线率 99.4%，平均响应约 6400ms。该站支持退款，可开发票。"
+      "summary": "灵珑AI 接入了 48 种模型，包含 OpenAI、Google、Anthropic 等，近期在线率 100%，平均响应约 3600ms。该站支持退款，可开发票。"
     },
     {
       "slug": "11-znb-ai",
@@ -336,8 +325,8 @@
         "智谱",
         "xAI"
       ],
-      "uptime": 97.1,
-      "latencyMs": 6720,
+      "uptime": 100,
+      "latencyMs": 6500,
       "userRating": 5,
       "ratingCount": 1,
       "paymentMethods": [
@@ -351,9 +340,42 @@
       "summary": "ZNB.ai 支持 USDT、微信、支付宝 付款，接入了 41 种模型，其中含 Anthropic、OpenAI、DeepSeek，用户评分 5 分（1 人评价）。该站支持退款。"
     },
     {
-      "slug": "12-omniakey",
+      "slug": "12-site",
       "rank": 12,
       "sourceRank": 12,
+      "name": "灵算",
+      "url": "https://www.hvoyai.com/sites/lingsuansi/",
+      "modelCount": 30,
+      "models": [
+        "OpenAI",
+        "Anthropic",
+        "DeepSeek",
+        "Google",
+        "智谱",
+        "MiniMax",
+        "月之暗面",
+        "xAI"
+      ],
+      "uptime": 100,
+      "latencyMs": 4370,
+      "userRating": 4.428571428571429,
+      "ratingCount": 14,
+      "paymentMethods": [
+        "USDT",
+        "微信",
+        "支付宝",
+        "对公转账",
+        "信用卡"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": true,
+      "establishedDate": "2026-01-01",
+      "summary": "上线于 2026-01-01，灵算 目前 接入了 30 种模型（OpenAI、Anthropic、DeepSeek 等），近期在线率 100%，用户评分 4.428571428571429 分（14 人评价）。该站支持退款，可开发票。"
+    },
+    {
+      "slug": "13-omniakey",
+      "rank": 13,
+      "sourceRank": 13,
       "name": "OmniaKey",
       "url": "https://www.hvoyai.com/sites/omniakeycom/",
       "modelCount": 264,
@@ -378,8 +400,8 @@
         "智谱",
         "美团"
       ],
-      "uptime": 99.9,
-      "latencyMs": 5540,
+      "uptime": 99.6,
+      "latencyMs": 5590,
       "userRating": null,
       "ratingCount": 0,
       "paymentMethods": [
@@ -392,152 +414,12 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2025-08-02",
-      "summary": "上线于 2025-08-02，OmniaKey 目前 接入了 264 种模型（阿里云、Anthropic、ByteDance 等），近期在线率 99.9%，尚未积累足够评分。该站支持退款，可开发票。"
+      "summary": "OmniaKey 接入了 264 种模型，包含 阿里云、Anthropic、ByteDance 等，近期在线率 99.6%，平均响应约 5590ms。该站支持退款，可开发票。"
     },
     {
-      "slug": "13-yushi",
-      "rank": 13,
-      "sourceRank": 13,
-      "name": "余时Yushi",
-      "url": "https://www.hvoyai.com/sites/aixyushicom/",
-      "modelCount": 24,
-      "models": [
-        "OpenAI",
-        "Anthropic",
-        "DeepSeek",
-        "月之暗面",
-        "ByteDance",
-        "Google",
-        "智谱",
-        "xAI"
-      ],
-      "uptime": 87.5,
-      "latencyMs": 5150,
-      "userRating": null,
-      "ratingCount": 0,
-      "paymentMethods": [
-        "微信",
-        "支付宝"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2026-10-17",
-      "summary": "余时Yushi 接入了 24 种模型，包含 OpenAI、Anthropic、DeepSeek 等，近期在线率 87.5%，平均响应约 5150ms。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "14-sudocode",
+      "slug": "14-sidrune",
       "rank": 14,
       "sourceRank": 14,
-      "name": "SudoCode",
-      "url": "https://www.hvoyai.com/sites/sudocodechat/",
-      "modelCount": 26,
-      "models": [
-        "Anthropic",
-        "OpenAI",
-        "DeepSeek"
-      ],
-      "uptime": 82.6,
-      "latencyMs": 10050,
-      "userRating": 4.777777777777778,
-      "ratingCount": 9,
-      "paymentMethods": [
-        "USDT",
-        "微信",
-        "支付宝",
-        "对公转账"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2026-05-01",
-      "summary": "SudoCode 支持 USDT、微信、支付宝、对公转账 付款，接入了 26 种模型，其中含 Anthropic、OpenAI、DeepSeek，用户评分 4.777777777777778 分（9 人评价）。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "15-buytoken",
-      "rank": 15,
-      "sourceRank": 15,
-      "name": "BuyToken",
-      "url": "https://www.hvoyai.com/sites/buytokenus/",
-      "modelCount": 38,
-      "models": [
-        "Anthropic",
-        "OpenAI",
-        "Google",
-        "DeepSeek",
-        "MiniMax",
-        "月之暗面",
-        "智谱",
-        "xAI"
-      ],
-      "uptime": 95.1,
-      "latencyMs": 7630,
-      "userRating": 5,
-      "ratingCount": 1,
-      "paymentMethods": [
-        "微信",
-        "支付宝",
-        "对公转账"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2025-06-01",
-      "summary": "上线于 2025-06-01，BuyToken 目前 接入了 38 种模型（Anthropic、OpenAI、Google 等），近期在线率 95.1%，用户评分 5 分（1 人评价）。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "16-aipipe",
-      "rank": 16,
-      "sourceRank": 16,
-      "name": "AIpipe",
-      "url": "https://www.hvoyai.com/sites/aipipepro/",
-      "modelCount": 33,
-      "models": [
-        "Anthropic",
-        "DeepSeek",
-        "OpenAI",
-        "xAI"
-      ],
-      "uptime": 88.9,
-      "latencyMs": 6250,
-      "userRating": 5,
-      "ratingCount": 1,
-      "paymentMethods": [
-        "USDT",
-        "支付宝"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2026-05-10",
-      "summary": "AIpipe 接入了 33 种模型，包含 Anthropic、DeepSeek、OpenAI 等，近期在线率 88.9%，平均响应约 6250ms。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "17-api",
-      "rank": 17,
-      "sourceRank": 17,
-      "name": "合聚API",
-      "url": "https://www.hvoyai.com/sites/hejuapicom/",
-      "modelCount": 27,
-      "models": [
-        "OpenAI",
-        "Anthropic",
-        "DeepSeek"
-      ],
-      "uptime": 37.3,
-      "latencyMs": 5680,
-      "userRating": null,
-      "ratingCount": 0,
-      "paymentMethods": [
-        "微信",
-        "支付宝",
-        "对公转账"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2026-08-08",
-      "summary": "合聚API 支持 微信、支付宝、对公转账 付款，接入了 27 种模型，其中含 OpenAI、Anthropic、DeepSeek，尚未积累足够评分。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "18-sidrune",
-      "rank": 18,
-      "sourceRank": 18,
       "name": "sidrune",
       "url": "https://www.hvoyai.com/sites/sidruneai/",
       "modelCount": 73,
@@ -551,8 +433,8 @@
         "智谱",
         "xAI"
       ],
-      "uptime": 77.3,
-      "latencyMs": 9480,
+      "uptime": 92.6,
+      "latencyMs": 7580,
       "userRating": null,
       "ratingCount": 0,
       "paymentMethods": [
@@ -562,12 +444,72 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-05-12",
-      "summary": "上线于 2026-05-12，sidrune 目前 接入了 73 种模型（Anthropic、OpenAI、Google 等），近期在线率 77.3%，尚未积累足够评分。该站支持退款，可开发票。"
+      "summary": "sidrune 支持 微信、支付宝 付款，接入了 73 种模型，其中含 Anthropic、OpenAI、Google，尚未积累足够评分。该站支持退款，可开发票。"
     },
     {
-      "slug": "19-site",
-      "rank": 19,
-      "sourceRank": 19,
+      "slug": "15-buytoken",
+      "rank": 15,
+      "sourceRank": 15,
+      "name": "BuyToken",
+      "url": "https://www.hvoyai.com/sites/buytokenus/",
+      "modelCount": 41,
+      "models": [
+        "Anthropic",
+        "OpenAI",
+        "Google",
+        "DeepSeek",
+        "MiniMax",
+        "月之暗面",
+        "智谱",
+        "xAI"
+      ],
+      "uptime": 98,
+      "latencyMs": 7080,
+      "userRating": 5,
+      "ratingCount": 1,
+      "paymentMethods": [
+        "微信",
+        "支付宝",
+        "对公转账"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": true,
+      "establishedDate": "2025-06-01",
+      "summary": "上线于 2025-06-01，BuyToken 目前 接入了 41 种模型（Anthropic、OpenAI、Google 等），近期在线率 98%，用户评分 5 分（1 人评价）。该站支持退款，可开发票。"
+    },
+    {
+      "slug": "16-api",
+      "rank": 16,
+      "sourceRank": 16,
+      "name": "哈吉米 API",
+      "url": "https://www.hvoyai.com/sites/hajimimen/",
+      "modelCount": 50,
+      "models": [
+        "Anthropic",
+        "OpenAI",
+        "Google",
+        "xAI",
+        "DeepSeek",
+        "MiniMax",
+        "月之暗面",
+        "智谱"
+      ],
+      "uptime": 81.5,
+      "latencyMs": 8720,
+      "userRating": 1,
+      "ratingCount": 1,
+      "paymentMethods": [
+        "支付宝"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": false,
+      "establishedDate": "2026-10-01",
+      "summary": "哈吉米 API 接入了 50 种模型，包含 Anthropic、OpenAI、Google 等，近期在线率 81.5%，平均响应约 8720ms。该站支持退款。"
+    },
+    {
+      "slug": "17-site",
+      "rank": 17,
+      "sourceRank": 17,
       "name": "词元玩家",
       "url": "https://www.hvoyai.com/sites/tokenplayercn/",
       "modelCount": 7,
@@ -578,7 +520,7 @@
         "智谱"
       ],
       "uptime": 100,
-      "latencyMs": 2250,
+      "latencyMs": 2150,
       "userRating": null,
       "ratingCount": 0,
       "paymentMethods": [
@@ -589,44 +531,69 @@
       "supportsRefund": false,
       "supportsInvoice": true,
       "establishedDate": "2026-04-21",
-      "summary": "词元玩家 接入了 7 种模型，包含 DeepSeek、MiniMax、月之暗面 等，近期在线率 100%，平均响应约 2250ms。该站可开发票。"
+      "summary": "词元玩家 支持 微信、支付宝、对公转账 付款，接入了 7 种模型，其中含 DeepSeek、MiniMax、月之暗面，尚未积累足够评分。该站可开发票。"
     },
     {
-      "slug": "20-deepclub",
-      "rank": 20,
-      "sourceRank": 20,
-      "name": "深云DeepClub",
-      "url": "https://www.hvoyai.com/sites/deepclubnet/",
-      "modelCount": 29,
+      "slug": "18-site",
+      "rank": 18,
+      "sourceRank": 18,
+      "name": "速蹬",
+      "url": "https://www.hvoyai.com/sites/sudengcc/",
+      "modelCount": 32,
       "models": [
-        "Anthropic",
-        "Google",
         "OpenAI",
-        "阿里云",
-        "ByteDance",
+        "Anthropic",
         "DeepSeek",
-        "MiniMax",
-        "月之暗面",
-        "智谱",
-        "xAI"
+        "Google",
+        "智谱"
       ],
-      "uptime": 95.9,
-      "latencyMs": 6720,
-      "userRating": 5,
-      "ratingCount": 1,
+      "uptime": 100,
+      "latencyMs": 3810,
+      "userRating": null,
+      "ratingCount": 0,
       "paymentMethods": [
+        "USDT",
         "微信",
-        "支付宝"
+        "支付宝",
+        "对公转账",
+        "信用卡"
       ],
       "supportsRefund": true,
       "supportsInvoice": true,
-      "establishedDate": "2026-09-01",
-      "summary": "深云DeepClub 支持 微信、支付宝 付款，接入了 29 种模型，其中含 Anthropic、Google、OpenAI，用户评分 5 分（1 人评价）。该站支持退款，可开发票。"
+      "establishedDate": "2025-11-13",
+      "summary": "上线于 2025-11-13，速蹬 目前 接入了 32 种模型（OpenAI、Anthropic、DeepSeek 等），近期在线率 100%，尚未积累足够评分。该站支持退款，可开发票。"
     },
     {
-      "slug": "21-api",
-      "rank": 21,
-      "sourceRank": 21,
+      "slug": "19-hao-ai",
+      "rank": 19,
+      "sourceRank": 19,
+      "name": "hao.ai",
+      "url": "https://www.hvoyai.com/sites/haoai/",
+      "modelCount": 23,
+      "models": [
+        "Anthropic",
+        "OpenAI"
+      ],
+      "uptime": 100,
+      "latencyMs": 3570,
+      "userRating": 5,
+      "ratingCount": 3,
+      "paymentMethods": [
+        "USDT",
+        "微信",
+        "支付宝",
+        "对公转账",
+        "信用卡"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": true,
+      "establishedDate": "2026-03-01",
+      "summary": "hao.ai 接入了 23 种模型，包含 Anthropic、OpenAI 等，近期在线率 100%，平均响应约 3570ms。该站支持退款，可开发票。"
+    },
+    {
+      "slug": "20-api",
+      "rank": 20,
+      "sourceRank": 20,
       "name": "悟空API",
       "url": "https://www.hvoyai.com/sites/xaiwkapicom/",
       "modelCount": 33,
@@ -640,8 +607,8 @@
         "月之暗面",
         "xAI"
       ],
-      "uptime": 94.6,
-      "latencyMs": 9150,
+      "uptime": 93.8,
+      "latencyMs": 9250,
       "userRating": 4.222222222222222,
       "ratingCount": 9,
       "paymentMethods": [
@@ -651,39 +618,12 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-04-18",
-      "summary": "上线于 2026-04-18，悟空API 目前 接入了 33 种模型（OpenAI、Anthropic、智谱 等），近期在线率 94.6%，用户评分 4.222222222222222 分（9 人评价）。该站支持退款，可开发票。"
+      "summary": "悟空API 支持 微信、支付宝 付款，接入了 33 种模型，其中含 OpenAI、Anthropic、智谱，用户评分 4.222222222222222 分（9 人评价）。该站支持退款，可开发票。"
     },
     {
-      "slug": "22-hao-ai",
-      "rank": 22,
-      "sourceRank": 22,
-      "name": "hao.ai",
-      "url": "https://www.hvoyai.com/sites/haoai/",
-      "modelCount": 23,
-      "models": [
-        "Anthropic",
-        "OpenAI"
-      ],
-      "uptime": 100,
-      "latencyMs": 3810,
-      "userRating": 5,
-      "ratingCount": 3,
-      "paymentMethods": [
-        "USDT",
-        "微信",
-        "支付宝",
-        "对公转账",
-        "信用卡"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2026-03-01",
-      "summary": "hao.ai 接入了 23 种模型，包含 Anthropic、OpenAI 等，近期在线率 100%，平均响应约 3810ms。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "23-ai",
-      "rank": 23,
-      "sourceRank": 23,
+      "slug": "21-ai",
+      "rank": 21,
+      "sourceRank": 21,
       "name": "卡扣AI",
       "url": "https://www.hvoyai.com/sites/kakouaitop/",
       "modelCount": 8,
@@ -692,8 +632,8 @@
         "Anthropic",
         "DeepSeek"
       ],
-      "uptime": 99.7,
-      "latencyMs": 5520,
+      "uptime": 100,
+      "latencyMs": 5270,
       "userRating": 5,
       "ratingCount": 1,
       "paymentMethods": [
@@ -704,189 +644,12 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-06-06",
-      "summary": "卡扣AI 支持 微信、支付宝、对公转账 付款，接入了 8 种模型，其中含 OpenAI、Anthropic、DeepSeek，用户评分 5 分（1 人评价）。该站支持退款，可开发票。"
+      "summary": "上线于 2026-06-06，卡扣AI 目前 接入了 8 种模型（OpenAI、Anthropic、DeepSeek 等），近期在线率 100%，用户评分 5 分（1 人评价）。该站支持退款，可开发票。"
     },
     {
-      "slug": "24-codekey",
-      "rank": 24,
-      "sourceRank": 24,
-      "name": "CodeKey",
-      "url": "https://www.hvoyai.com/sites/codekeyai/",
-      "modelCount": 44,
-      "models": [
-        "Google",
-        "OpenAI",
-        "Anthropic",
-        "DeepSeek",
-        "月之暗面",
-        "智谱",
-        "xAI"
-      ],
-      "uptime": 93.2,
-      "latencyMs": 3720,
-      "userRating": 3,
-      "ratingCount": 1,
-      "paymentMethods": [
-        "USDT",
-        "微信",
-        "支付宝"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2026-05-01",
-      "summary": "上线于 2026-05-01，CodeKey 目前 接入了 44 种模型（Google、OpenAI、Anthropic 等），近期在线率 93.2%，用户评分 3 分（1 人评价）。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "25-moniker",
-      "rank": 25,
-      "sourceRank": 25,
-      "name": "Moniker",
-      "url": "https://www.hvoyai.com/sites/aimonikertop/",
-      "modelCount": 68,
-      "models": [
-        "Anthropic",
-        "OpenAI",
-        "DeepSeek",
-        "智谱",
-        "Google",
-        "月之暗面",
-        "阿里云",
-        "MiniMax",
-        "xAI"
-      ],
-      "uptime": 87.9,
-      "latencyMs": 3790,
-      "userRating": null,
-      "ratingCount": 0,
-      "paymentMethods": [
-        "支付宝"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2026-02-24",
-      "summary": "Moniker 接入了 68 种模型，包含 Anthropic、OpenAI、DeepSeek 等，近期在线率 87.9%，平均响应约 3790ms。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "26-memeapi",
-      "rank": 26,
-      "sourceRank": 26,
-      "name": "memeapi",
-      "url": "https://www.hvoyai.com/sites/memeapitop/",
-      "modelCount": 28,
-      "models": [
-        "OpenAI",
-        "DeepSeek",
-        "MiniMax",
-        "Anthropic",
-        "Google"
-      ],
-      "uptime": 96.2,
-      "latencyMs": 5760,
-      "userRating": 5,
-      "ratingCount": 1,
-      "paymentMethods": [
-        "微信",
-        "支付宝"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": false,
-      "establishedDate": "2026-06-08",
-      "summary": "memeapi 支持 微信、支付宝 付款，接入了 28 种模型，其中含 OpenAI、DeepSeek、MiniMax，用户评分 5 分（1 人评价）。该站支持退款。"
-    },
-    {
-      "slug": "27-api",
-      "rank": 27,
-      "sourceRank": 27,
-      "name": "北洛API",
-      "url": "https://www.hvoyai.com/sites/beiluoxixyz/",
-      "modelCount": 65,
-      "models": [
-        "OpenAI",
-        "Anthropic",
-        "Google",
-        "DeepSeek",
-        "月之暗面",
-        "智谱",
-        "MiniMax",
-        "xAI"
-      ],
-      "uptime": 99.2,
-      "latencyMs": 6100,
-      "userRating": 5,
-      "ratingCount": 1,
-      "paymentMethods": [
-        "微信",
-        "支付宝"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2026-07-05",
-      "summary": "上线于 2026-07-05，北洛API 目前 接入了 65 种模型（OpenAI、Anthropic、Google 等），近期在线率 99.2%，用户评分 5 分（1 人评价）。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "28-site",
-      "rank": 28,
-      "sourceRank": 28,
-      "name": "灵途",
-      "url": "https://www.hvoyai.com/sites/lingtuapinet/",
-      "modelCount": 44,
-      "models": [
-        "Anthropic",
-        "OpenAI",
-        "Google",
-        "xAI"
-      ],
-      "uptime": 99.1,
-      "latencyMs": 7240,
-      "userRating": null,
-      "ratingCount": 0,
-      "paymentMethods": [
-        "微信",
-        "支付宝",
-        "对公转账",
-        "信用卡"
-      ],
-      "supportsRefund": false,
-      "supportsInvoice": true,
-      "establishedDate": "2026-04-05",
-      "summary": "灵途 接入了 44 种模型，包含 Anthropic、OpenAI、Google 等，近期在线率 99.1%，平均响应约 7240ms。该站可开发票。"
-    },
-    {
-      "slug": "29-sudocode-us",
-      "rank": 29,
-      "sourceRank": 29,
-      "name": "sudocode.us",
-      "url": "https://www.hvoyai.com/sites/sudocodeus/",
-      "modelCount": 63,
-      "models": [
-        "Anthropic",
-        "Google",
-        "OpenAI",
-        "智谱",
-        "DeepSeek",
-        "月之暗面",
-        "xAI",
-        "MiniMax"
-      ],
-      "uptime": 96,
-      "latencyMs": 6900,
-      "userRating": null,
-      "ratingCount": 0,
-      "paymentMethods": [
-        "微信",
-        "支付宝",
-        "对公转账",
-        "信用卡"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2026-01-04",
-      "summary": "sudocode.us 支持 微信、支付宝、对公转账、信用卡 付款，接入了 63 种模型，其中含 Anthropic、Google、OpenAI，尚未积累足够评分。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "30-aiaimark",
-      "rank": 30,
-      "sourceRank": 30,
+      "slug": "22-aiaimark",
+      "rank": 22,
+      "sourceRank": 22,
       "name": "aiaimark",
       "url": "https://www.hvoyai.com/sites/aiaimarkcom/",
       "modelCount": 37,
@@ -900,8 +663,8 @@
         "智谱",
         "xAI"
       ],
-      "uptime": 90.7,
-      "latencyMs": 4390,
+      "uptime": 99.1,
+      "latencyMs": 4510,
       "userRating": 5,
       "ratingCount": 2,
       "paymentMethods": [
@@ -911,12 +674,43 @@
       "supportsRefund": true,
       "supportsInvoice": false,
       "establishedDate": "2026-07-10",
-      "summary": "上线于 2026-07-10，aiaimark 目前 接入了 37 种模型（OpenAI、Anthropic、DeepSeek 等），近期在线率 90.7%，用户评分 5 分（2 人评价）。该站支持退款。"
+      "summary": "aiaimark 接入了 37 种模型，包含 OpenAI、Anthropic、DeepSeek 等，近期在线率 99.1%，平均响应约 4510ms。该站支持退款。"
     },
     {
-      "slug": "31-8stoken",
-      "rank": 31,
-      "sourceRank": 31,
+      "slug": "23-api",
+      "rank": 23,
+      "sourceRank": 23,
+      "name": "远桥云 API",
+      "url": "https://www.hvoyai.com/sites/yuanqiaoyuncom/",
+      "modelCount": 52,
+      "models": [
+        "OpenAI",
+        "Anthropic",
+        "阿里云",
+        "DeepSeek",
+        "月之暗面",
+        "智谱",
+        "xAI",
+        "ByteDance",
+        "Google",
+        "MiniMax"
+      ],
+      "uptime": 99.8,
+      "latencyMs": 5660,
+      "userRating": null,
+      "ratingCount": 0,
+      "paymentMethods": [
+        "支付宝"
+      ],
+      "supportsRefund": false,
+      "supportsInvoice": true,
+      "establishedDate": "2026-05-14",
+      "summary": "远桥云 API 支持 支付宝 付款，接入了 52 种模型，其中含 OpenAI、Anthropic、阿里云，尚未积累足够评分。该站可开发票。"
+    },
+    {
+      "slug": "24-8stoken",
+      "rank": 24,
+      "sourceRank": 24,
       "name": "8sToken",
       "url": "https://www.hvoyai.com/sites/8stokencom/",
       "modelCount": 74,
@@ -933,8 +727,8 @@
         "小米",
         "智谱"
       ],
-      "uptime": 98,
-      "latencyMs": 7890,
+      "uptime": 99.3,
+      "latencyMs": 7050,
       "userRating": 4.636363636363637,
       "ratingCount": 11,
       "paymentMethods": [
@@ -946,43 +740,305 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-01-01",
-      "summary": "8sToken 接入了 74 种模型，包含 Anthropic、OpenAI、Google 等，近期在线率 98%，平均响应约 7890ms。该站支持退款，可开发票。"
+      "summary": "上线于 2026-01-01，8sToken 目前 接入了 74 种模型（Anthropic、OpenAI、Google 等），近期在线率 99.3%，用户评分 4.636363636363637 分（11 人评价）。该站支持退款，可开发票。"
     },
     {
-      "slug": "32-api",
-      "rank": 32,
-      "sourceRank": 32,
-      "name": "哈吉米 API",
-      "url": "https://www.hvoyai.com/sites/hajimimen/",
-      "modelCount": 54,
+      "slug": "25-sudocode-us",
+      "rank": 25,
+      "sourceRank": 25,
+      "name": "sudocode.us",
+      "url": "https://www.hvoyai.com/sites/sudocodeus/",
+      "modelCount": 63,
       "models": [
         "Anthropic",
         "Google",
         "OpenAI",
+        "智谱",
         "DeepSeek",
-        "MiniMax",
+        "月之暗面",
+        "xAI",
+        "MiniMax"
+      ],
+      "uptime": 98.4,
+      "latencyMs": 6480,
+      "userRating": null,
+      "ratingCount": 0,
+      "paymentMethods": [
+        "微信",
+        "支付宝",
+        "对公转账",
+        "信用卡"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": true,
+      "establishedDate": "2026-01-04",
+      "summary": "sudocode.us 接入了 63 种模型，包含 Anthropic、Google、OpenAI 等，近期在线率 98.4%，平均响应约 6480ms。该站支持退款，可开发票。"
+    },
+    {
+      "slug": "26-site",
+      "rank": 26,
+      "sourceRank": 26,
+      "name": "灵途",
+      "url": "https://www.hvoyai.com/sites/lingtuapinet/",
+      "modelCount": 44,
+      "models": [
+        "Anthropic",
+        "OpenAI",
+        "Google",
+        "xAI"
+      ],
+      "uptime": 99.5,
+      "latencyMs": 6880,
+      "userRating": null,
+      "ratingCount": 0,
+      "paymentMethods": [
+        "微信",
+        "支付宝",
+        "对公转账",
+        "信用卡"
+      ],
+      "supportsRefund": false,
+      "supportsInvoice": true,
+      "establishedDate": "2026-04-05",
+      "summary": "灵途 支持 微信、支付宝、对公转账、信用卡 付款，接入了 44 种模型，其中含 Anthropic、OpenAI、Google，尚未积累足够评分。该站可开发票。"
+    },
+    {
+      "slug": "27-gpteam",
+      "rank": 27,
+      "sourceRank": 27,
+      "name": "GPTEAM",
+      "url": "https://www.hvoyai.com/sites/portalgpteamservicescom/",
+      "modelCount": 58,
+      "models": [
+        "Anthropic",
+        "OpenAI",
+        "ByteDance",
+        "Cursor",
+        "DeepSeek",
+        "Google",
+        "月之暗面",
+        "小米",
+        "智谱",
+        "xAI"
+      ],
+      "uptime": 99.7,
+      "latencyMs": 7320,
+      "userRating": null,
+      "ratingCount": 0,
+      "paymentMethods": [
+        "USDT",
+        "微信",
+        "支付宝"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": true,
+      "establishedDate": "2025-12-20",
+      "summary": "上线于 2025-12-20，GPTEAM 目前 接入了 58 种模型（Anthropic、OpenAI、ByteDance 等），近期在线率 99.7%，尚未积累足够评分。该站支持退款，可开发票。"
+    },
+    {
+      "slug": "28-api",
+      "rank": 28,
+      "sourceRank": 28,
+      "name": "北洛API",
+      "url": "https://www.hvoyai.com/sites/beiluoxixyz/",
+      "modelCount": 65,
+      "models": [
+        "OpenAI",
+        "Anthropic",
+        "Google",
+        "DeepSeek",
         "月之暗面",
         "智谱",
-        "xAI",
-        "阿里云",
-        "小米"
+        "MiniMax",
+        "xAI"
       ],
-      "uptime": 88.7,
-      "latencyMs": 9820,
-      "userRating": 1,
+      "uptime": 98.7,
+      "latencyMs": 6020,
+      "userRating": 5,
       "ratingCount": 1,
       "paymentMethods": [
+        "微信",
+        "支付宝"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": true,
+      "establishedDate": "2026-07-05",
+      "summary": "北洛API 接入了 65 种模型，包含 OpenAI、Anthropic、Google 等，近期在线率 98.7%，平均响应约 6020ms。该站支持退款，可开发票。"
+    },
+    {
+      "slug": "29-memeapi",
+      "rank": 29,
+      "sourceRank": 29,
+      "name": "memeapi",
+      "url": "https://www.hvoyai.com/sites/memeapitop/",
+      "modelCount": 28,
+      "models": [
+        "OpenAI",
+        "DeepSeek",
+        "MiniMax",
+        "Anthropic",
+        "Google"
+      ],
+      "uptime": 94.3,
+      "latencyMs": 5450,
+      "userRating": 5,
+      "ratingCount": 1,
+      "paymentMethods": [
+        "微信",
         "支付宝"
       ],
       "supportsRefund": true,
       "supportsInvoice": false,
-      "establishedDate": "2026-10-01",
-      "summary": "哈吉米 API 支持 支付宝 付款，接入了 54 种模型，其中含 Anthropic、Google、OpenAI，用户评分 1 分（1 人评价）。该站支持退款。"
+      "establishedDate": "2026-06-08",
+      "summary": "memeapi 支持 微信、支付宝 付款，接入了 28 种模型，其中含 OpenAI、DeepSeek、MiniMax，用户评分 5 分（1 人评价）。该站支持退款。"
     },
     {
-      "slug": "33-token-link",
+      "slug": "30-ai",
+      "rank": 30,
+      "sourceRank": 30,
+      "name": "云维AI",
+      "url": "https://www.hvoyai.com/sites/yuveaicom/",
+      "modelCount": 15,
+      "models": [
+        "OpenAI",
+        "Anthropic",
+        "Google"
+      ],
+      "uptime": 84.4,
+      "latencyMs": 5110,
+      "userRating": null,
+      "ratingCount": 0,
+      "paymentMethods": [],
+      "supportsRefund": false,
+      "supportsInvoice": false,
+      "establishedDate": "2026-11-01",
+      "summary": "上线于 2026-11-01，云维AI 目前 接入了 15 种模型（OpenAI、Anthropic、Google 等），近期在线率 84.4%，尚未积累足够评分。"
+    },
+    {
+      "slug": "31-icreat",
+      "rank": 31,
+      "sourceRank": 31,
+      "name": "icreat",
+      "url": "https://www.hvoyai.com/sites/icreatai/",
+      "modelCount": 62,
+      "models": [
+        "阿里云",
+        "Anthropic",
+        "ByteDance",
+        "DeepSeek",
+        "Google",
+        "MiniMax",
+        "月之暗面",
+        "OpenAI",
+        "腾讯",
+        "小米",
+        "智谱",
+        "xAI"
+      ],
+      "uptime": 74.4,
+      "latencyMs": 5370,
+      "userRating": null,
+      "ratingCount": 0,
+      "paymentMethods": [
+        "USDT",
+        "微信",
+        "支付宝",
+        "对公转账",
+        "信用卡"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": true,
+      "establishedDate": "2026-09-01",
+      "summary": "icreat 接入了 62 种模型，包含 阿里云、Anthropic、ByteDance 等，近期在线率 74.4%，平均响应约 5370ms。该站支持退款，可开发票。"
+    },
+    {
+      "slug": "32-onepay",
+      "rank": 32,
+      "sourceRank": 32,
+      "name": "onepay",
+      "url": "https://www.hvoyai.com/sites/onepayapinet/",
+      "modelCount": 48,
+      "models": [
+        "Anthropic",
+        "OpenAI",
+        "Google",
+        "xAI"
+      ],
+      "uptime": 99.4,
+      "latencyMs": 6970,
+      "userRating": null,
+      "ratingCount": 0,
+      "paymentMethods": [
+        "微信",
+        "支付宝",
+        "信用卡"
+      ],
+      "supportsRefund": false,
+      "supportsInvoice": true,
+      "establishedDate": "2026-05-08",
+      "summary": "onepay 支持 微信、支付宝、信用卡 付款，接入了 48 种模型，其中含 Anthropic、OpenAI、Google，尚未积累足够评分。该站可开发票。"
+    },
+    {
+      "slug": "33-site",
       "rank": 33,
       "sourceRank": 33,
+      "name": "万物",
+      "url": "https://www.hvoyai.com/sites/wwuainet/",
+      "modelCount": 54,
+      "models": [
+        "OpenAI",
+        "Anthropic",
+        "Google",
+        "xAI"
+      ],
+      "uptime": 99.2,
+      "latencyMs": 6500,
+      "userRating": 5,
+      "ratingCount": 2,
+      "paymentMethods": [
+        "微信",
+        "支付宝",
+        "信用卡"
+      ],
+      "supportsRefund": false,
+      "supportsInvoice": true,
+      "establishedDate": "2026-05-26",
+      "summary": "上线于 2026-05-26，万物 目前 接入了 54 种模型（OpenAI、Anthropic、Google 等），近期在线率 99.2%，用户评分 5 分（2 人评价）。该站可开发票。"
+    },
+    {
+      "slug": "34-moniker",
+      "rank": 34,
+      "sourceRank": 34,
+      "name": "Moniker",
+      "url": "https://www.hvoyai.com/sites/aimonikertop/",
+      "modelCount": 66,
+      "models": [
+        "Anthropic",
+        "OpenAI",
+        "DeepSeek",
+        "智谱",
+        "Google",
+        "月之暗面",
+        "阿里云",
+        "MiniMax",
+        "xAI"
+      ],
+      "uptime": 83.8,
+      "latencyMs": 3550,
+      "userRating": null,
+      "ratingCount": 0,
+      "paymentMethods": [
+        "支付宝"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": true,
+      "establishedDate": "2026-02-24",
+      "summary": "Moniker 接入了 66 种模型，包含 Anthropic、OpenAI、DeepSeek 等，近期在线率 83.8%，平均响应约 3550ms。该站支持退款，可开发票。"
+    },
+    {
+      "slug": "35-token-link",
+      "rank": 35,
+      "sourceRank": 35,
       "name": "Token Link",
       "url": "https://www.hvoyai.com/sites/tokenlinknet/",
       "modelCount": 29,
@@ -997,23 +1053,23 @@
         "小米",
         "智谱"
       ],
-      "uptime": 81.3,
-      "latencyMs": 8790,
+      "uptime": 83.8,
+      "latencyMs": 8710,
       "userRating": null,
       "ratingCount": 0,
       "paymentMethods": [],
       "supportsRefund": false,
       "supportsInvoice": false,
       "establishedDate": "2026-11-15",
-      "summary": "上线于 2026-11-15，Token Link 目前 接入了 29 种模型（OpenAI、Anthropic、DeepSeek 等），近期在线率 81.3%，尚未积累足够评分。"
+      "summary": "Token Link 支持 暂未公开付款方式 付款，接入了 29 种模型，其中含 OpenAI、Anthropic、DeepSeek，尚未积累足够评分。"
     },
     {
-      "slug": "34-yomi-api",
-      "rank": 34,
-      "sourceRank": 34,
+      "slug": "36-yomi-api",
+      "rank": 36,
+      "sourceRank": 36,
       "name": "Yomi API",
       "url": "https://www.hvoyai.com/sites/yomiapicom/",
-      "modelCount": 44,
+      "modelCount": 45,
       "models": [
         "Anthropic",
         "OpenAI",
@@ -1025,8 +1081,8 @@
         "智谱",
         "xAI"
       ],
-      "uptime": 88.5,
-      "latencyMs": 6820,
+      "uptime": 91.4,
+      "latencyMs": 7370,
       "userRating": null,
       "ratingCount": 0,
       "paymentMethods": [
@@ -1037,90 +1093,35 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-07-25",
-      "summary": "Yomi API 接入了 44 种模型，包含 Anthropic、OpenAI、ByteDance 等，近期在线率 88.5%，平均响应约 6820ms。该站支持退款，可开发票。"
+      "summary": "上线于 2026-07-25，Yomi API 目前 接入了 45 种模型（Anthropic、OpenAI、ByteDance 等），近期在线率 91.4%，尚未积累足够评分。该站支持退款，可开发票。"
     },
     {
-      "slug": "35-ccgo",
-      "rank": 35,
-      "sourceRank": 35,
-      "name": "ccgo",
-      "url": "https://www.hvoyai.com/sites/ccgoaiclub/",
-      "modelCount": 36,
-      "models": [
-        "OpenAI",
-        "Anthropic",
-        "Cursor",
-        "Google",
-        "xAI"
-      ],
-      "uptime": 96.3,
-      "latencyMs": 6760,
-      "userRating": 5,
-      "ratingCount": 1,
-      "paymentMethods": [
-        "微信",
-        "支付宝",
-        "对公转账",
-        "信用卡"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2026-04-27",
-      "summary": "ccgo 支持 微信、支付宝、对公转账、信用卡 付款，接入了 36 种模型，其中含 OpenAI、Anthropic、Cursor，用户评分 5 分（1 人评价）。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "36-onepay",
-      "rank": 36,
-      "sourceRank": 36,
-      "name": "onepay",
-      "url": "https://www.hvoyai.com/sites/onepayapinet/",
-      "modelCount": 48,
-      "models": [
-        "Anthropic",
-        "OpenAI",
-        "Google",
-        "xAI"
-      ],
-      "uptime": 91.1,
-      "latencyMs": 6200,
-      "userRating": null,
-      "ratingCount": 0,
-      "paymentMethods": [
-        "微信",
-        "支付宝",
-        "信用卡"
-      ],
-      "supportsRefund": false,
-      "supportsInvoice": true,
-      "establishedDate": "2026-05-08",
-      "summary": "上线于 2026-05-08，onepay 目前 接入了 48 种模型（Anthropic、OpenAI、Google 等），近期在线率 91.1%，尚未积累足够评分。该站可开发票。"
-    },
-    {
-      "slug": "37-site",
+      "slug": "37-fuel-api",
       "rank": 37,
       "sourceRank": 37,
-      "name": "万物",
-      "url": "https://www.hvoyai.com/sites/wwuainet/",
-      "modelCount": 54,
+      "name": "Fuel API",
+      "url": "https://www.hvoyai.com/sites/fuelapitop/",
+      "modelCount": 33,
       "models": [
         "OpenAI",
         "Anthropic",
         "Google",
+        "DeepSeek",
         "xAI"
       ],
-      "uptime": 93.7,
-      "latencyMs": 6560,
+      "uptime": 99.7,
+      "latencyMs": 6160,
       "userRating": 5,
       "ratingCount": 2,
       "paymentMethods": [
+        "USDT",
         "微信",
-        "支付宝",
-        "信用卡"
+        "支付宝"
       ],
-      "supportsRefund": false,
-      "supportsInvoice": true,
-      "establishedDate": "2026-05-26",
-      "summary": "万物 接入了 54 种模型，包含 OpenAI、Anthropic、Google 等，近期在线率 93.7%，平均响应约 6560ms。该站可开发票。"
+      "supportsRefund": true,
+      "supportsInvoice": false,
+      "establishedDate": "2026-10-20",
+      "summary": "Fuel API 接入了 33 种模型，包含 OpenAI、Anthropic、Google 等，近期在线率 99.7%，平均响应约 6160ms。该站支持退款。"
     },
     {
       "slug": "38-ververoute",
@@ -1138,8 +1139,8 @@
         "智谱",
         "xAI"
       ],
-      "uptime": 89.4,
-      "latencyMs": 6360,
+      "uptime": 90.4,
+      "latencyMs": 6150,
       "userRating": 5,
       "ratingCount": 1,
       "paymentMethods": [
@@ -1151,35 +1152,33 @@
       "summary": "VerveRoute 支持 支付宝 付款，接入了 32 种模型，其中含 OpenAI、Anthropic、Google，用户评分 5 分（1 人评价）。该站支持退款。"
     },
     {
-      "slug": "39-api",
+      "slug": "39-ccgo",
       "rank": 39,
       "sourceRank": 39,
-      "name": "远桥云 API",
-      "url": "https://www.hvoyai.com/sites/yuanqiaoyuncom/",
-      "modelCount": 47,
+      "name": "ccgo",
+      "url": "https://www.hvoyai.com/sites/ccgoaiclub/",
+      "modelCount": 36,
       "models": [
         "OpenAI",
         "Anthropic",
-        "阿里云",
-        "DeepSeek",
-        "月之暗面",
-        "智谱",
-        "ByteDance",
+        "Cursor",
         "Google",
-        "MiniMax",
         "xAI"
       ],
-      "uptime": 96,
-      "latencyMs": 8200,
-      "userRating": null,
-      "ratingCount": 0,
+      "uptime": 92.3,
+      "latencyMs": 6550,
+      "userRating": 5,
+      "ratingCount": 1,
       "paymentMethods": [
-        "支付宝"
+        "微信",
+        "支付宝",
+        "对公转账",
+        "信用卡"
       ],
-      "supportsRefund": false,
+      "supportsRefund": true,
       "supportsInvoice": true,
-      "establishedDate": "2026-05-14",
-      "summary": "上线于 2026-05-14，远桥云 API 目前 接入了 47 种模型（OpenAI、Anthropic、阿里云 等），近期在线率 96%，尚未积累足够评分。该站可开发票。"
+      "establishedDate": "2026-04-27",
+      "summary": "上线于 2026-04-27，ccgo 目前 接入了 36 种模型（OpenAI、Anthropic、Cursor 等），近期在线率 92.3%，用户评分 5 分（1 人评价）。该站支持退款，可开发票。"
     },
     {
       "slug": "40-linoroute",
@@ -1192,19 +1191,19 @@
         "OpenAI",
         "Google",
         "Anthropic",
-        "阿里云",
         "DeepSeek",
         "智谱",
-        "MiniMax",
+        "阿里云",
         "月之暗面",
-        "腾讯",
         "ByteDance",
+        "MiniMax",
+        "腾讯",
         "xAI",
         "Meta",
         "小米"
       ],
-      "uptime": 98,
-      "latencyMs": 7450,
+      "uptime": 97.1,
+      "latencyMs": 7010,
       "userRating": 5,
       "ratingCount": 1,
       "paymentMethods": [
@@ -1216,134 +1215,40 @@
       "supportsRefund": true,
       "supportsInvoice": false,
       "establishedDate": "2026-09-10",
-      "summary": "LinoRoute 接入了 142 种模型，包含 OpenAI、Google、Anthropic 等，近期在线率 98%，平均响应约 7450ms。该站支持退款。"
+      "summary": "LinoRoute 接入了 142 种模型，包含 OpenAI、Google、Anthropic 等，近期在线率 97.1%，平均响应约 7010ms。该站支持退款。"
     },
     {
-      "slug": "41-svenx",
+      "slug": "41-api",
       "rank": 41,
       "sourceRank": 41,
-      "name": "SvenX",
-      "url": "https://www.hvoyai.com/sites/svenxtop/",
-      "modelCount": 18,
+      "name": "叙鸥API",
+      "url": "https://www.hvoyai.com/sites/apixuocc/",
+      "modelCount": 24,
       "models": [
         "OpenAI",
         "Anthropic",
-        "智谱",
-        "xAI"
+        "xAI",
+        "DeepSeek",
+        "月之暗面",
+        "智谱"
       ],
-      "uptime": 85.1,
-      "latencyMs": 5850,
-      "userRating": null,
-      "ratingCount": 0,
+      "uptime": 99.4,
+      "latencyMs": 7690,
+      "userRating": 5,
+      "ratingCount": 1,
       "paymentMethods": [
         "USDT",
-        "微信",
         "支付宝"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2026-03-01",
-      "summary": "SvenX 支持 USDT、微信、支付宝 付款，接入了 18 种模型，其中含 OpenAI、Anthropic、智谱，尚未积累足够评分。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "42-gpteam",
-      "rank": 42,
-      "sourceRank": 42,
-      "name": "GPTEAM",
-      "url": "https://www.hvoyai.com/sites/portalgpteamservicescom/",
-      "modelCount": 58,
-      "models": [
-        "Anthropic",
-        "OpenAI",
-        "ByteDance",
-        "Cursor",
-        "DeepSeek",
-        "Google",
-        "月之暗面",
-        "小米",
-        "智谱",
-        "xAI"
-      ],
-      "uptime": 92.8,
-      "latencyMs": 9210,
-      "userRating": null,
-      "ratingCount": 0,
-      "paymentMethods": [
-        "USDT",
-        "微信",
-        "支付宝"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2025-12-20",
-      "summary": "上线于 2025-12-20，GPTEAM 目前 接入了 58 种模型（Anthropic、OpenAI、ByteDance 等），近期在线率 92.8%，尚未积累足够评分。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "43-tokenpilot",
-      "rank": 43,
-      "sourceRank": 43,
-      "name": "TokenPilot",
-      "url": "https://www.hvoyai.com/sites/tokenpilotsite/",
-      "modelCount": 41,
-      "models": [
-        "Anthropic",
-        "OpenAI",
-        "DeepSeek",
-        "Google",
-        "月之暗面",
-        "智谱",
-        "xAI"
-      ],
-      "uptime": 94.2,
-      "latencyMs": 7680,
-      "userRating": null,
-      "ratingCount": 0,
-      "paymentMethods": [
-        "微信",
-        "支付宝",
-        "对公转账"
       ],
       "supportsRefund": false,
-      "supportsInvoice": true,
-      "establishedDate": "2026-08-06",
-      "summary": "TokenPilot 接入了 41 种模型，包含 Anthropic、OpenAI、DeepSeek 等，近期在线率 94.2%，平均响应约 7680ms。该站可开发票。"
+      "supportsInvoice": false,
+      "establishedDate": "2026-08-30",
+      "summary": "叙鸥API 支持 USDT、支付宝 付款，接入了 24 种模型，其中含 OpenAI、Anthropic、xAI，用户评分 5 分（1 人评价）。"
     },
     {
-      "slug": "44-sourcescode",
-      "rank": 44,
-      "sourceRank": 44,
-      "name": "SourcesCode",
-      "url": "https://www.hvoyai.com/sites/sourcesdatacom/",
-      "modelCount": 53,
-      "models": [
-        "OpenAI",
-        "Anthropic",
-        "DeepSeek",
-        "Google",
-        "月之暗面",
-        "智谱",
-        "xAI"
-      ],
-      "uptime": 83.1,
-      "latencyMs": 5160,
-      "userRating": null,
-      "ratingCount": 0,
-      "paymentMethods": [
-        "USDT",
-        "微信",
-        "支付宝",
-        "对公转账",
-        "信用卡"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2026-05-15",
-      "summary": "SourcesCode 支持 USDT、微信、支付宝、对公转账、信用卡 付款，接入了 53 种模型，其中含 OpenAI、Anthropic、DeepSeek，尚未积累足够评分。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "45-framefly",
-      "rank": 45,
-      "sourceRank": 45,
+      "slug": "42-framefly",
+      "rank": 42,
+      "sourceRank": 42,
       "name": "Framefly",
       "url": "https://www.hvoyai.com/sites/frameflycomcn/",
       "modelCount": 13,
@@ -1351,7 +1256,7 @@
         "OpenAI"
       ],
       "uptime": 100,
-      "latencyMs": 4240,
+      "latencyMs": 3300,
       "userRating": 5,
       "ratingCount": 1,
       "paymentMethods": [
@@ -1365,66 +1270,33 @@
       "summary": "上线于 2026-04-18，Framefly 目前 接入了 13 种模型（OpenAI 等），近期在线率 100%，用户评分 5 分（1 人评价）。该站可开发票。"
     },
     {
-      "slug": "46-fuel-api",
-      "rank": 46,
-      "sourceRank": 46,
-      "name": "Fuel API",
-      "url": "https://www.hvoyai.com/sites/fuelapitop/",
-      "modelCount": 33,
+      "slug": "43-ai",
+      "rank": 43,
+      "sourceRank": 43,
+      "name": "万维Ai",
+      "url": "https://www.hvoyai.com/sites/wanweiaitop/",
+      "modelCount": 18,
       "models": [
         "OpenAI",
-        "Anthropic",
-        "DeepSeek",
-        "Google",
-        "xAI"
+        "Anthropic"
       ],
-      "uptime": 96.1,
-      "latencyMs": 7620,
-      "userRating": 5,
-      "ratingCount": 2,
-      "paymentMethods": [
-        "USDT",
-        "微信",
-        "支付宝"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": false,
-      "establishedDate": "2026-10-20",
-      "summary": "Fuel API 接入了 33 种模型，包含 OpenAI、Anthropic、DeepSeek 等，近期在线率 96.1%，平均响应约 7620ms。该站支持退款。"
-    },
-    {
-      "slug": "47-sicoding",
-      "rank": 47,
-      "sourceRank": 47,
-      "name": "Sicoding",
-      "url": "https://www.hvoyai.com/sites/sicodingai/",
-      "modelCount": 43,
-      "models": [
-        "OpenAI",
-        "Anthropic",
-        "Google",
-        "DeepSeek",
-        "xAI"
-      ],
-      "uptime": 97.6,
-      "latencyMs": 9490,
+      "uptime": 86.3,
+      "latencyMs": 4090,
       "userRating": null,
       "ratingCount": 0,
       "paymentMethods": [
-        "USDT",
-        "微信",
         "支付宝",
         "对公转账"
       ],
       "supportsRefund": true,
       "supportsInvoice": true,
-      "establishedDate": "2026-04-16",
-      "summary": "Sicoding 支持 USDT、微信、支付宝、对公转账 付款，接入了 43 种模型，其中含 OpenAI、Anthropic、Google，尚未积累足够评分。该站支持退款，可开发票。"
+      "establishedDate": "2026-10-20",
+      "summary": "万维Ai 接入了 18 种模型，包含 OpenAI、Anthropic 等，近期在线率 86.3%，平均响应约 4090ms。该站支持退款，可开发票。"
     },
     {
-      "slug": "48-xycai",
-      "rank": 48,
-      "sourceRank": 48,
+      "slug": "44-xycai",
+      "rank": 44,
+      "sourceRank": 44,
       "name": "XycAi(星道智能)",
       "url": "https://www.hvoyai.com/sites/xycaius/",
       "modelCount": 140,
@@ -1444,98 +1316,96 @@
         "小米",
         "xAI"
       ],
-      "uptime": 75.9,
-      "latencyMs": 5350,
+      "uptime": 79.3,
+      "latencyMs": 5010,
       "userRating": 5,
       "ratingCount": 1,
       "paymentMethods": [],
       "supportsRefund": false,
       "supportsInvoice": true,
       "establishedDate": "2025-11-04",
-      "summary": "上线于 2025-11-04，XycAi(星道智能) 目前 接入了 140 种模型（Google、MiniMax、阿里云 等），近期在线率 75.9%，用户评分 5 分（1 人评价）。该站可开发票。"
+      "summary": "XycAi(星道智能) 支持 暂未公开付款方式 付款，接入了 140 种模型，其中含 Google、MiniMax、阿里云，用户评分 5 分（1 人评价）。该站可开发票。"
     },
     {
-      "slug": "49-api",
-      "rank": 49,
-      "sourceRank": 49,
-      "name": "叙鸥API",
-      "url": "https://www.hvoyai.com/sites/apixuocc/",
+      "slug": "45-deepclub",
+      "rank": 45,
+      "sourceRank": 45,
+      "name": "深云DeepClub",
+      "url": "https://www.hvoyai.com/sites/deepclubnet/",
+      "modelCount": 29,
+      "models": [
+        "Anthropic",
+        "Google",
+        "OpenAI",
+        "阿里云",
+        "ByteDance",
+        "DeepSeek",
+        "MiniMax",
+        "月之暗面",
+        "智谱",
+        "xAI"
+      ],
+      "uptime": 91.3,
+      "latencyMs": 6680,
+      "userRating": 5,
+      "ratingCount": 1,
+      "paymentMethods": [
+        "微信",
+        "支付宝"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": true,
+      "establishedDate": "2026-09-01",
+      "summary": "上线于 2026-09-01，深云DeepClub 目前 接入了 29 种模型（Anthropic、Google、OpenAI 等），近期在线率 91.3%，用户评分 5 分（1 人评价）。该站支持退款，可开发票。"
+    },
+    {
+      "slug": "46-yushi",
+      "rank": 46,
+      "sourceRank": 46,
+      "name": "余时Yushi",
+      "url": "https://www.hvoyai.com/sites/aixyushicom/",
       "modelCount": 24,
       "models": [
         "OpenAI",
         "Anthropic",
-        "xAI",
         "DeepSeek",
         "月之暗面",
-        "智谱"
-      ],
-      "uptime": 96.8,
-      "latencyMs": 9880,
-      "userRating": 5,
-      "ratingCount": 1,
-      "paymentMethods": [
-        "USDT",
-        "支付宝"
-      ],
-      "supportsRefund": false,
-      "supportsInvoice": false,
-      "establishedDate": "2026-08-30",
-      "summary": "叙鸥API 接入了 24 种模型，包含 OpenAI、Anthropic、xAI 等，近期在线率 96.8%，平均响应约 9880ms。"
-    },
-    {
-      "slug": "50-moe-api",
-      "rank": 50,
-      "sourceRank": 50,
-      "name": "Moe Api",
-      "url": "https://www.hvoyai.com/sites/moeapicloud/",
-      "modelCount": 43,
-      "models": [
-        "OpenAI",
-        "Anthropic",
+        "ByteDance",
         "Google",
-        "阿里云",
-        "DeepSeek",
-        "月之暗面",
         "智谱",
         "xAI"
       ],
-      "uptime": 84.7,
-      "latencyMs": 8310,
-      "userRating": 4,
-      "ratingCount": 1,
+      "uptime": 89.7,
+      "latencyMs": 5530,
+      "userRating": null,
+      "ratingCount": 0,
       "paymentMethods": [
         "微信",
-        "支付宝",
-        "对公转账"
+        "支付宝"
       ],
       "supportsRefund": true,
       "supportsInvoice": true,
-      "establishedDate": "2026-06-06",
-      "summary": "Moe Api 支持 微信、支付宝、对公转账 付款，接入了 43 种模型，其中含 OpenAI、Anthropic、Google，用户评分 4 分（1 人评价）。该站支持退款，可开发票。"
+      "establishedDate": "2026-10-17",
+      "summary": "余时Yushi 接入了 24 种模型，包含 OpenAI、Anthropic、DeepSeek 等，近期在线率 89.7%，平均响应约 5530ms。该站支持退款，可开发票。"
     },
     {
-      "slug": "51-icreat",
-      "rank": 51,
-      "sourceRank": 51,
-      "name": "icreat",
-      "url": "https://www.hvoyai.com/sites/icreatai/",
-      "modelCount": 62,
+      "slug": "47-sourcescode",
+      "rank": 47,
+      "sourceRank": 47,
+      "name": "SourcesCode",
+      "url": "https://www.hvoyai.com/sites/sourcesdatacom/",
+      "modelCount": 53,
       "models": [
-        "阿里云",
+        "OpenAI",
         "Anthropic",
-        "ByteDance",
         "DeepSeek",
         "Google",
-        "MiniMax",
         "月之暗面",
-        "OpenAI",
-        "腾讯",
-        "小米",
         "智谱",
         "xAI"
       ],
-      "uptime": 64.1,
-      "latencyMs": 5720,
+      "uptime": 82.6,
+      "latencyMs": 5160,
       "userRating": null,
       "ratingCount": 0,
       "paymentMethods": [
@@ -1547,8 +1417,121 @@
       ],
       "supportsRefund": true,
       "supportsInvoice": true,
-      "establishedDate": "2026-09-01",
-      "summary": "上线于 2026-09-01，icreat 目前 接入了 62 种模型（阿里云、Anthropic、ByteDance 等），近期在线率 64.1%，尚未积累足够评分。该站支持退款，可开发票。"
+      "establishedDate": "2026-05-15",
+      "summary": "SourcesCode 支持 USDT、微信、支付宝、对公转账、信用卡 付款，接入了 53 种模型，其中含 OpenAI、Anthropic、DeepSeek，尚未积累足够评分。该站支持退款，可开发票。"
+    },
+    {
+      "slug": "48-sicoding",
+      "rank": 48,
+      "sourceRank": 48,
+      "name": "Sicoding",
+      "url": "https://www.hvoyai.com/sites/sicodingai/",
+      "modelCount": 43,
+      "models": [
+        "OpenAI",
+        "Anthropic",
+        "Google",
+        "DeepSeek",
+        "xAI"
+      ],
+      "uptime": 100,
+      "latencyMs": 11630,
+      "userRating": null,
+      "ratingCount": 0,
+      "paymentMethods": [
+        "USDT",
+        "微信",
+        "支付宝",
+        "对公转账"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": true,
+      "establishedDate": "2026-04-16",
+      "summary": "上线于 2026-04-16，Sicoding 目前 接入了 43 种模型（OpenAI、Anthropic、Google 等），近期在线率 100%，尚未积累足够评分。该站支持退款，可开发票。"
+    },
+    {
+      "slug": "49-smallice-ai",
+      "rank": 49,
+      "sourceRank": 49,
+      "name": "Smallice AI",
+      "url": "https://www.hvoyai.com/sites/smallicexyz/",
+      "modelCount": 8,
+      "models": [
+        "OpenAI",
+        "Anthropic"
+      ],
+      "uptime": 97.7,
+      "latencyMs": 4610,
+      "userRating": null,
+      "ratingCount": 0,
+      "paymentMethods": [
+        "USDT",
+        "支付宝",
+        "对公转账"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": true,
+      "establishedDate": "2026-04-30",
+      "summary": "Smallice AI 接入了 8 种模型，包含 OpenAI、Anthropic 等，近期在线率 97.7%，平均响应约 4610ms。该站支持退款，可开发票。"
+    },
+    {
+      "slug": "50-moe-api",
+      "rank": 50,
+      "sourceRank": 50,
+      "name": "Moe Api",
+      "url": "https://www.hvoyai.com/sites/moeapicloud/",
+      "modelCount": 39,
+      "models": [
+        "OpenAI",
+        "Anthropic",
+        "阿里云",
+        "DeepSeek",
+        "Google",
+        "月之暗面",
+        "智谱",
+        "xAI"
+      ],
+      "uptime": 92.7,
+      "latencyMs": 10160,
+      "userRating": 4,
+      "ratingCount": 1,
+      "paymentMethods": [
+        "微信",
+        "支付宝",
+        "对公转账"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": true,
+      "establishedDate": "2026-06-06",
+      "summary": "Moe Api 支持 微信、支付宝、对公转账 付款，接入了 39 种模型，其中含 OpenAI、Anthropic、阿里云，用户评分 4 分（1 人评价）。该站支持退款，可开发票。"
+    },
+    {
+      "slug": "51-site",
+      "rank": 51,
+      "sourceRank": 51,
+      "name": "银河算力实验室",
+      "url": "https://www.hvoyai.com/sites/inaitop/",
+      "modelCount": 27,
+      "models": [
+        "Anthropic",
+        "DeepSeek",
+        "Google",
+        "OpenAI",
+        "智谱",
+        "xAI"
+      ],
+      "uptime": 100,
+      "latencyMs": 2730,
+      "userRating": 5,
+      "ratingCount": 5,
+      "paymentMethods": [
+        "微信",
+        "支付宝"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": true,
+      "establishedDate": "2026-08-19",
+      "summary": "上线于 2026-08-19，银河算力实验室 目前 接入了 27 种模型（Anthropic、DeepSeek、Google 等），近期在线率 100%，用户评分 5 分（5 人评价）。该站支持退款，可开发票。"
     },
     {
       "slug": "52-tongbatokens",
@@ -1569,8 +1552,8 @@
         "小米",
         "xAI"
       ],
-      "uptime": 78.8,
-      "latencyMs": 7230,
+      "uptime": 80.6,
+      "latencyMs": 6880,
       "userRating": null,
       "ratingCount": 0,
       "paymentMethods": [
@@ -1579,40 +1562,12 @@
       "supportsRefund": false,
       "supportsInvoice": true,
       "establishedDate": "2026-06-15",
-      "summary": "tongbatokens 接入了 33 种模型，包含 OpenAI、Anthropic、DeepSeek 等，近期在线率 78.8%，平均响应约 7230ms。该站可开发票。"
+      "summary": "tongbatokens 接入了 33 种模型，包含 OpenAI、Anthropic、DeepSeek 等，近期在线率 80.6%，平均响应约 6880ms。该站可开发票。"
     },
     {
-      "slug": "53-site",
+      "slug": "53-gguuai",
       "rank": 53,
       "sourceRank": 53,
-      "name": "银河算力实验室",
-      "url": "https://www.hvoyai.com/sites/inaitop/",
-      "modelCount": 27,
-      "models": [
-        "Anthropic",
-        "DeepSeek",
-        "Google",
-        "OpenAI",
-        "智谱",
-        "xAI"
-      ],
-      "uptime": 100,
-      "latencyMs": 2660,
-      "userRating": 5,
-      "ratingCount": 5,
-      "paymentMethods": [
-        "微信",
-        "支付宝"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2026-08-19",
-      "summary": "银河算力实验室 支持 微信、支付宝 付款，接入了 27 种模型，其中含 Anthropic、DeepSeek、Google，用户评分 5 分（5 人评价）。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "54-gguuai",
-      "rank": 54,
-      "sourceRank": 54,
       "name": "GGUUAI",
       "url": "https://www.hvoyai.com/sites/gguuaicom/",
       "modelCount": 24,
@@ -1622,8 +1577,8 @@
         "Google",
         "xAI"
       ],
-      "uptime": 97.2,
-      "latencyMs": 5110,
+      "uptime": 96.2,
+      "latencyMs": 4770,
       "userRating": 5,
       "ratingCount": 1,
       "paymentMethods": [
@@ -1635,119 +1590,32 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-03-12",
-      "summary": "上线于 2026-03-12，GGUUAI 目前 接入了 24 种模型（OpenAI、Anthropic、Google 等），近期在线率 97.2%，用户评分 5 分（1 人评价）。该站支持退款，可开发票。"
+      "summary": "GGUUAI 支持 微信、支付宝、对公转账、信用卡 付款，接入了 24 种模型，其中含 OpenAI、Anthropic、Google，用户评分 5 分（1 人评价）。该站支持退款，可开发票。"
     },
     {
-      "slug": "55-smallice-ai",
-      "rank": 55,
-      "sourceRank": 55,
-      "name": "Smallice AI",
-      "url": "https://www.hvoyai.com/sites/smallicexyz/",
-      "modelCount": 8,
+      "slug": "54-api",
+      "rank": 54,
+      "sourceRank": 54,
+      "name": "极客API",
+      "url": "https://www.hvoyai.com/sites/aipass123com/",
+      "modelCount": 2,
       "models": [
-        "OpenAI",
-        "Anthropic"
-      ],
-      "uptime": 96.9,
-      "latencyMs": 5160,
-      "userRating": null,
-      "ratingCount": 0,
-      "paymentMethods": [
-        "USDT",
-        "支付宝",
-        "对公转账"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2026-04-30",
-      "summary": "Smallice AI 接入了 8 种模型，包含 OpenAI、Anthropic 等，近期在线率 96.9%，平均响应约 5160ms。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "56-logits-token",
-      "rank": 56,
-      "sourceRank": 56,
-      "name": "Logits Token",
-      "url": "https://www.hvoyai.com/sites/logitstokencom/",
-      "modelCount": 38,
-      "models": [
-        "Google",
-        "Anthropic",
-        "OpenAI",
-        "DeepSeek",
-        "月之暗面",
-        "智谱",
-        "xAI"
-      ],
-      "uptime": 84.8,
-      "latencyMs": 8280,
-      "userRating": null,
-      "ratingCount": 0,
-      "paymentMethods": [
-        "微信",
-        "支付宝",
-        "对公转账"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2026-09-04",
-      "summary": "Logits Token 支持 微信、支付宝、对公转账 付款，接入了 38 种模型，其中含 Google、Anthropic、OpenAI，尚未积累足够评分。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "57-ai",
-      "rank": 57,
-      "sourceRank": 57,
-      "name": "小锦鲤ai",
-      "url": "https://www.hvoyai.com/sites/xiaojinlisite/",
-      "modelCount": 21,
-      "models": [
-        "DeepSeek",
-        "MiniMax",
-        "OpenAI",
-        "阿里云",
-        "月之暗面",
-        "智谱"
-      ],
-      "uptime": 92.5,
-      "latencyMs": 8120,
-      "userRating": null,
-      "ratingCount": 0,
-      "paymentMethods": [
-        "支付宝"
-      ],
-      "supportsRefund": false,
-      "supportsInvoice": false,
-      "establishedDate": "2025-12-01",
-      "summary": "上线于 2025-12-01，小锦鲤ai 目前 接入了 21 种模型（DeepSeek、MiniMax、OpenAI 等），近期在线率 92.5%，尚未积累足够评分。"
-    },
-    {
-      "slug": "58-codexy",
-      "rank": 58,
-      "sourceRank": 58,
-      "name": "Codexy",
-      "url": "https://www.hvoyai.com/sites/codexyme/",
-      "modelCount": 19,
-      "models": [
-        "Anthropic",
         "OpenAI"
       ],
-      "uptime": 83.3,
-      "latencyMs": 9350,
+      "uptime": 99.2,
+      "latencyMs": 9260,
       "userRating": null,
       "ratingCount": 0,
-      "paymentMethods": [
-        "USDT",
-        "支付宝",
-        "信用卡"
-      ],
+      "paymentMethods": [],
       "supportsRefund": false,
       "supportsInvoice": false,
-      "establishedDate": "2026-08-20",
-      "summary": "Codexy 接入了 19 种模型，包含 Anthropic、OpenAI 等，近期在线率 83.3%，平均响应约 9350ms。"
+      "establishedDate": "2026-12-01",
+      "summary": "上线于 2026-12-01，极客API 目前 接入了 2 种模型（OpenAI 等），近期在线率 99.2%，尚未积累足够评分。"
     },
     {
-      "slug": "59-linsuai",
-      "rank": 59,
-      "sourceRank": 59,
+      "slug": "55-linsuai",
+      "rank": 55,
+      "sourceRank": 55,
       "name": "LinsuAI",
       "url": "https://www.hvoyai.com/sites/linsuai/",
       "modelCount": 70,
@@ -1764,8 +1632,8 @@
         "小米",
         "xAI"
       ],
-      "uptime": 96.2,
-      "latencyMs": 7420,
+      "uptime": 96.7,
+      "latencyMs": 6080,
       "userRating": 5,
       "ratingCount": 1,
       "paymentMethods": [
@@ -1775,53 +1643,105 @@
       "supportsRefund": true,
       "supportsInvoice": false,
       "establishedDate": "2026-01-01",
-      "summary": "LinsuAI 支持 微信、支付宝 付款，接入了 70 种模型，其中含 OpenAI、Anthropic、DeepSeek，用户评分 5 分（1 人评价）。该站支持退款。"
+      "summary": "LinsuAI 接入了 70 种模型，包含 OpenAI、Anthropic、DeepSeek 等，近期在线率 96.7%，平均响应约 6080ms。该站支持退款。"
     },
     {
-      "slug": "60-tigouapi",
-      "rank": 60,
-      "sourceRank": 60,
-      "name": "TiGouAPI",
-      "url": "https://www.hvoyai.com/sites/tigouapicom/",
-      "modelCount": 30,
+      "slug": "56-codekey",
+      "rank": 56,
+      "sourceRank": 56,
+      "name": "CodeKey",
+      "url": "https://www.hvoyai.com/sites/codekeyai/",
+      "modelCount": 44,
       "models": [
         "Anthropic",
+        "Google",
         "OpenAI",
         "DeepSeek",
-        "Google"
+        "月之暗面",
+        "智谱",
+        "xAI"
       ],
-      "uptime": 98.5,
-      "latencyMs": 7870,
-      "userRating": null,
-      "ratingCount": 0,
+      "uptime": 92.2,
+      "latencyMs": 3980,
+      "userRating": 3,
+      "ratingCount": 1,
       "paymentMethods": [
+        "USDT",
         "微信",
         "支付宝"
       ],
       "supportsRefund": true,
       "supportsInvoice": true,
-      "establishedDate": "2026-03-01",
-      "summary": "上线于 2026-03-01，TiGouAPI 目前 接入了 30 种模型（Anthropic、OpenAI、DeepSeek 等），近期在线率 98.5%，尚未积累足够评分。该站支持退款，可开发票。"
+      "establishedDate": "2026-05-01",
+      "summary": "CodeKey 支持 USDT、微信、支付宝 付款，接入了 44 种模型，其中含 Anthropic、Google、OpenAI，用户评分 3 分（1 人评价）。该站支持退款，可开发票。"
     },
     {
-      "slug": "61-top-api",
-      "rank": 61,
-      "sourceRank": 61,
-      "name": "Top-API",
-      "url": "https://www.hvoyai.com/sites/topapiio/",
-      "modelCount": 37,
+      "slug": "57-tasksetly",
+      "rank": 57,
+      "sourceRank": 57,
+      "name": "tasksetly",
+      "url": "https://www.hvoyai.com/sites/tasksetlycom/",
+      "modelCount": 10,
       "models": [
+        "OpenAI",
+        "Anthropic"
+      ],
+      "uptime": 90.9,
+      "latencyMs": 9530,
+      "userRating": null,
+      "ratingCount": 0,
+      "paymentMethods": [
+        "USDT",
+        "微信",
+        "支付宝"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": true,
+      "establishedDate": "2026-03-05",
+      "summary": "上线于 2026-03-05，tasksetly 目前 接入了 10 种模型（OpenAI、Anthropic 等），近期在线率 90.9%，尚未积累足够评分。该站支持退款，可开发票。"
+    },
+    {
+      "slug": "58-shineo",
+      "rank": 58,
+      "sourceRank": 58,
+      "name": "ShineO",
+      "url": "https://www.hvoyai.com/sites/openapishineoapp/",
+      "modelCount": 11,
+      "models": [
+        "OpenAI",
+        "Anthropic",
+        "DeepSeek"
+      ],
+      "uptime": 93,
+      "latencyMs": 4850,
+      "userRating": null,
+      "ratingCount": 0,
+      "paymentMethods": [],
+      "supportsRefund": false,
+      "supportsInvoice": false,
+      "establishedDate": "2026-04-05",
+      "summary": "ShineO 接入了 11 种模型，包含 OpenAI、Anthropic、DeepSeek 等，近期在线率 93%，平均响应约 4850ms。"
+    },
+    {
+      "slug": "59-logits-token",
+      "rank": 59,
+      "sourceRank": 59,
+      "name": "Logits Token",
+      "url": "https://www.hvoyai.com/sites/logitstokencom/",
+      "modelCount": 38,
+      "models": [
+        "Google",
         "Anthropic",
         "OpenAI",
-        "xAI",
-        "Google",
         "DeepSeek",
-        "月之暗面"
+        "月之暗面",
+        "智谱",
+        "xAI"
       ],
-      "uptime": 93.1,
-      "latencyMs": 5110,
-      "userRating": 5,
-      "ratingCount": 3,
+      "uptime": 91.3,
+      "latencyMs": 9990,
+      "userRating": null,
+      "ratingCount": 0,
       "paymentMethods": [
         "微信",
         "支付宝",
@@ -1829,13 +1749,39 @@
       ],
       "supportsRefund": true,
       "supportsInvoice": true,
-      "establishedDate": "2026-06-05",
-      "summary": "Top-API 接入了 37 种模型，包含 Anthropic、OpenAI、xAI 等，近期在线率 93.1%，平均响应约 5110ms。该站支持退款，可开发票。"
+      "establishedDate": "2026-09-04",
+      "summary": "Logits Token 支持 微信、支付宝、对公转账 付款，接入了 38 种模型，其中含 Google、Anthropic、OpenAI，尚未积累足够评分。该站支持退款，可开发票。"
     },
     {
-      "slug": "62-site",
-      "rank": 62,
-      "sourceRank": 62,
+      "slug": "60-codexy",
+      "rank": 60,
+      "sourceRank": 60,
+      "name": "Codexy",
+      "url": "https://www.hvoyai.com/sites/codexyme/",
+      "modelCount": 23,
+      "models": [
+        "Anthropic",
+        "Google",
+        "OpenAI"
+      ],
+      "uptime": 87.2,
+      "latencyMs": 11600,
+      "userRating": null,
+      "ratingCount": 0,
+      "paymentMethods": [
+        "USDT",
+        "支付宝",
+        "信用卡"
+      ],
+      "supportsRefund": false,
+      "supportsInvoice": false,
+      "establishedDate": "2026-08-20",
+      "summary": "上线于 2026-08-20，Codexy 目前 接入了 23 种模型（Anthropic、Google、OpenAI 等），近期在线率 87.2%，尚未积累足够评分。"
+    },
+    {
+      "slug": "61-site",
+      "rank": 61,
+      "sourceRank": 61,
       "name": "云梦",
       "url": "https://www.hvoyai.com/sites/apiyunmengsale/",
       "modelCount": 7,
@@ -1843,8 +1789,8 @@
         "Google",
         "OpenAI"
       ],
-      "uptime": 80.1,
-      "latencyMs": 8860,
+      "uptime": 88.7,
+      "latencyMs": 9930,
       "userRating": null,
       "ratingCount": 0,
       "paymentMethods": [
@@ -1854,12 +1800,71 @@
       "supportsRefund": false,
       "supportsInvoice": true,
       "establishedDate": "2026-08-02",
-      "summary": "云梦 支持 微信、支付宝 付款，接入了 7 种模型，其中含 Google、OpenAI，尚未积累足够评分。该站可开发票。"
+      "summary": "云梦 接入了 7 种模型，包含 Google、OpenAI 等，近期在线率 88.7%，平均响应约 9930ms。该站可开发票。"
     },
     {
-      "slug": "63-juapi",
+      "slug": "62-ai",
+      "rank": 62,
+      "sourceRank": 62,
+      "name": "云舟AI",
+      "url": "https://www.hvoyai.com/sites/yunzhouapicom/",
+      "modelCount": 13,
+      "models": [
+        "阿里云",
+        "Anthropic",
+        "DeepSeek",
+        "Google",
+        "月之暗面",
+        "OpenAI",
+        "智谱"
+      ],
+      "uptime": 82.5,
+      "latencyMs": 6390,
+      "userRating": null,
+      "ratingCount": 0,
+      "paymentMethods": [
+        "USDT",
+        "微信",
+        "支付宝",
+        "对公转账",
+        "信用卡"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": true,
+      "establishedDate": "2026-04-10",
+      "summary": "云舟AI 支持 USDT、微信、支付宝、对公转账、信用卡 付款，接入了 13 种模型，其中含 阿里云、Anthropic、DeepSeek，尚未积累足够评分。该站支持退款，可开发票。"
+    },
+    {
+      "slug": "63-ai",
       "rank": 63,
       "sourceRank": 63,
+      "name": "小锦鲤ai",
+      "url": "https://www.hvoyai.com/sites/xiaojinlisite/",
+      "modelCount": 21,
+      "models": [
+        "DeepSeek",
+        "MiniMax",
+        "OpenAI",
+        "阿里云",
+        "月之暗面",
+        "智谱"
+      ],
+      "uptime": 88.8,
+      "latencyMs": 7560,
+      "userRating": null,
+      "ratingCount": 0,
+      "paymentMethods": [
+        "支付宝"
+      ],
+      "supportsRefund": false,
+      "supportsInvoice": false,
+      "establishedDate": "2025-12-01",
+      "summary": "上线于 2025-12-01，小锦鲤ai 目前 接入了 21 种模型（DeepSeek、MiniMax、OpenAI 等），近期在线率 88.8%，尚未积累足够评分。"
+    },
+    {
+      "slug": "64-juapi",
+      "rank": 64,
+      "sourceRank": 64,
       "name": "JUAPI",
       "url": "https://www.hvoyai.com/sites/juapinet/",
       "modelCount": 10,
@@ -1869,8 +1874,8 @@
         "Google",
         "智谱"
       ],
-      "uptime": 44.6,
-      "latencyMs": 6750,
+      "uptime": 46.2,
+      "latencyMs": 6950,
       "userRating": null,
       "ratingCount": 0,
       "paymentMethods": [
@@ -1881,63 +1886,66 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-02-25",
-      "summary": "上线于 2026-02-25，JUAPI 目前 接入了 10 种模型（OpenAI、Anthropic、Google 等），近期在线率 44.6%，尚未积累足够评分。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "64-api",
-      "rank": 64,
-      "sourceRank": 64,
-      "name": "极客API",
-      "url": "https://www.hvoyai.com/sites/aipass123com/",
-      "modelCount": 2,
-      "models": [
-        "OpenAI"
-      ],
-      "uptime": 89.4,
-      "latencyMs": 17170,
-      "userRating": null,
-      "ratingCount": 0,
-      "paymentMethods": [],
-      "supportsRefund": false,
-      "supportsInvoice": false,
-      "establishedDate": "2026-12-01",
-      "summary": "极客API 接入了 2 种模型，包含 OpenAI 等，近期在线率 89.4%，平均响应约 17170ms。"
+      "summary": "JUAPI 接入了 10 种模型，包含 OpenAI、Anthropic、Google 等，近期在线率 46.2%，平均响应约 6950ms。该站支持退款，可开发票。"
     },
     {
       "slug": "65-ai",
       "rank": 65,
       "sourceRank": 65,
-      "name": "幻灵AI",
-      "url": "https://www.hvoyai.com/sites/apihuanlingicu/",
-      "modelCount": 56,
+      "name": "超稳AI中转站",
+      "url": "https://www.hvoyai.com/sites/chaowenasia/",
+      "modelCount": 59,
+      "models": [
+        "OpenAI",
+        "DeepSeek",
+        "Anthropic",
+        "Google",
+        "月之暗面",
+        "智谱"
+      ],
+      "uptime": 89.6,
+      "latencyMs": 7040,
+      "userRating": null,
+      "ratingCount": 0,
+      "paymentMethods": [
+        "微信",
+        "支付宝"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": true,
+      "establishedDate": "2026-03-25",
+      "summary": "超稳AI中转站 支持 微信、支付宝 付款，接入了 59 种模型，其中含 OpenAI、DeepSeek、Anthropic，尚未积累足够评分。该站支持退款，可开发票。"
+    },
+    {
+      "slug": "66-tigouapi",
+      "rank": 66,
+      "sourceRank": 66,
+      "name": "TiGouAPI",
+      "url": "https://www.hvoyai.com/sites/tigouapicom/",
+      "modelCount": 30,
       "models": [
         "Anthropic",
         "OpenAI",
         "DeepSeek",
-        "阿里云",
-        "ByteDance",
-        "Google",
-        "MiniMax",
-        "月之暗面",
-        "腾讯",
-        "小米",
-        "智谱",
-        "xAI"
+        "Google"
       ],
-      "uptime": 78.4,
-      "latencyMs": 5230,
-      "userRating": 4,
-      "ratingCount": 1,
-      "paymentMethods": [],
-      "supportsRefund": false,
+      "uptime": 98.8,
+      "latencyMs": 10080,
+      "userRating": null,
+      "ratingCount": 0,
+      "paymentMethods": [
+        "微信",
+        "支付宝"
+      ],
+      "supportsRefund": true,
       "supportsInvoice": true,
-      "establishedDate": "2026-07-20",
-      "summary": "幻灵AI 支持 暂未公开付款方式 付款，接入了 56 种模型，其中含 Anthropic、OpenAI、DeepSeek，用户评分 4 分（1 人评价）。该站可开发票。"
+      "establishedDate": "2026-03-01",
+      "summary": "上线于 2026-03-01，TiGouAPI 目前 接入了 30 种模型（Anthropic、OpenAI、DeepSeek 等），近期在线率 98.8%，尚未积累足够评分。该站支持退款，可开发票。"
     },
     {
-      "slug": "66-dragonapi",
-      "rank": 66,
-      "sourceRank": 66,
+      "slug": "67-dragonapi",
+      "rank": 67,
+      "sourceRank": 67,
       "name": "DragonAPI",
       "url": "https://www.hvoyai.com/sites/newapidragon3apicom/",
       "modelCount": 68,
@@ -1954,8 +1962,8 @@
         "xAI",
         "小米"
       ],
-      "uptime": 95.1,
-      "latencyMs": 9540,
+      "uptime": 95.3,
+      "latencyMs": 8130,
       "userRating": 5,
       "ratingCount": 1,
       "paymentMethods": [
@@ -1966,135 +1974,17 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-07-01",
-      "summary": "上线于 2026-07-01，DragonAPI 目前 接入了 68 种模型（Anthropic、OpenAI、阿里云 等），近期在线率 95.1%，用户评分 5 分（1 人评价）。该站支持退款，可开发票。"
+      "summary": "DragonAPI 接入了 68 种模型，包含 Anthropic、OpenAI、阿里云 等，近期在线率 95.3%，平均响应约 8130ms。该站支持退款，可开发票。"
     },
     {
-      "slug": "67-tryapi",
-      "rank": 67,
-      "sourceRank": 67,
-      "name": "TryAPI",
-      "url": "https://www.hvoyai.com/sites/apitryaigccn/",
-      "modelCount": 41,
-      "models": [
-        "OpenAI",
-        "Anthropic",
-        "月之暗面",
-        "智谱",
-        "DeepSeek",
-        "xAI",
-        "Google",
-        "MiniMax",
-        "阿里云"
-      ],
-      "uptime": 82.2,
-      "latencyMs": 13730,
-      "userRating": 5,
-      "ratingCount": 2,
-      "paymentMethods": [
-        "微信",
-        "支付宝"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2026-07-15",
-      "summary": "TryAPI 接入了 41 种模型，包含 OpenAI、Anthropic、月之暗面 等，近期在线率 82.2%，平均响应约 13730ms。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "68-tasksetly",
+      "slug": "68-jiujiu-api",
       "rank": 68,
       "sourceRank": 68,
-      "name": "tasksetly",
-      "url": "https://www.hvoyai.com/sites/tasksetlycom/",
-      "modelCount": 10,
-      "models": [
-        "OpenAI",
-        "Anthropic"
-      ],
-      "uptime": 78.3,
-      "latencyMs": 10350,
-      "userRating": null,
-      "ratingCount": 0,
-      "paymentMethods": [
-        "USDT",
-        "微信",
-        "支付宝"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2026-03-05",
-      "summary": "tasksetly 支持 USDT、微信、支付宝 付款，接入了 10 种模型，其中含 OpenAI、Anthropic，尚未积累足够评分。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "69-ai",
-      "rank": 69,
-      "sourceRank": 69,
-      "name": "超稳AI中转站",
-      "url": "https://www.hvoyai.com/sites/chaowenasia/",
+      "name": "JiuJiu API",
+      "url": "https://www.hvoyai.com/sites/jiujiuapicom/",
       "modelCount": 56,
       "models": [
         "OpenAI",
-        "DeepSeek",
-        "Anthropic",
-        "Google",
-        "月之暗面",
-        "智谱"
-      ],
-      "uptime": 91.6,
-      "latencyMs": 8760,
-      "userRating": null,
-      "ratingCount": 0,
-      "paymentMethods": [
-        "微信",
-        "支付宝"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2026-03-25",
-      "summary": "上线于 2026-03-25，超稳AI中转站 目前 接入了 56 种模型（OpenAI、DeepSeek、Anthropic 等），近期在线率 91.6%，尚未积累足够评分。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "70-mx-ai",
-      "rank": 70,
-      "sourceRank": 70,
-      "name": "MX-AI",
-      "url": "https://www.hvoyai.com/sites/mxzzzxyz/",
-      "modelCount": 59,
-      "models": [
-        "OpenAI",
-        "Anthropic",
-        "MiniMax",
-        "DeepSeek",
-        "Google",
-        "月之暗面",
-        "智谱",
-        "阿里云",
-        "腾讯",
-        "小米",
-        "xAI"
-      ],
-      "uptime": 100,
-      "latencyMs": 5010,
-      "userRating": null,
-      "ratingCount": 0,
-      "paymentMethods": [
-        "USDT",
-        "微信",
-        "支付宝"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2026-06-13",
-      "summary": "MX-AI 接入了 59 种模型，包含 OpenAI、Anthropic、MiniMax 等，近期在线率 100%，平均响应约 5010ms。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "71-jiujiu-api",
-      "rank": 71,
-      "sourceRank": 71,
-      "name": "JiuJiu API",
-      "url": "https://www.hvoyai.com/sites/jiujiuapicom/",
-      "modelCount": 55,
-      "models": [
-        "OpenAI",
         "Anthropic",
         "Google",
         "阿里云",
@@ -2103,8 +1993,8 @@
         "智谱",
         "xAI"
       ],
-      "uptime": 95.6,
-      "latencyMs": 7210,
+      "uptime": 97.7,
+      "latencyMs": 6600,
       "userRating": null,
       "ratingCount": 0,
       "paymentMethods": [
@@ -2117,29 +2007,22 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-10-28",
-      "summary": "JiuJiu API 支持 USDT、微信、支付宝、对公转账、信用卡 付款，接入了 55 种模型，其中含 OpenAI、Anthropic、Google，尚未积累足够评分。该站支持退款，可开发票。"
+      "summary": "JiuJiu API 支持 USDT、微信、支付宝、对公转账、信用卡 付款，接入了 56 种模型，其中含 OpenAI、Anthropic、Google，尚未积累足够评分。该站支持退款，可开发票。"
     },
     {
-      "slug": "72-nexora",
-      "rank": 72,
-      "sourceRank": 72,
-      "name": "Nexora",
-      "url": "https://www.hvoyai.com/sites/asia6901top/",
-      "modelCount": 43,
+      "slug": "69-tokenforagent",
+      "rank": 69,
+      "sourceRank": 69,
+      "name": "TokenForAgent",
+      "url": "https://www.hvoyai.com/sites/apitkforacn/",
+      "modelCount": 24,
       "models": [
-        "DeepSeek",
-        "OpenAI",
         "Anthropic",
-        "智谱",
-        "Google",
-        "月之暗面",
-        "阿里云",
-        "MiniMax",
-        "xAI",
-        "腾讯"
+        "OpenAI",
+        "DeepSeek"
       ],
-      "uptime": 95.3,
-      "latencyMs": 8230,
+      "uptime": 89.6,
+      "latencyMs": 5720,
       "userRating": null,
       "ratingCount": 0,
       "paymentMethods": [
@@ -2147,8 +2030,94 @@
       ],
       "supportsRefund": false,
       "supportsInvoice": true,
-      "establishedDate": "2026-09-01",
-      "summary": "上线于 2026-09-01，Nexora 目前 接入了 43 种模型（DeepSeek、OpenAI、Anthropic 等），近期在线率 95.3%，尚未积累足够评分。该站可开发票。"
+      "establishedDate": "2026-07-23",
+      "summary": "上线于 2026-07-23，TokenForAgent 目前 接入了 24 种模型（Anthropic、OpenAI、DeepSeek 等），近期在线率 89.6%，尚未积累足够评分。该站可开发票。"
+    },
+    {
+      "slug": "70-mx-ai",
+      "rank": 70,
+      "sourceRank": 70,
+      "name": "MX-AI",
+      "url": "https://www.hvoyai.com/sites/mxzzzxyz/",
+      "modelCount": 58,
+      "models": [
+        "OpenAI",
+        "Anthropic",
+        "DeepSeek",
+        "Google",
+        "MiniMax",
+        "智谱",
+        "阿里云",
+        "月之暗面",
+        "腾讯",
+        "小米",
+        "xAI"
+      ],
+      "uptime": 100,
+      "latencyMs": 4630,
+      "userRating": null,
+      "ratingCount": 0,
+      "paymentMethods": [
+        "USDT",
+        "微信",
+        "支付宝"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": true,
+      "establishedDate": "2026-06-13",
+      "summary": "MX-AI 接入了 58 种模型，包含 OpenAI、Anthropic、DeepSeek 等，近期在线率 100%，平均响应约 4630ms。该站支持退款，可开发票。"
+    },
+    {
+      "slug": "71-api",
+      "rank": 71,
+      "sourceRank": 71,
+      "name": "墨云 API",
+      "url": "https://www.hvoyai.com/sites/myapiaicom/",
+      "modelCount": 113,
+      "models": [
+        "OpenAI",
+        "Anthropic",
+        "Google",
+        "xAI",
+        "阿里云",
+        "DeepSeek",
+        "月之暗面",
+        "ByteDance",
+        "MiniMax",
+        "小米",
+        "智谱"
+      ],
+      "uptime": 94.3,
+      "latencyMs": 5550,
+      "userRating": null,
+      "ratingCount": 0,
+      "paymentMethods": [],
+      "supportsRefund": false,
+      "supportsInvoice": false,
+      "establishedDate": "2026-09-07",
+      "summary": "墨云 API 支持 暂未公开付款方式 付款，接入了 113 种模型，其中含 OpenAI、Anthropic、Google，尚未积累足够评分。"
+    },
+    {
+      "slug": "72-site",
+      "rank": 72,
+      "sourceRank": 72,
+      "name": "大图锤",
+      "url": "https://www.hvoyai.com/sites/datuchuicom/",
+      "modelCount": 14,
+      "models": [
+        "OpenAI",
+        "Anthropic",
+        "Google"
+      ],
+      "uptime": 37.6,
+      "latencyMs": 5340,
+      "userRating": null,
+      "ratingCount": 0,
+      "paymentMethods": [],
+      "supportsRefund": false,
+      "supportsInvoice": false,
+      "establishedDate": "2026-11-01",
+      "summary": "上线于 2026-11-01，大图锤 目前 接入了 14 种模型（OpenAI、Anthropic、Google 等），近期在线率 37.6%，尚未积累足够评分。"
     },
     {
       "slug": "73-api",
@@ -2156,7 +2125,7 @@
       "sourceRank": 73,
       "name": "猫云API",
       "url": "https://www.hvoyai.com/sites/apinekocloudvip/",
-      "modelCount": 56,
+      "modelCount": 54,
       "models": [
         "OpenAI",
         "Anthropic",
@@ -2166,8 +2135,8 @@
         "xAI",
         "月之暗面"
       ],
-      "uptime": 54.4,
-      "latencyMs": 7760,
+      "uptime": 60.3,
+      "latencyMs": 7700,
       "userRating": 5,
       "ratingCount": 1,
       "paymentMethods": [
@@ -2176,182 +2145,12 @@
       "supportsRefund": true,
       "supportsInvoice": false,
       "establishedDate": "2026-07-10",
-      "summary": "猫云API 接入了 56 种模型，包含 OpenAI、Anthropic、DeepSeek 等，近期在线率 54.4%，平均响应约 7760ms。该站支持退款。"
+      "summary": "猫云API 接入了 54 种模型，包含 OpenAI、Anthropic、DeepSeek 等，近期在线率 60.3%，平均响应约 7700ms。该站支持退款。"
     },
     {
       "slug": "74-site",
       "rank": 74,
       "sourceRank": 74,
-      "name": "大图锤",
-      "url": "https://www.hvoyai.com/sites/datuchuicom/",
-      "modelCount": 14,
-      "models": [
-        "OpenAI",
-        "Anthropic",
-        "Google"
-      ],
-      "uptime": 32.2,
-      "latencyMs": 5490,
-      "userRating": null,
-      "ratingCount": 0,
-      "paymentMethods": [],
-      "supportsRefund": false,
-      "supportsInvoice": false,
-      "establishedDate": "2026-11-01",
-      "summary": "大图锤 支持 暂未公开付款方式 付款，接入了 14 种模型，其中含 OpenAI、Anthropic、Google，尚未积累足够评分。"
-    },
-    {
-      "slug": "75-vilao-ai",
-      "rank": 75,
-      "sourceRank": 75,
-      "name": "Vilao.ai",
-      "url": "https://www.hvoyai.com/sites/vilaoai/",
-      "modelCount": 63,
-      "models": [
-        "OpenAI",
-        "Anthropic",
-        "DeepSeek",
-        "Google",
-        "阿里云",
-        "MiniMax",
-        "月之暗面",
-        "智谱",
-        "xAI"
-      ],
-      "uptime": 86.9,
-      "latencyMs": 7060,
-      "userRating": 5,
-      "ratingCount": 1,
-      "paymentMethods": [
-        "USDT",
-        "微信",
-        "支付宝",
-        "对公转账"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2026-02-20",
-      "summary": "上线于 2026-02-20，Vilao.ai 目前 接入了 63 种模型（OpenAI、Anthropic、DeepSeek 等），近期在线率 86.9%，用户评分 5 分（1 人评价）。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "76-tokenforagent",
-      "rank": 76,
-      "sourceRank": 76,
-      "name": "TokenForAgent",
-      "url": "https://www.hvoyai.com/sites/apitkforacn/",
-      "modelCount": 24,
-      "models": [
-        "Anthropic",
-        "OpenAI",
-        "DeepSeek"
-      ],
-      "uptime": 85.5,
-      "latencyMs": 6520,
-      "userRating": null,
-      "ratingCount": 0,
-      "paymentMethods": [
-        "支付宝"
-      ],
-      "supportsRefund": false,
-      "supportsInvoice": true,
-      "establishedDate": "2026-07-23",
-      "summary": "TokenForAgent 接入了 24 种模型，包含 Anthropic、OpenAI、DeepSeek 等，近期在线率 85.5%，平均响应约 6520ms。该站可开发票。"
-    },
-    {
-      "slug": "77-zerouter",
-      "rank": 77,
-      "sourceRank": 77,
-      "name": "zerouter",
-      "url": "https://www.hvoyai.com/sites/zerouterai/",
-      "modelCount": 36,
-      "models": [
-        "Anthropic",
-        "Google",
-        "月之暗面",
-        "OpenAI",
-        "xAI"
-      ],
-      "uptime": 69.8,
-      "latencyMs": 8090,
-      "userRating": null,
-      "ratingCount": 0,
-      "paymentMethods": [
-        "USDT",
-        "微信",
-        "支付宝",
-        "对公转账",
-        "信用卡"
-      ],
-      "supportsRefund": false,
-      "supportsInvoice": true,
-      "establishedDate": "2026-09-01",
-      "summary": "zerouter 支持 USDT、微信、支付宝、对公转账、信用卡 付款，接入了 36 种模型，其中含 Anthropic、Google、月之暗面，尚未积累足够评分。该站可开发票。"
-    },
-    {
-      "slug": "78-ai",
-      "rank": 78,
-      "sourceRank": 78,
-      "name": "夯炸了AI",
-      "url": "https://www.hvoyai.com/sites/aihangzhalecom/",
-      "modelCount": 45,
-      "models": [
-        "OpenAI",
-        "Anthropic",
-        "Google",
-        "xAI"
-      ],
-      "uptime": 100,
-      "latencyMs": 5400,
-      "userRating": null,
-      "ratingCount": 0,
-      "paymentMethods": [
-        "微信",
-        "支付宝"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2026-05-01",
-      "summary": "上线于 2026-05-01，夯炸了AI 目前 接入了 45 种模型（OpenAI、Anthropic、Google 等），近期在线率 100%，尚未积累足够评分。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "79-token-88",
-      "rank": 79,
-      "sourceRank": 79,
-      "name": "Token 88",
-      "url": "https://www.hvoyai.com/sites/t8apicom/",
-      "modelCount": 102,
-      "models": [
-        "Anthropic",
-        "OpenAI",
-        "Google",
-        "xAI",
-        "阿里云",
-        "DeepSeek",
-        "MiniMax",
-        "月之暗面",
-        "腾讯",
-        "小米",
-        "智谱"
-      ],
-      "uptime": 96.7,
-      "latencyMs": 9240,
-      "userRating": 5,
-      "ratingCount": 1,
-      "paymentMethods": [
-        "USDT",
-        "微信",
-        "支付宝",
-        "对公转账"
-      ],
-      "supportsRefund": false,
-      "supportsInvoice": true,
-      "establishedDate": "2024-05-14",
-      "summary": "Token 88 接入了 102 种模型，包含 Anthropic、OpenAI、Google 等，近期在线率 96.7%，平均响应约 9240ms。该站可开发票。"
-    },
-    {
-      "slug": "80-site",
-      "rank": 80,
-      "sourceRank": 80,
       "name": "天屿云链",
       "url": "https://www.hvoyai.com/sites/tianyulinkcloud/",
       "modelCount": 64,
@@ -2368,8 +2167,8 @@
         "智谱",
         "xAI"
       ],
-      "uptime": 66.8,
-      "latencyMs": 6360,
+      "uptime": 75.5,
+      "latencyMs": 4830,
       "userRating": null,
       "ratingCount": 0,
       "paymentMethods": [],
@@ -2379,19 +2178,139 @@
       "summary": "天屿云链 支持 暂未公开付款方式 付款，接入了 64 种模型，其中含 OpenAI、Anthropic、阿里云，尚未积累足够评分。"
     },
     {
-      "slug": "81-portdan-ai",
-      "rank": 81,
-      "sourceRank": 81,
-      "name": "Portdan AI",
-      "url": "https://www.hvoyai.com/sites/portdancom/",
-      "modelCount": 11,
+      "slug": "75-token",
+      "rank": 75,
+      "sourceRank": 75,
+      "name": "源秘TOKEN",
+      "url": "https://www.hvoyai.com/sites/yuanmicc/",
+      "modelCount": 69,
+      "models": [
+        "OpenAI",
+        "Anthropic",
+        "阿里云",
+        "DeepSeek",
+        "Google",
+        "MiniMax",
+        "月之暗面",
+        "腾讯",
+        "小米",
+        "智谱",
+        "xAI"
+      ],
+      "uptime": 87.3,
+      "latencyMs": 4520,
+      "userRating": 5,
+      "ratingCount": 1,
+      "paymentMethods": [
+        "支付宝"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": false,
+      "establishedDate": "2026-10-15",
+      "summary": "上线于 2026-10-15，源秘TOKEN 目前 接入了 69 种模型（OpenAI、Anthropic、阿里云 等），近期在线率 87.3%，用户评分 5 分（1 人评价）。该站支持退款。"
+    },
+    {
+      "slug": "76-syhoho-api",
+      "rank": 76,
+      "sourceRank": 76,
+      "name": "syhoho API",
+      "url": "https://www.hvoyai.com/sites/syhohocom/",
+      "modelCount": 7,
       "models": [
         "OpenAI"
       ],
-      "uptime": 83.8,
-      "latencyMs": 9500,
-      "userRating": 3.6666666666666665,
-      "ratingCount": 3,
+      "uptime": 24.4,
+      "latencyMs": 6340,
+      "userRating": null,
+      "ratingCount": 0,
+      "paymentMethods": [],
+      "supportsRefund": false,
+      "supportsInvoice": false,
+      "establishedDate": "2026-10-17",
+      "summary": "syhoho API 接入了 7 种模型，包含 OpenAI 等，近期在线率 24.4%，平均响应约 6340ms。"
+    },
+    {
+      "slug": "77-token-88",
+      "rank": 77,
+      "sourceRank": 77,
+      "name": "Token 88",
+      "url": "https://www.hvoyai.com/sites/t8apicom/",
+      "modelCount": 90,
+      "models": [
+        "Anthropic",
+        "OpenAI",
+        "Google",
+        "xAI",
+        "阿里云",
+        "DeepSeek",
+        "MiniMax",
+        "月之暗面",
+        "腾讯",
+        "小米",
+        "智谱"
+      ],
+      "uptime": 97.6,
+      "latencyMs": 8110,
+      "userRating": 5,
+      "ratingCount": 1,
+      "paymentMethods": [
+        "USDT",
+        "微信",
+        "支付宝",
+        "对公转账"
+      ],
+      "supportsRefund": false,
+      "supportsInvoice": true,
+      "establishedDate": "2024-05-14",
+      "summary": "Token 88 支持 USDT、微信、支付宝、对公转账 付款，接入了 90 种模型，其中含 Anthropic、OpenAI、Google，用户评分 5 分（1 人评价）。该站可开发票。"
+    },
+    {
+      "slug": "78-tryapi",
+      "rank": 78,
+      "sourceRank": 78,
+      "name": "TryAPI",
+      "url": "https://www.hvoyai.com/sites/apitryaigccn/",
+      "modelCount": 41,
+      "models": [
+        "OpenAI",
+        "Anthropic",
+        "月之暗面",
+        "智谱",
+        "DeepSeek",
+        "xAI",
+        "Google",
+        "MiniMax",
+        "阿里云"
+      ],
+      "uptime": 84.3,
+      "latencyMs": 13310,
+      "userRating": 5,
+      "ratingCount": 2,
+      "paymentMethods": [
+        "微信",
+        "支付宝"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": true,
+      "establishedDate": "2026-07-15",
+      "summary": "上线于 2026-07-15，TryAPI 目前 接入了 41 种模型（OpenAI、Anthropic、月之暗面 等），近期在线率 84.3%，用户评分 5 分（2 人评价）。该站支持退款，可开发票。"
+    },
+    {
+      "slug": "79-sudocode",
+      "rank": 79,
+      "sourceRank": 79,
+      "name": "SudoCode",
+      "url": "https://www.hvoyai.com/sites/sudocodechat/",
+      "modelCount": 26,
+      "models": [
+        "Anthropic",
+        "OpenAI",
+        "DeepSeek"
+      ],
+      "uptime": 53.6,
+      "latencyMs": 19560,
+      "userRating": 4.777777777777778,
+      "ratingCount": 9,
       "paymentMethods": [
         "USDT",
         "微信",
@@ -2400,16 +2319,49 @@
       ],
       "supportsRefund": true,
       "supportsInvoice": true,
-      "establishedDate": "2026-06-01",
-      "summary": "上线于 2026-06-01，Portdan AI 目前 接入了 11 种模型（OpenAI 等），近期在线率 83.8%，用户评分 3.6666666666666665 分（3 人评价）。该站支持退款，可开发票。"
+      "establishedDate": "2026-05-01",
+      "summary": "SudoCode 接入了 26 种模型，包含 Anthropic、OpenAI、DeepSeek 等，近期在线率 53.6%，平均响应约 19560ms。该站支持退款，可开发票。"
     },
     {
-      "slug": "82-savorheart",
-      "rank": 82,
-      "sourceRank": 82,
+      "slug": "80-vilao-ai",
+      "rank": 80,
+      "sourceRank": 80,
+      "name": "Vilao.ai",
+      "url": "https://www.hvoyai.com/sites/vilaoai/",
+      "modelCount": 63,
+      "models": [
+        "OpenAI",
+        "Anthropic",
+        "DeepSeek",
+        "Google",
+        "阿里云",
+        "MiniMax",
+        "月之暗面",
+        "智谱",
+        "xAI"
+      ],
+      "uptime": 89.2,
+      "latencyMs": 5210,
+      "userRating": 5,
+      "ratingCount": 1,
+      "paymentMethods": [
+        "USDT",
+        "微信",
+        "支付宝",
+        "对公转账"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": true,
+      "establishedDate": "2026-02-20",
+      "summary": "Vilao.ai 支持 USDT、微信、支付宝、对公转账 付款，接入了 63 种模型，其中含 OpenAI、Anthropic、DeepSeek，用户评分 5 分（1 人评价）。该站支持退款，可开发票。"
+    },
+    {
+      "slug": "81-savorheart",
+      "rank": 81,
+      "sourceRank": 81,
       "name": "SavorHeart",
       "url": "https://www.hvoyai.com/sites/savorheartcom/",
-      "modelCount": 67,
+      "modelCount": 65,
       "models": [
         "OpenAI",
         "Anthropic",
@@ -2423,8 +2375,8 @@
         "小米",
         "xAI"
       ],
-      "uptime": 59,
-      "latencyMs": 7860,
+      "uptime": 57.9,
+      "latencyMs": 8580,
       "userRating": null,
       "ratingCount": 0,
       "paymentMethods": [
@@ -2435,18 +2387,18 @@
       "supportsRefund": true,
       "supportsInvoice": false,
       "establishedDate": "2026-11-26",
-      "summary": "SavorHeart 接入了 67 种模型，包含 OpenAI、Anthropic、DeepSeek 等，近期在线率 59%，平均响应约 7860ms。该站支持退款。"
+      "summary": "上线于 2026-11-26，SavorHeart 目前 接入了 65 种模型（OpenAI、Anthropic、DeepSeek 等），近期在线率 57.9%，尚未积累足够评分。该站支持退款。"
     },
     {
-      "slug": "83-starailink",
-      "rank": 83,
-      "sourceRank": 83,
+      "slug": "82-starailink",
+      "rank": 82,
+      "sourceRank": 82,
       "name": "StarAiLink",
       "url": "https://www.hvoyai.com/sites/starlinkaisitecom/",
       "modelCount": 41,
       "models": [
-        "Anthropic",
         "OpenAI",
+        "Anthropic",
         "Google",
         "DeepSeek",
         "MiniMax",
@@ -2454,8 +2406,8 @@
         "智谱",
         "xAI"
       ],
-      "uptime": 99.6,
-      "latencyMs": 5480,
+      "uptime": 99.5,
+      "latencyMs": 6070,
       "userRating": null,
       "ratingCount": 0,
       "paymentMethods": [
@@ -2465,47 +2417,12 @@
       "supportsRefund": false,
       "supportsInvoice": true,
       "establishedDate": "2026-08-01",
-      "summary": "StarAiLink 支持 微信、支付宝 付款，接入了 41 种模型，其中含 Anthropic、OpenAI、Google，尚未积累足够评分。该站可开发票。"
+      "summary": "StarAiLink 接入了 41 种模型，包含 OpenAI、Anthropic、Google 等，近期在线率 99.5%，平均响应约 6070ms。该站可开发票。"
     },
     {
-      "slug": "84-site",
-      "rank": 84,
-      "sourceRank": 84,
-      "name": "河图",
-      "url": "https://www.hvoyai.com/sites/hetunetop/",
-      "modelCount": 56,
-      "models": [
-        "Anthropic",
-        "OpenAI",
-        "MiniMax",
-        "DeepSeek",
-        "月之暗面",
-        "智谱",
-        "阿里云",
-        "xAI",
-        "ByteDance",
-        "Google",
-        "阶跃星辰",
-        "小米"
-      ],
-      "uptime": 58.6,
-      "latencyMs": 5120,
-      "userRating": 5,
-      "ratingCount": 1,
-      "paymentMethods": [
-        "USDT",
-        "微信",
-        "支付宝"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2026-08-02",
-      "summary": "上线于 2026-08-02，河图 目前 接入了 56 种模型（Anthropic、OpenAI、MiniMax 等），近期在线率 58.6%，用户评分 5 分（1 人评价）。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "85-cheapai",
-      "rank": 85,
-      "sourceRank": 85,
+      "slug": "83-cheapai",
+      "rank": 83,
+      "sourceRank": 83,
       "name": "CheapAI",
       "url": "https://www.hvoyai.com/sites/cheapaiinfo/",
       "modelCount": 62,
@@ -2522,8 +2439,8 @@
         "Google",
         "xAI"
       ],
-      "uptime": 93.9,
-      "latencyMs": 6040,
+      "uptime": 97.1,
+      "latencyMs": 5420,
       "userRating": null,
       "ratingCount": 0,
       "paymentMethods": [
@@ -2536,29 +2453,33 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-08-30",
-      "summary": "CheapAI 接入了 62 种模型，包含 Anthropic、OpenAI、DeepSeek 等，近期在线率 93.9%，平均响应约 6040ms。该站支持退款，可开发票。"
+      "summary": "CheapAI 支持 USDT、微信、支付宝、对公转账、信用卡 付款，接入了 62 种模型，其中含 Anthropic、OpenAI、DeepSeek，尚未积累足够评分。该站支持退款，可开发票。"
     },
     {
-      "slug": "86-mytoken-api",
-      "rank": 86,
-      "sourceRank": 86,
-      "name": "MyToken API",
-      "url": "https://www.hvoyai.com/sites/mytklol/",
-      "modelCount": 53,
+      "slug": "84-site",
+      "rank": 84,
+      "sourceRank": 84,
+      "name": "河图",
+      "url": "https://www.hvoyai.com/sites/hetunetop/",
+      "modelCount": 57,
       "models": [
-        "OpenAI",
         "Anthropic",
-        "阿里云",
+        "OpenAI",
+        "MiniMax",
         "DeepSeek",
-        "Google",
         "月之暗面",
         "智谱",
-        "xAI"
+        "阿里云",
+        "xAI",
+        "ByteDance",
+        "Google",
+        "阶跃星辰",
+        "小米"
       ],
-      "uptime": 99.7,
-      "latencyMs": 4180,
-      "userRating": null,
-      "ratingCount": 0,
+      "uptime": 96.6,
+      "latencyMs": 5760,
+      "userRating": 5,
+      "ratingCount": 1,
       "paymentMethods": [
         "USDT",
         "微信",
@@ -2566,8 +2487,60 @@
       ],
       "supportsRefund": true,
       "supportsInvoice": true,
-      "establishedDate": "2026-11-13",
-      "summary": "MyToken API 支持 USDT、微信、支付宝 付款，接入了 53 种模型，其中含 OpenAI、Anthropic、阿里云，尚未积累足够评分。该站支持退款，可开发票。"
+      "establishedDate": "2026-08-02",
+      "summary": "上线于 2026-08-02，河图 目前 接入了 57 种模型（Anthropic、OpenAI、MiniMax 等），近期在线率 96.6%，用户评分 5 分（1 人评价）。该站支持退款，可开发票。"
+    },
+    {
+      "slug": "85-euzhi",
+      "rank": 85,
+      "sourceRank": 85,
+      "name": "Euzhi",
+      "url": "https://www.hvoyai.com/sites/euzhivip/",
+      "modelCount": 19,
+      "models": [
+        "OpenAI",
+        "xAI"
+      ],
+      "uptime": 92.9,
+      "latencyMs": 6650,
+      "userRating": 1,
+      "ratingCount": 1,
+      "paymentMethods": [
+        "支付宝"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": true,
+      "establishedDate": "2026-05-01",
+      "summary": "Euzhi 接入了 19 种模型，包含 OpenAI、xAI 等，近期在线率 92.9%，平均响应约 6650ms。该站支持退款，可开发票。"
+    },
+    {
+      "slug": "86-top-api",
+      "rank": 86,
+      "sourceRank": 86,
+      "name": "Top-API",
+      "url": "https://www.hvoyai.com/sites/topapiio/",
+      "modelCount": 37,
+      "models": [
+        "Anthropic",
+        "OpenAI",
+        "xAI",
+        "Google",
+        "DeepSeek",
+        "月之暗面"
+      ],
+      "uptime": 91.8,
+      "latencyMs": 5210,
+      "userRating": 5,
+      "ratingCount": 3,
+      "paymentMethods": [
+        "微信",
+        "支付宝",
+        "对公转账"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": true,
+      "establishedDate": "2026-06-05",
+      "summary": "Top-API 支持 微信、支付宝、对公转账 付款，接入了 37 种模型，其中含 Anthropic、OpenAI、xAI，用户评分 5 分（3 人评价）。该站支持退款，可开发票。"
     },
     {
       "slug": "87-api",
@@ -2587,8 +2560,8 @@
         "MiniMax",
         "xAI"
       ],
-      "uptime": 94.8,
-      "latencyMs": 7800,
+      "uptime": 96.8,
+      "latencyMs": 7250,
       "userRating": 4.9714285714285715,
       "ratingCount": 35,
       "paymentMethods": [
@@ -2600,140 +2573,43 @@
       "supportsRefund": true,
       "supportsInvoice": false,
       "establishedDate": "2026-04-01",
-      "summary": "上线于 2026-04-01，智惠API 目前 接入了 38 种模型（OpenAI、Anthropic、DeepSeek 等），近期在线率 94.8%，用户评分 4.9714285714285715 分（35 人评价）。该站支持退款。"
+      "summary": "上线于 2026-04-01，智惠API 目前 接入了 38 种模型（OpenAI、Anthropic、DeepSeek 等），近期在线率 96.8%，用户评分 4.9714285714285715 分（35 人评价）。该站支持退款。"
     },
     {
-      "slug": "88-sharellm",
+      "slug": "88-mytoken-api",
       "rank": 88,
       "sourceRank": 88,
-      "name": "ShareLLM",
-      "url": "https://www.hvoyai.com/sites/sharellmnet/",
-      "modelCount": 19,
-      "models": [
-        "Anthropic",
-        "DeepSeek",
-        "Google",
-        "月之暗面",
-        "OpenAI",
-        "智谱",
-        "xAI"
-      ],
-      "uptime": 83,
-      "latencyMs": 6940,
-      "userRating": 5,
-      "ratingCount": 2,
-      "paymentMethods": [],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2026-05-01",
-      "summary": "ShareLLM 接入了 19 种模型，包含 Anthropic、DeepSeek、Google 等，近期在线率 83%，平均响应约 6940ms。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "89-noonoo",
-      "rank": 89,
-      "sourceRank": 89,
-      "name": "noonoo",
-      "url": "https://www.hvoyai.com/sites/noonooai/",
-      "modelCount": 20,
-      "models": [
-        "Anthropic",
-        "OpenAI"
-      ],
-      "uptime": 65.8,
-      "latencyMs": 7080,
-      "userRating": null,
-      "ratingCount": 0,
-      "paymentMethods": [
-        "信用卡"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2026-03-24",
-      "summary": "noonoo 支持 信用卡 付款，接入了 20 种模型，其中含 Anthropic、OpenAI，尚未积累足够评分。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "90-lumi-api",
-      "rank": 90,
-      "sourceRank": 90,
-      "name": "Lumi API",
-      "url": "https://www.hvoyai.com/sites/lumibestcc/",
-      "modelCount": 15,
-      "models": [
-        "OpenAI",
-        "Anthropic"
-      ],
-      "uptime": 54,
-      "latencyMs": 8440,
-      "userRating": null,
-      "ratingCount": 0,
-      "paymentMethods": [
-        "支付宝"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2026-03-01",
-      "summary": "上线于 2026-03-01，Lumi API 目前 接入了 15 种模型（OpenAI、Anthropic 等），近期在线率 54%，尚未积累足够评分。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "91-token",
-      "rank": 91,
-      "sourceRank": 91,
-      "name": "源秘TOKEN",
-      "url": "https://www.hvoyai.com/sites/yuanmicc/",
-      "modelCount": 69,
+      "name": "MyToken API",
+      "url": "https://www.hvoyai.com/sites/mytklol/",
+      "modelCount": 53,
       "models": [
         "OpenAI",
         "Anthropic",
         "阿里云",
         "DeepSeek",
         "Google",
-        "MiniMax",
         "月之暗面",
-        "腾讯",
-        "小米",
         "智谱",
         "xAI"
       ],
-      "uptime": 83.7,
-      "latencyMs": 6200,
-      "userRating": 5,
-      "ratingCount": 1,
+      "uptime": 100,
+      "latencyMs": 4100,
+      "userRating": null,
+      "ratingCount": 0,
       "paymentMethods": [
-        "支付宝"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": false,
-      "establishedDate": "2026-10-15",
-      "summary": "源秘TOKEN 接入了 69 种模型，包含 OpenAI、Anthropic、阿里云 等，近期在线率 83.7%，平均响应约 6200ms。该站支持退款。"
-    },
-    {
-      "slug": "92-aicode",
-      "rank": 92,
-      "sourceRank": 92,
-      "name": "AiCode",
-      "url": "https://www.hvoyai.com/sites/aicoduk/",
-      "modelCount": 5,
-      "models": [
-        "OpenAI",
-        "DeepSeek"
-      ],
-      "uptime": 73.7,
-      "latencyMs": 8480,
-      "userRating": 5,
-      "ratingCount": 1,
-      "paymentMethods": [
+        "USDT",
         "微信",
         "支付宝"
       ],
       "supportsRefund": true,
-      "supportsInvoice": false,
-      "establishedDate": "2026-08-08",
-      "summary": "AiCode 支持 微信、支付宝 付款，接入了 5 种模型，其中含 OpenAI、DeepSeek，用户评分 5 分（1 人评价）。该站支持退款。"
+      "supportsInvoice": true,
+      "establishedDate": "2026-11-13",
+      "summary": "MyToken API 接入了 53 种模型，包含 OpenAI、Anthropic、阿里云 等，近期在线率 100%，平均响应约 4100ms。该站支持退款，可开发票。"
     },
     {
-      "slug": "93-autorouter",
-      "rank": 93,
-      "sourceRank": 93,
+      "slug": "89-autorouter",
+      "rank": 89,
+      "sourceRank": 89,
       "name": "AutoRouter",
       "url": "https://www.hvoyai.com/sites/autorouternet/",
       "modelCount": 76,
@@ -2749,8 +2625,8 @@
         "智谱",
         "xAI"
       ],
-      "uptime": 89.8,
-      "latencyMs": 9570,
+      "uptime": 93.1,
+      "latencyMs": 7650,
       "userRating": null,
       "ratingCount": 0,
       "paymentMethods": [
@@ -2761,22 +2637,106 @@
       "supportsRefund": true,
       "supportsInvoice": false,
       "establishedDate": "2026-04-02",
-      "summary": "上线于 2026-04-02，AutoRouter 目前 接入了 76 种模型（OpenAI、Anthropic、Google 等），近期在线率 89.8%，尚未积累足够评分。该站支持退款。"
+      "summary": "AutoRouter 支持 USDT、微信、支付宝 付款，接入了 76 种模型，其中含 OpenAI、Anthropic、Google，尚未积累足够评分。该站支持退款。"
     },
     {
-      "slug": "94-ntoken",
-      "rank": 94,
-      "sourceRank": 94,
-      "name": "Ntoken",
-      "url": "https://www.hvoyai.com/sites/ntokendev/",
-      "modelCount": 18,
+      "slug": "90-ai",
+      "rank": 90,
+      "sourceRank": 90,
+      "name": "幻灵AI",
+      "url": "https://www.hvoyai.com/sites/apihuanlingicu/",
+      "modelCount": 56,
       "models": [
         "Anthropic",
         "OpenAI",
+        "DeepSeek",
+        "阿里云",
+        "ByteDance",
+        "Google",
+        "MiniMax",
+        "月之暗面",
+        "腾讯",
+        "小米",
+        "智谱",
         "xAI"
       ],
-      "uptime": 57.9,
-      "latencyMs": 7160,
+      "uptime": 78.5,
+      "latencyMs": 5090,
+      "userRating": 4,
+      "ratingCount": 1,
+      "paymentMethods": [],
+      "supportsRefund": false,
+      "supportsInvoice": true,
+      "establishedDate": "2026-07-20",
+      "summary": "上线于 2026-07-20，幻灵AI 目前 接入了 56 种模型（Anthropic、OpenAI、DeepSeek 等），近期在线率 78.5%，用户评分 4 分（1 人评价）。该站可开发票。"
+    },
+    {
+      "slug": "91-ainestracloud",
+      "rank": 91,
+      "sourceRank": 91,
+      "name": "Ainestracloud",
+      "url": "https://www.hvoyai.com/sites/apiainestracloudcom/",
+      "modelCount": 67,
+      "models": [
+        "OpenAI",
+        "Google",
+        "Anthropic",
+        "DeepSeek",
+        "MiniMax",
+        "月之暗面",
+        "xAI",
+        "阿里云",
+        "ByteDance",
+        "智谱"
+      ],
+      "uptime": 75.9,
+      "latencyMs": 8060,
+      "userRating": null,
+      "ratingCount": 0,
+      "paymentMethods": [],
+      "supportsRefund": false,
+      "supportsInvoice": false,
+      "establishedDate": "2026-05-01",
+      "summary": "Ainestracloud 接入了 67 种模型，包含 OpenAI、Google、Anthropic 等，近期在线率 75.9%，平均响应约 8060ms。"
+    },
+    {
+      "slug": "92-lumi-api",
+      "rank": 92,
+      "sourceRank": 92,
+      "name": "Lumi API",
+      "url": "https://www.hvoyai.com/sites/lumibestcc/",
+      "modelCount": 15,
+      "models": [
+        "OpenAI",
+        "Anthropic"
+      ],
+      "uptime": 52,
+      "latencyMs": 9200,
+      "userRating": null,
+      "ratingCount": 0,
+      "paymentMethods": [
+        "支付宝"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": true,
+      "establishedDate": "2026-03-01",
+      "summary": "Lumi API 支持 支付宝 付款，接入了 15 种模型，其中含 OpenAI、Anthropic，尚未积累足够评分。该站支持退款，可开发票。"
+    },
+    {
+      "slug": "93-ai",
+      "rank": 93,
+      "sourceRank": 93,
+      "name": "夯炸了AI",
+      "url": "https://www.hvoyai.com/sites/aihangzhalecom/",
+      "modelCount": 39,
+      "models": [
+        "OpenAI",
+        "Anthropic",
+        "Google",
+        "xAI"
+      ],
+      "uptime": 99.2,
+      "latencyMs": 5050,
       "userRating": null,
       "ratingCount": 0,
       "paymentMethods": [
@@ -2785,16 +2745,89 @@
       ],
       "supportsRefund": true,
       "supportsInvoice": true,
-      "establishedDate": "2026-10-01",
-      "summary": "Ntoken 接入了 18 种模型，包含 Anthropic、OpenAI、xAI 等，近期在线率 57.9%，平均响应约 7160ms。该站支持退款，可开发票。"
+      "establishedDate": "2026-05-01",
+      "summary": "上线于 2026-05-01，夯炸了AI 目前 接入了 39 种模型（OpenAI、Anthropic、Google 等），近期在线率 99.2%，尚未积累足够评分。该站支持退款，可开发票。"
     },
     {
-      "slug": "95-a6api",
+      "slug": "94-aicode",
+      "rank": 94,
+      "sourceRank": 94,
+      "name": "AiCode",
+      "url": "https://www.hvoyai.com/sites/aicoduk/",
+      "modelCount": 5,
+      "models": [
+        "OpenAI",
+        "DeepSeek"
+      ],
+      "uptime": 73.8,
+      "latencyMs": 8850,
+      "userRating": 5,
+      "ratingCount": 1,
+      "paymentMethods": [
+        "微信",
+        "支付宝"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": false,
+      "establishedDate": "2026-08-08",
+      "summary": "AiCode 接入了 5 种模型，包含 OpenAI、DeepSeek 等，近期在线率 73.8%，平均响应约 8850ms。该站支持退款。"
+    },
+    {
+      "slug": "95-sharellm",
       "rank": 95,
       "sourceRank": 95,
+      "name": "ShareLLM",
+      "url": "https://www.hvoyai.com/sites/sharellmnet/",
+      "modelCount": 19,
+      "models": [
+        "Anthropic",
+        "DeepSeek",
+        "Google",
+        "月之暗面",
+        "OpenAI",
+        "智谱",
+        "xAI"
+      ],
+      "uptime": 81.1,
+      "latencyMs": 6730,
+      "userRating": 5,
+      "ratingCount": 2,
+      "paymentMethods": [],
+      "supportsRefund": true,
+      "supportsInvoice": true,
+      "establishedDate": "2026-05-01",
+      "summary": "ShareLLM 支持 暂未公开付款方式 付款，接入了 19 种模型，其中含 Anthropic、DeepSeek、Google，用户评分 5 分（2 人评价）。该站支持退款，可开发票。"
+    },
+    {
+      "slug": "96-noonoo",
+      "rank": 96,
+      "sourceRank": 96,
+      "name": "noonoo",
+      "url": "https://www.hvoyai.com/sites/noonooai/",
+      "modelCount": 20,
+      "models": [
+        "Anthropic",
+        "OpenAI"
+      ],
+      "uptime": 56,
+      "latencyMs": 7570,
+      "userRating": null,
+      "ratingCount": 0,
+      "paymentMethods": [
+        "信用卡"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": true,
+      "establishedDate": "2026-03-24",
+      "summary": "上线于 2026-03-24，noonoo 目前 接入了 20 种模型（Anthropic、OpenAI 等），近期在线率 56%，尚未积累足够评分。该站支持退款，可开发票。"
+    },
+    {
+      "slug": "97-a6api",
+      "rank": 97,
+      "sourceRank": 97,
       "name": "A6api",
       "url": "https://www.hvoyai.com/sites/a6apiai/",
-      "modelCount": 116,
+      "modelCount": 117,
       "models": [
         "阿里云",
         "Anthropic",
@@ -2813,8 +2846,8 @@
         "美团",
         "xAI"
       ],
-      "uptime": 76.8,
-      "latencyMs": 8810,
+      "uptime": 80.6,
+      "latencyMs": 6960,
       "userRating": 5,
       "ratingCount": 4,
       "paymentMethods": [
@@ -2827,27 +2860,28 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2025-03-01",
-      "summary": "A6api 支持 USDT、微信、支付宝、对公转账、信用卡 付款，接入了 116 种模型，其中含 阿里云、Anthropic、ByteDance，用户评分 5 分（4 人评价）。该站支持退款，可开发票。"
+      "summary": "A6api 接入了 117 种模型，包含 阿里云、Anthropic、ByteDance 等，近期在线率 80.6%，平均响应约 6960ms。该站支持退款，可开发票。"
     },
     {
-      "slug": "96-token-ai",
-      "rank": 96,
-      "sourceRank": 96,
+      "slug": "98-token-ai",
+      "rank": 98,
+      "sourceRank": 98,
       "name": "Token-AI",
       "url": "https://www.hvoyai.com/sites/tkenlol/",
-      "modelCount": 52,
+      "modelCount": 53,
       "models": [
         "OpenAI",
         "Anthropic",
         "DeepSeek",
         "Google",
+        "MiniMax",
         "月之暗面",
         "智谱",
         "阿里云",
         "xAI"
       ],
-      "uptime": 98.9,
-      "latencyMs": 6340,
+      "uptime": 100,
+      "latencyMs": 6060,
       "userRating": 2.6,
       "ratingCount": 5,
       "paymentMethods": [
@@ -2859,28 +2893,28 @@
       "supportsRefund": false,
       "supportsInvoice": true,
       "establishedDate": "2026-05-01",
-      "summary": "上线于 2026-05-01，Token-AI 目前 接入了 52 种模型（OpenAI、Anthropic、DeepSeek 等），近期在线率 98.9%，用户评分 2.6 分（5 人评价）。该站可开发票。"
+      "summary": "Token-AI 支持 USDT、微信、支付宝、对公转账 付款，接入了 53 种模型，其中含 OpenAI、Anthropic、DeepSeek，用户评分 2.6 分（5 人评价）。该站可开发票。"
     },
     {
-      "slug": "97-ai",
-      "rank": 97,
-      "sourceRank": 97,
+      "slug": "99-ai",
+      "rank": 99,
+      "sourceRank": 99,
       "name": "招财猫AI",
       "url": "https://www.hvoyai.com/sites/apizhaocaimaoaitop/",
-      "modelCount": 48,
+      "modelCount": 49,
       "models": [
         "Anthropic",
         "OpenAI",
         "DeepSeek",
-        "阿里云",
         "Google",
+        "阿里云",
         "MiniMax",
         "月之暗面",
         "智谱",
         "xAI"
       ],
-      "uptime": 86.6,
-      "latencyMs": 7130,
+      "uptime": 81.2,
+      "latencyMs": 6880,
       "userRating": 1,
       "ratingCount": 1,
       "paymentMethods": [
@@ -2889,12 +2923,12 @@
       "supportsRefund": true,
       "supportsInvoice": false,
       "establishedDate": "2026-10-10",
-      "summary": "招财猫AI 接入了 48 种模型，包含 Anthropic、OpenAI、DeepSeek 等，近期在线率 86.6%，平均响应约 7130ms。该站支持退款。"
+      "summary": "上线于 2026-10-10，招财猫AI 目前 接入了 49 种模型（Anthropic、OpenAI、DeepSeek 等），近期在线率 81.2%，用户评分 1 分（1 人评价）。该站支持退款。"
     },
     {
-      "slug": "98-orbis",
-      "rank": 98,
-      "sourceRank": 98,
+      "slug": "100-orbis",
+      "rank": 100,
+      "sourceRank": 100,
       "name": "orbis",
       "url": "https://www.hvoyai.com/sites/orbiorbicom/",
       "modelCount": 43,
@@ -2910,23 +2944,23 @@
         "月之暗面",
         "智谱"
       ],
-      "uptime": 69.4,
-      "latencyMs": 11550,
+      "uptime": 67,
+      "latencyMs": 11600,
       "userRating": null,
       "ratingCount": 0,
       "paymentMethods": [],
       "supportsRefund": false,
       "supportsInvoice": false,
       "establishedDate": "2026-10-18",
-      "summary": "orbis 支持 暂未公开付款方式 付款，接入了 43 种模型，其中含 Anthropic、DeepSeek、ByteDance，尚未积累足够评分。"
+      "summary": "orbis 接入了 43 种模型，包含 Anthropic、DeepSeek、ByteDance 等，近期在线率 67%，平均响应约 11600ms。"
     },
     {
-      "slug": "99-foxrouter",
-      "rank": 99,
-      "sourceRank": 99,
+      "slug": "101-foxrouter",
+      "rank": 101,
+      "sourceRank": 101,
       "name": "FoxRouter",
       "url": "https://www.hvoyai.com/sites/foxrouterorg/",
-      "modelCount": 78,
+      "modelCount": 76,
       "models": [
         "Anthropic",
         "Google",
@@ -2940,8 +2974,8 @@
         "小米",
         "xAI"
       ],
-      "uptime": 73,
-      "latencyMs": 10290,
+      "uptime": 71.7,
+      "latencyMs": 8750,
       "userRating": null,
       "ratingCount": 0,
       "paymentMethods": [
@@ -2953,79 +2987,46 @@
       "supportsRefund": false,
       "supportsInvoice": true,
       "establishedDate": "2025-12-01",
-      "summary": "上线于 2025-12-01，FoxRouter 目前 接入了 78 种模型（Anthropic、Google、OpenAI 等），近期在线率 73%，尚未积累足够评分。该站可开发票。"
+      "summary": "FoxRouter 支持 USDT、微信、支付宝、对公转账 付款，接入了 76 种模型，其中含 Anthropic、Google、OpenAI，尚未积累足够评分。该站可开发票。"
     },
     {
-      "slug": "100-zashmodel",
-      "rank": 100,
-      "sourceRank": 100,
-      "name": "zashmodel",
-      "url": "https://www.hvoyai.com/sites/zashmodelcom/",
-      "modelCount": 42,
+      "slug": "102-elonai",
+      "rank": 102,
+      "sourceRank": 102,
+      "name": "ElonAI",
+      "url": "https://www.hvoyai.com/sites/elonaicc/",
+      "modelCount": 90,
       "models": [
         "OpenAI",
+        "xAI",
         "Anthropic",
         "DeepSeek",
+        "智谱",
         "阿里云",
+        "Google",
         "MiniMax",
         "月之暗面",
         "腾讯",
         "小米",
-        "智谱"
+        "ByteDance"
       ],
-      "uptime": 97.1,
-      "latencyMs": 7330,
-      "userRating": null,
-      "ratingCount": 0,
-      "paymentMethods": [
-        "USDT",
-        "微信",
-        "支付宝",
-        "对公转账",
-        "信用卡"
-      ],
+      "uptime": 46.7,
+      "latencyMs": 5330,
+      "userRating": 4,
+      "ratingCount": 5,
+      "paymentMethods": [],
       "supportsRefund": false,
-      "supportsInvoice": true,
-      "establishedDate": "2026-07-03",
-      "summary": "zashmodel 接入了 42 种模型，包含 OpenAI、Anthropic、DeepSeek 等，近期在线率 97.1%，平均响应约 7330ms。该站可开发票。"
+      "supportsInvoice": false,
+      "establishedDate": "",
+      "summary": "ElonAI 目前 接入了 90 种模型（OpenAI、xAI、Anthropic 等），近期在线率 46.7%，用户评分 4 分（5 人评价）。"
     },
     {
-      "slug": "101-ai",
-      "rank": 101,
-      "sourceRank": 101,
-      "name": "探索AI",
-      "url": "https://www.hvoyai.com/sites/nexfarocom/",
-      "modelCount": 35,
-      "models": [
-        "OpenAI",
-        "Anthropic",
-        "xAI",
-        "Google",
-        "DeepSeek",
-        "月之暗面",
-        "智谱"
-      ],
-      "uptime": 94.1,
-      "latencyMs": 9840,
-      "userRating": null,
-      "ratingCount": 0,
-      "paymentMethods": [
-        "微信",
-        "支付宝",
-        "对公转账"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2026-05-01",
-      "summary": "探索AI 支持 微信、支付宝、对公转账 付款，接入了 35 种模型，其中含 OpenAI、Anthropic、xAI，尚未积累足够评分。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "102-packycode",
-      "rank": 102,
-      "sourceRank": 102,
+      "slug": "103-packycode",
+      "rank": 103,
+      "sourceRank": 103,
       "name": "PackyCode",
       "url": "https://www.hvoyai.com/sites/packyapiai/",
-      "modelCount": 75,
+      "modelCount": 76,
       "models": [],
       "uptime": 0,
       "latencyMs": null,
@@ -3039,50 +3040,12 @@
       "supportsRefund": true,
       "supportsInvoice": false,
       "establishedDate": "",
-      "summary": "PackyCode 目前 接入了 75 种模型（暂未公开具体模型清单 等），近期在线率 0%，用户评分 3.5 分（4 人评价）。该站支持退款。"
+      "summary": "PackyCode 接入了 76 种模型，包含 暂未公开具体模型清单 等，近期在线率 0%，响应速度数据暂缺。该站支持退款。"
     },
     {
-      "slug": "103-elonai",
-      "rank": 103,
-      "sourceRank": 103,
-      "name": "ElonAI",
-      "url": "https://www.hvoyai.com/sites/elonaicc/",
-      "modelCount": 90,
-      "models": [],
-      "uptime": 59.2,
-      "latencyMs": 6425,
-      "userRating": 4,
-      "ratingCount": 5,
-      "paymentMethods": [],
-      "supportsRefund": false,
-      "supportsInvoice": false,
-      "establishedDate": "",
-      "summary": "ElonAI 接入了 90 种模型，包含 暂未公开具体模型清单 等，近期在线率 59.2%，平均响应约 6425ms。"
-    },
-    {
-      "slug": "104-euzhi",
+      "slug": "104-toknex",
       "rank": 104,
-      "sourceRank": 104,
-      "name": "Euzhi",
-      "url": "https://www.hvoyai.com/sites/euzhivip/",
-      "modelCount": 19,
-      "models": [],
-      "uptime": 71.7,
-      "latencyMs": 7314,
-      "userRating": 1,
-      "ratingCount": 1,
-      "paymentMethods": [
-        "支付宝"
-      ],
-      "supportsRefund": true,
-      "supportsInvoice": true,
-      "establishedDate": "2026-05-01",
-      "summary": "Euzhi 支持 支付宝 付款，接入了 19 种模型，其中含 暂未公开具体模型清单，用户评分 1 分（1 人评价）。该站支持退款，可开发票。"
-    },
-    {
-      "slug": "105-toknex",
-      "rank": 105,
-      "sourceRank": 106,
+      "sourceRank": 105,
       "name": "Toknex",
       "url": "https://www.hvoyai.com/sites/toknexme/",
       "modelCount": 24,
@@ -3099,12 +3062,12 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-05-10",
-      "summary": "上线于 2026-05-10，Toknex 目前 接入了 24 种模型（暂未公开具体模型清单 等），近期在线率 0%，用户评分 5 分（4 人评价）。该站支持退款，可开发票。"
+      "summary": "Toknex 支持 微信、支付宝、信用卡 付款，接入了 24 种模型，其中含 暂未公开具体模型清单，用户评分 5 分（4 人评价）。该站支持退款，可开发票。"
     },
     {
-      "slug": "106-tallius-ai",
-      "rank": 106,
-      "sourceRank": 107,
+      "slug": "105-tallius-ai",
+      "rank": 105,
+      "sourceRank": 106,
       "name": "tallius.ai",
       "url": "https://www.hvoyai.com/sites/apitalliusai/",
       "modelCount": 13,
@@ -3120,12 +3083,12 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-06-01",
-      "summary": "tallius.ai 接入了 13 种模型，包含 暂未公开具体模型清单 等，近期在线率 0%，响应速度数据暂缺。该站支持退款，可开发票。"
+      "summary": "上线于 2026-06-01，tallius.ai 目前 接入了 13 种模型（暂未公开具体模型清单 等），近期在线率 0%，用户评分 5 分（1 人评价）。该站支持退款，可开发票。"
     },
     {
-      "slug": "107-dragtoken",
-      "rank": 107,
-      "sourceRank": 108,
+      "slug": "106-dragtoken",
+      "rank": 106,
+      "sourceRank": 107,
       "name": "DragToken",
       "url": "https://www.hvoyai.com/sites/dragtokenscom/",
       "modelCount": 33,
@@ -3142,12 +3105,12 @@
       "supportsRefund": false,
       "supportsInvoice": false,
       "establishedDate": "2026-05-31",
-      "summary": "DragToken 支持 微信、支付宝、对公转账 付款，接入了 33 种模型，其中含 暂未公开具体模型清单，用户评分 5 分（48 人评价）。"
+      "summary": "DragToken 接入了 33 种模型，包含 暂未公开具体模型清单 等，近期在线率 0%，响应速度数据暂缺。"
     },
     {
-      "slug": "108-duiapi",
-      "rank": 108,
-      "sourceRank": 109,
+      "slug": "107-duiapi",
+      "rank": 107,
+      "sourceRank": 108,
       "name": "DuiAPI",
       "url": "https://www.hvoyai.com/sites/duiapicom/",
       "modelCount": 0,
@@ -3163,33 +3126,35 @@
       "supportsRefund": true,
       "supportsInvoice": false,
       "establishedDate": "2026-06-07",
-      "summary": "上线于 2026-06-07，DuiAPI 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，用户评分 4.642857142857143 分（14 人评价）。该站支持退款。"
+      "summary": "DuiAPI 支持 微信、支付宝 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，用户评分 4.642857142857143 分（14 人评价）。该站支持退款。"
     },
     {
-      "slug": "109-api",
-      "rank": 109,
-      "sourceRank": 110,
-      "name": "柯南api",
-      "url": "https://www.hvoyai.com/sites/conanrelaycom/",
-      "modelCount": 32,
+      "slug": "108-portdan-ai",
+      "rank": 108,
+      "sourceRank": 109,
+      "name": "Portdan AI",
+      "url": "https://www.hvoyai.com/sites/portdancom/",
+      "modelCount": 11,
       "models": [],
-      "uptime": null,
-      "latencyMs": null,
-      "userRating": 5,
-      "ratingCount": 6,
+      "uptime": 50.5,
+      "latencyMs": 10892,
+      "userRating": 3.6666666666666665,
+      "ratingCount": 3,
       "paymentMethods": [
+        "USDT",
         "微信",
-        "支付宝"
+        "支付宝",
+        "对公转账"
       ],
       "supportsRefund": true,
       "supportsInvoice": true,
-      "establishedDate": "2026-07-26",
-      "summary": "柯南api 接入了 32 种模型，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款，可开发票。"
+      "establishedDate": "2026-06-01",
+      "summary": "上线于 2026-06-01，Portdan AI 目前 接入了 11 种模型（暂未公开具体模型清单 等），近期在线率 50.5%，用户评分 3.6666666666666665 分（3 人评价）。该站支持退款，可开发票。"
     },
     {
-      "slug": "110-site",
-      "rank": 110,
-      "sourceRank": 111,
+      "slug": "109-site",
+      "rank": 109,
+      "sourceRank": 110,
       "name": "天天中转站",
       "url": "https://www.hvoyai.com/sites/apitiantiancom/",
       "modelCount": 0,
@@ -3206,18 +3171,18 @@
       "supportsRefund": false,
       "supportsInvoice": false,
       "establishedDate": "2026-09-15",
-      "summary": "天天中转站 支持 USDT、微信、支付宝 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，用户评分 5 分（2 人评价）。"
+      "summary": "天天中转站 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。"
     },
     {
-      "slug": "111-fluxtoken",
-      "rank": 111,
-      "sourceRank": 112,
+      "slug": "110-fluxtoken",
+      "rank": 110,
+      "sourceRank": 111,
       "name": "FluxToken",
       "url": "https://www.hvoyai.com/sites/fluxtokenai/",
-      "modelCount": 43,
+      "modelCount": 42,
       "models": [],
-      "uptime": 16.4,
-      "latencyMs": 5728,
+      "uptime": 0,
+      "latencyMs": null,
       "userRating": null,
       "ratingCount": 0,
       "paymentMethods": [
@@ -3230,15 +3195,15 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-02-08",
-      "summary": "上线于 2026-02-08，FluxToken 目前 接入了 43 种模型（暂未公开具体模型清单 等），近期在线率 16.4%，尚未积累足够评分。该站支持退款，可开发票。"
+      "summary": "FluxToken 支持 USDT、微信、支付宝、对公转账、信用卡 付款，接入了 42 种模型，其中含 暂未公开具体模型清单，尚未积累足够评分。该站支持退款，可开发票。"
     },
     {
-      "slug": "112-ai",
-      "rank": 112,
-      "sourceRank": 113,
+      "slug": "111-ai",
+      "rank": 111,
+      "sourceRank": 112,
       "name": "吉吉不降智AI",
       "url": "https://www.hvoyai.com/sites/jijicc/",
-      "modelCount": 49,
+      "modelCount": 50,
       "models": [],
       "uptime": 0,
       "latencyMs": null,
@@ -3253,7 +3218,29 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2025-10-08",
-      "summary": "吉吉不降智AI 接入了 49 种模型，包含 暂未公开具体模型清单 等，近期在线率 0%，响应速度数据暂缺。该站支持退款，可开发票。"
+      "summary": "上线于 2025-10-08，吉吉不降智AI 目前 接入了 50 种模型（暂未公开具体模型清单 等），近期在线率 0%，尚未积累足够评分。该站支持退款，可开发票。"
+    },
+    {
+      "slug": "112-ai",
+      "rank": 112,
+      "sourceRank": 113,
+      "name": "探索AI",
+      "url": "https://www.hvoyai.com/sites/nexfarocom/",
+      "modelCount": 0,
+      "models": [],
+      "uptime": null,
+      "latencyMs": null,
+      "userRating": null,
+      "ratingCount": 0,
+      "paymentMethods": [
+        "微信",
+        "支付宝",
+        "对公转账"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": true,
+      "establishedDate": "2026-05-01",
+      "summary": "探索AI 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款，可开发票。"
     },
     {
       "slug": "113-keda8ai",
@@ -3280,36 +3267,37 @@
       "summary": "Keda8AI 支持 USDT、微信、支付宝、对公转账、信用卡 付款，接入了 34 种模型，其中含 暂未公开具体模型清单，尚未积累足够评分。该站支持退款，可开发票。"
     },
     {
-      "slug": "114-ai",
+      "slug": "114-tokenpilot",
       "rank": 114,
       "sourceRank": 115,
-      "name": "万维Ai",
-      "url": "https://www.hvoyai.com/sites/wanweiaitop/",
-      "modelCount": 18,
+      "name": "TokenPilot",
+      "url": "https://www.hvoyai.com/sites/tokenpilotsite/",
+      "modelCount": 41,
       "models": [],
-      "uptime": 44.9,
-      "latencyMs": 3947,
+      "uptime": 23.4,
+      "latencyMs": 4476,
       "userRating": null,
       "ratingCount": 0,
       "paymentMethods": [
+        "微信",
         "支付宝",
         "对公转账"
       ],
-      "supportsRefund": true,
+      "supportsRefund": false,
       "supportsInvoice": true,
-      "establishedDate": "2026-10-20",
-      "summary": "上线于 2026-10-20，万维Ai 目前 接入了 18 种模型（暂未公开具体模型清单 等），近期在线率 44.9%，尚未积累足够评分。该站支持退款，可开发票。"
+      "establishedDate": "2026-08-06",
+      "summary": "上线于 2026-08-06，TokenPilot 目前 接入了 41 种模型（暂未公开具体模型清单 等），近期在线率 23.4%，尚未积累足够评分。该站可开发票。"
     },
     {
-      "slug": "115-ai",
+      "slug": "115-zerouter",
       "rank": 115,
       "sourceRank": 116,
-      "name": "云舟AI",
-      "url": "https://www.hvoyai.com/sites/yunzhouapicom/",
-      "modelCount": 13,
+      "name": "zerouter",
+      "url": "https://www.hvoyai.com/sites/zerouterai/",
+      "modelCount": 36,
       "models": [],
-      "uptime": 0,
-      "latencyMs": null,
+      "uptime": 62.6,
+      "latencyMs": 7076,
       "userRating": null,
       "ratingCount": 0,
       "paymentMethods": [
@@ -3319,30 +3307,32 @@
         "对公转账",
         "信用卡"
       ],
-      "supportsRefund": true,
+      "supportsRefund": false,
       "supportsInvoice": true,
-      "establishedDate": "2026-04-10",
-      "summary": "云舟AI 接入了 13 种模型，包含 暂未公开具体模型清单 等，近期在线率 0%，响应速度数据暂缺。该站支持退款，可开发票。"
+      "establishedDate": "2026-09-01",
+      "summary": "zerouter 接入了 36 种模型，包含 暂未公开具体模型清单 等，近期在线率 62.6%，平均响应约 7076ms。该站可开发票。"
     },
     {
-      "slug": "116-modhubus",
+      "slug": "116-svenx",
       "rank": 116,
       "sourceRank": 117,
-      "name": "ModHubUs",
-      "url": "https://www.hvoyai.com/sites/modhubuscom/",
-      "modelCount": 47,
+      "name": "SvenX",
+      "url": "https://www.hvoyai.com/sites/svenxtop/",
+      "modelCount": 18,
       "models": [],
-      "uptime": 23.5,
-      "latencyMs": 7192,
+      "uptime": 38.6,
+      "latencyMs": 5079,
       "userRating": null,
       "ratingCount": 0,
       "paymentMethods": [
+        "USDT",
+        "微信",
         "支付宝"
       ],
       "supportsRefund": true,
       "supportsInvoice": true,
-      "establishedDate": "2026-11-04",
-      "summary": "ModHubUs 支持 支付宝 付款，接入了 47 种模型，其中含 暂未公开具体模型清单，尚未积累足够评分。该站支持退款，可开发票。"
+      "establishedDate": "2026-03-01",
+      "summary": "SvenX 支持 USDT、微信、支付宝 付款，接入了 18 种模型，其中含 暂未公开具体模型清单，尚未积累足够评分。该站支持退款，可开发票。"
     },
     {
       "slug": "117-site",
@@ -3365,27 +3355,9 @@
       "summary": "上线于 2026-11-14，天枢 目前 接入了 35 种模型（暂未公开具体模型清单 等），近期在线率 0%，尚未积累足够评分。该站支持退款。"
     },
     {
-      "slug": "118-syhoho-api",
+      "slug": "118-api",
       "rank": 118,
       "sourceRank": 119,
-      "name": "syhoho API",
-      "url": "https://www.hvoyai.com/sites/syhohocom/",
-      "modelCount": 8,
-      "models": [],
-      "uptime": 22.3,
-      "latencyMs": 6128,
-      "userRating": null,
-      "ratingCount": 0,
-      "paymentMethods": [],
-      "supportsRefund": false,
-      "supportsInvoice": false,
-      "establishedDate": "2026-10-17",
-      "summary": "syhoho API 接入了 8 种模型，包含 暂未公开具体模型清单 等，近期在线率 22.3%，平均响应约 6128ms。"
-    },
-    {
-      "slug": "119-api",
-      "rank": 119,
-      "sourceRank": 120,
       "name": "智桥API",
       "url": "https://www.hvoyai.com/sites/zhiqiaoai/",
       "modelCount": 20,
@@ -3401,48 +3373,33 @@
       "supportsRefund": false,
       "supportsInvoice": true,
       "establishedDate": "2026-07-15",
-      "summary": "智桥API 支持 支付宝、对公转账 付款，接入了 20 种模型，其中含 暂未公开具体模型清单，尚未积累足够评分。该站可开发票。"
+      "summary": "智桥API 接入了 20 种模型，包含 暂未公开具体模型清单 等，近期在线率 0%，响应速度数据暂缺。该站可开发票。"
     },
     {
-      "slug": "120-ainestracloud",
+      "slug": "119-ntoken",
+      "rank": 119,
+      "sourceRank": 121,
+      "name": "Ntoken",
+      "url": "https://www.hvoyai.com/sites/ntokendev/",
+      "modelCount": 18,
+      "models": [],
+      "uptime": 13.3,
+      "latencyMs": 9163,
+      "userRating": null,
+      "ratingCount": 0,
+      "paymentMethods": [
+        "微信",
+        "支付宝"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": true,
+      "establishedDate": "2026-10-01",
+      "summary": "Ntoken 支持 微信、支付宝 付款，接入了 18 种模型，其中含 暂未公开具体模型清单，尚未积累足够评分。该站支持退款，可开发票。"
+    },
+    {
+      "slug": "120-token",
       "rank": 120,
       "sourceRank": 122,
-      "name": "Ainestracloud",
-      "url": "https://www.hvoyai.com/sites/apiainestracloudcom/",
-      "modelCount": 67,
-      "models": [],
-      "uptime": 0,
-      "latencyMs": null,
-      "userRating": null,
-      "ratingCount": 0,
-      "paymentMethods": [],
-      "supportsRefund": false,
-      "supportsInvoice": false,
-      "establishedDate": "2026-05-01",
-      "summary": "上线于 2026-05-01，Ainestracloud 目前 接入了 67 种模型（暂未公开具体模型清单 等），近期在线率 0%，尚未积累足够评分。"
-    },
-    {
-      "slug": "121-ai",
-      "rank": 121,
-      "sourceRank": 123,
-      "name": "云维AI",
-      "url": "https://www.hvoyai.com/sites/yuveaicom/",
-      "modelCount": 19,
-      "models": [],
-      "uptime": 54.7,
-      "latencyMs": 4811,
-      "userRating": null,
-      "ratingCount": 0,
-      "paymentMethods": [],
-      "supportsRefund": false,
-      "supportsInvoice": false,
-      "establishedDate": "2026-11-01",
-      "summary": "云维AI 接入了 19 种模型，包含 暂未公开具体模型清单 等，近期在线率 54.7%，平均响应约 4811ms。"
-    },
-    {
-      "slug": "122-token",
-      "rank": 122,
-      "sourceRank": 124,
       "name": "云兔Token",
       "url": "https://www.hvoyai.com/sites/yuntuflowcom/",
       "modelCount": 32,
@@ -3455,11 +3412,32 @@
       "supportsRefund": false,
       "supportsInvoice": false,
       "establishedDate": "2026-06-01",
-      "summary": "云兔Token 支持 暂未公开付款方式 付款，接入了 32 种模型，其中含 暂未公开具体模型清单，尚未积累足够评分。"
+      "summary": "上线于 2026-06-01，云兔Token 目前 接入了 32 种模型（暂未公开具体模型清单 等），近期在线率 0%，尚未积累足够评分。"
     },
     {
-      "slug": "123-anpin-ai",
-      "rank": 123,
+      "slug": "121-routemesh",
+      "rank": 121,
+      "sourceRank": 123,
+      "name": "RouteMesh",
+      "url": "https://www.hvoyai.com/sites/routemeshai/",
+      "modelCount": 0,
+      "models": [],
+      "uptime": null,
+      "latencyMs": null,
+      "userRating": null,
+      "ratingCount": 0,
+      "paymentMethods": [
+        "USDT",
+        "信用卡"
+      ],
+      "supportsRefund": false,
+      "supportsInvoice": false,
+      "establishedDate": "2026-12-01",
+      "summary": "RouteMesh 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。"
+    },
+    {
+      "slug": "122-anpin-ai",
+      "rank": 122,
       "sourceRank": 136,
       "name": "AnPin AI",
       "url": "https://www.hvoyai.com/sites/anpinai/",
@@ -3478,11 +3456,11 @@
       "supportsRefund": false,
       "supportsInvoice": false,
       "establishedDate": "2026-02-22",
-      "summary": "上线于 2026-02-22，AnPin AI 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，用户评分 5 分（1 人评价）。"
+      "summary": "AnPin AI 支持 USDT、微信、支付宝、对公转账 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，用户评分 5 分（1 人评价）。"
     },
     {
-      "slug": "124-chintao-ai",
-      "rank": 124,
+      "slug": "123-chintao-ai",
+      "rank": 123,
       "sourceRank": 148,
       "name": "Chintao AI",
       "url": "https://www.hvoyai.com/sites/chintaoai/",
@@ -3499,11 +3477,11 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-03-10",
-      "summary": "Chintao AI 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款，可开发票。"
+      "summary": "上线于 2026-03-10，Chintao AI 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，尚未积累足够评分。该站支持退款，可开发票。"
     },
     {
-      "slug": "125-claudecn",
-      "rank": 125,
+      "slug": "124-claudecn",
+      "rank": 124,
       "sourceRank": 152,
       "name": "ClaudeCN",
       "url": "https://www.hvoyai.com/sites/claudecntop/",
@@ -3521,11 +3499,11 @@
       "supportsRefund": false,
       "supportsInvoice": true,
       "establishedDate": "2025-10-21",
-      "summary": "ClaudeCN 支持 支付宝、对公转账、信用卡 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，尚未积累足够评分。该站可开发票。"
+      "summary": "ClaudeCN 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站可开发票。"
     },
     {
-      "slug": "126-dawcode",
-      "rank": 126,
+      "slug": "125-dawcode",
+      "rank": 125,
       "sourceRank": 160,
       "name": "DawCode",
       "url": "https://www.hvoyai.com/sites/dawclaudecodecom/",
@@ -3543,11 +3521,11 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2025-11-25",
-      "summary": "上线于 2025-11-25，DawCode 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，尚未积累足够评分。该站支持退款，可开发票。"
+      "summary": "DawCode 支持 微信、支付宝、信用卡 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，尚未积累足够评分。该站支持退款，可开发票。"
     },
     {
-      "slug": "127-hack3rx-api",
-      "rank": 127,
+      "slug": "126-hack3rx-api",
+      "rank": 126,
       "sourceRank": 170,
       "name": "Hack3rX-API",
       "url": "https://www.hvoyai.com/sites/apihack3rxcn/",
@@ -3561,11 +3539,11 @@
       "supportsRefund": false,
       "supportsInvoice": false,
       "establishedDate": "",
-      "summary": "Hack3rX-API 接入了 1 种模型，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。"
+      "summary": "Hack3rX-API 目前 接入了 1 种模型（暂未公开具体模型清单 等），在线率数据暂缺，尚未积累足够评分。"
     },
     {
-      "slug": "128-llmapi",
-      "rank": 128,
+      "slug": "127-llmapi",
+      "rank": 127,
       "sourceRank": 177,
       "name": "LLMAPI",
       "url": "https://www.hvoyai.com/sites/llmapipro/",
@@ -3585,11 +3563,11 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-01-01",
-      "summary": "LLMAPI 支持 USDT、微信、支付宝、对公转账、信用卡 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，用户评分 2.75 分（8 人评价）。该站支持退款，可开发票。"
+      "summary": "LLMAPI 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款，可开发票。"
     },
     {
-      "slug": "129-lumin-ai",
-      "rank": 129,
+      "slug": "128-lumin-ai",
+      "rank": 128,
       "sourceRank": 179,
       "name": "Lumin AI",
       "url": "https://www.hvoyai.com/sites/apiluminaicc/",
@@ -3607,11 +3585,11 @@
       "supportsRefund": true,
       "supportsInvoice": false,
       "establishedDate": "2026-03-05",
-      "summary": "上线于 2026-03-05，Lumin AI 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，用户评分 5 分（2 人评价）。该站支持退款。"
+      "summary": "Lumin AI 支持 微信、支付宝、对公转账 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，用户评分 5 分（2 人评价）。该站支持退款。"
     },
     {
-      "slug": "130-poixe-ai",
-      "rank": 130,
+      "slug": "129-poixe-ai",
+      "rank": 129,
       "sourceRank": 195,
       "name": "Poixe AI",
       "url": "https://www.hvoyai.com/sites/poixecom/",
@@ -3629,11 +3607,11 @@
       "supportsRefund": false,
       "supportsInvoice": false,
       "establishedDate": "",
-      "summary": "Poixe AI 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。"
+      "summary": "Poixe AI 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，用户评分 5 分（1 人评价）。"
     },
     {
-      "slug": "131-rightcode",
-      "rank": 131,
+      "slug": "130-rightcode",
+      "rank": 130,
       "sourceRank": 198,
       "name": "RightCode",
       "url": "https://www.hvoyai.com/sites/rightcodes/",
@@ -3649,11 +3627,11 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "",
-      "summary": "RightCode 支持 支付宝 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，用户评分 4.6 分（10 人评价）。该站支持退款，可开发票。"
+      "summary": "RightCode 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款，可开发票。"
     },
     {
-      "slug": "132-runapi",
-      "rank": 132,
+      "slug": "131-runapi",
+      "rank": 131,
       "sourceRank": 200,
       "name": "RunAPI",
       "url": "https://www.hvoyai.com/sites/runapihost/",
@@ -3671,11 +3649,11 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2025-01-15",
-      "summary": "上线于 2025-01-15，RunAPI 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，尚未积累足够评分。该站支持退款，可开发票。"
+      "summary": "RunAPI 支持 支付宝、对公转账、信用卡 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，尚未积累足够评分。该站支持退款，可开发票。"
     },
     {
-      "slug": "133-switchbase",
-      "rank": 133,
+      "slug": "132-switchbase",
+      "rank": 132,
       "sourceRank": 206,
       "name": "SwitchBase",
       "url": "https://www.hvoyai.com/sites/switchbasevip/",
@@ -3693,11 +3671,11 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "",
-      "summary": "SwitchBase 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款，可开发票。"
+      "summary": "SwitchBase 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，用户评分 5 分（3 人评价）。该站支持退款，可开发票。"
     },
     {
-      "slug": "134-uu-api",
-      "rank": 134,
+      "slug": "133-uu-api",
+      "rank": 133,
       "sourceRank": 213,
       "name": "UU API",
       "url": "https://www.hvoyai.com/sites/uuapiio/",
@@ -3716,11 +3694,11 @@
       "supportsRefund": false,
       "supportsInvoice": true,
       "establishedDate": "2026-03-18",
-      "summary": "UU API 支持 USDT、微信、支付宝、对公转账 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，用户评分 5 分（14 人评价）。该站可开发票。"
+      "summary": "UU API 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站可开发票。"
     },
     {
-      "slug": "135-token",
-      "rank": 135,
+      "slug": "134-token",
+      "rank": 134,
       "sourceRank": 266,
       "name": "球球Token",
       "url": "https://www.hvoyai.com/sites/qiuqiutokencom/",
@@ -3740,11 +3718,11 @@
       "supportsRefund": false,
       "supportsInvoice": true,
       "establishedDate": "2026-04-01",
-      "summary": "上线于 2026-04-01，球球Token 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，用户评分 5 分（1 人评价）。该站可开发票。"
+      "summary": "球球Token 支持 USDT、微信、支付宝、对公转账、信用卡 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，用户评分 5 分（1 人评价）。该站可开发票。"
     },
     {
-      "slug": "136-uocode",
-      "rank": 136,
+      "slug": "135-uocode",
+      "rank": 135,
       "sourceRank": 270,
       "name": "UoCode",
       "url": "https://www.hvoyai.com/sites/uocodecom/",
@@ -3761,11 +3739,11 @@
       "supportsRefund": true,
       "supportsInvoice": false,
       "establishedDate": "2026-03-01",
-      "summary": "UoCode 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款。"
+      "summary": "上线于 2026-03-01，UoCode 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，尚未积累足够评分。该站支持退款。"
     },
     {
-      "slug": "137-aimz",
-      "rank": 137,
+      "slug": "136-aimz",
+      "rank": 136,
       "sourceRank": 286,
       "name": "AIMZ",
       "url": "https://www.hvoyai.com/sites/mzlonetop/",
@@ -3783,11 +3761,11 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2025-11-06",
-      "summary": "AIMZ 支持 微信、支付宝、对公转账 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，尚未积累足够评分。该站支持退款，可开发票。"
+      "summary": "AIMZ 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款，可开发票。"
     },
     {
-      "slug": "138-volt",
-      "rank": 138,
+      "slug": "137-volt",
+      "rank": 137,
       "sourceRank": 296,
       "name": "Volt",
       "url": "https://www.hvoyai.com/sites/voltapiai/",
@@ -3806,11 +3784,11 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-05-07",
-      "summary": "上线于 2026-05-07，Volt 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，用户评分 5 分（3 人评价）。该站支持退款，可开发票。"
+      "summary": "Volt 支持 USDT、微信、支付宝、对公转账 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，用户评分 5 分（3 人评价）。该站支持退款，可开发票。"
     },
     {
-      "slug": "139-frontier-intelligence",
-      "rank": 139,
+      "slug": "138-frontier-intelligence",
+      "rank": 138,
       "sourceRank": 302,
       "name": "Frontier Intelligence",
       "url": "https://www.hvoyai.com/sites/apifrontierintelligencetech/",
@@ -3829,11 +3807,11 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-04-15",
-      "summary": "Frontier Intelligence 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款，可开发票。"
+      "summary": "上线于 2026-04-15，Frontier Intelligence 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，用户评分 5 分（5 人评价）。该站支持退款，可开发票。"
     },
     {
-      "slug": "140-unity2",
-      "rank": 140,
+      "slug": "139-unity2",
+      "rank": 139,
       "sourceRank": 309,
       "name": "unity2",
       "url": "https://www.hvoyai.com/sites/unity2ai/",
@@ -3850,11 +3828,11 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-03-01",
-      "summary": "unity2 支持 微信、支付宝 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，用户评分 4.444444444444445 分（9 人评价）。该站支持退款，可开发票。"
+      "summary": "unity2 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款，可开发票。"
     },
     {
-      "slug": "141-zivv-api",
-      "rank": 141,
+      "slug": "140-zivv-api",
+      "rank": 140,
       "sourceRank": 311,
       "name": "ZIVV API",
       "url": "https://www.hvoyai.com/sites/zivvpro/",
@@ -3874,11 +3852,11 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-04-25",
-      "summary": "上线于 2026-04-25，ZIVV API 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，尚未积累足够评分。该站支持退款，可开发票。"
+      "summary": "ZIVV API 支持 USDT、微信、支付宝、对公转账、信用卡 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，尚未积累足够评分。该站支持退款，可开发票。"
     },
     {
-      "slug": "142-ai",
-      "rank": 142,
+      "slug": "141-ai",
+      "rank": 141,
       "sourceRank": 314,
       "name": "数智AI",
       "url": "https://www.hvoyai.com/sites/apixpluseplus/",
@@ -3896,11 +3874,11 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-04-28",
-      "summary": "数智AI 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款，可开发票。"
+      "summary": "上线于 2026-04-28，数智AI 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，用户评分 4.545454545454546 分（11 人评价）。该站支持退款，可开发票。"
     },
     {
-      "slug": "143-ykh-ai",
-      "rank": 143,
+      "slug": "142-ykh-ai",
+      "rank": 142,
       "sourceRank": 316,
       "name": "YKH.AI",
       "url": "https://www.hvoyai.com/sites/apiykhai/",
@@ -3920,11 +3898,11 @@
       "supportsRefund": false,
       "supportsInvoice": true,
       "establishedDate": "2026-04-21",
-      "summary": "YKH.AI 支持 USDT、微信、支付宝、对公转账、信用卡 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，用户评分 5 分（3 人评价）。该站可开发票。"
+      "summary": "YKH.AI 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站可开发票。"
     },
     {
-      "slug": "144-ccode-ai",
-      "rank": 144,
+      "slug": "143-ccode-ai",
+      "rank": 143,
       "sourceRank": 335,
       "name": "Ccode-AI",
       "url": "https://www.hvoyai.com/sites/ccodedev/",
@@ -3943,11 +3921,11 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-05-01",
-      "summary": "上线于 2026-05-01，Ccode-AI 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，尚未积累足够评分。该站支持退款，可开发票。"
+      "summary": "Ccode-AI 支持 USDT、支付宝、对公转账、信用卡 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，尚未积累足够评分。该站支持退款，可开发票。"
     },
     {
-      "slug": "145-luchikey",
-      "rank": 145,
+      "slug": "144-luchikey",
+      "rank": 144,
       "sourceRank": 345,
       "name": "luchikey",
       "url": "https://www.hvoyai.com/sites/sub2apiluchikeycom/",
@@ -3966,11 +3944,11 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-03-16",
-      "summary": "luchikey 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款，可开发票。"
+      "summary": "上线于 2026-03-16，luchikey 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，用户评分 5 分（5 人评价）。该站支持退款，可开发票。"
     },
     {
-      "slug": "146-aok",
-      "rank": 146,
+      "slug": "145-aok",
+      "rank": 145,
       "sourceRank": 346,
       "name": "AOK",
       "url": "https://www.hvoyai.com/sites/aokapicom/",
@@ -3987,11 +3965,11 @@
       "supportsRefund": false,
       "supportsInvoice": true,
       "establishedDate": "2026-02-10",
-      "summary": "AOK 支持 支付宝、信用卡 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，尚未积累足够评分。该站可开发票。"
+      "summary": "AOK 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站可开发票。"
     },
     {
-      "slug": "147-site",
-      "rank": 147,
+      "slug": "146-site",
+      "rank": 146,
       "sourceRank": 365,
       "name": "伯牙中转",
       "url": "https://www.hvoyai.com/sites/boyaone/",
@@ -4005,11 +3983,11 @@
       "supportsRefund": false,
       "supportsInvoice": false,
       "establishedDate": "2026-03-17",
-      "summary": "上线于 2026-03-17，伯牙中转 目前 接入了 5 种模型（暂未公开具体模型清单 等），在线率数据暂缺，尚未积累足够评分。"
+      "summary": "伯牙中转 支持 暂未公开付款方式 付款，接入了 5 种模型，其中含 暂未公开具体模型清单，尚未积累足够评分。"
     },
     {
-      "slug": "148-beefapi",
-      "rank": 148,
+      "slug": "147-beefapi",
+      "rank": 147,
       "sourceRank": 369,
       "name": "BeefAPI",
       "url": "https://www.hvoyai.com/sites/beefapicom/",
@@ -4023,11 +4001,11 @@
       "supportsRefund": false,
       "supportsInvoice": false,
       "establishedDate": "2026-03-10",
-      "summary": "BeefAPI 接入了 8 种模型，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。"
+      "summary": "上线于 2026-03-10，BeefAPI 目前 接入了 8 种模型（暂未公开具体模型清单 等），在线率数据暂缺，尚未积累足够评分。"
     },
     {
-      "slug": "149-relinkcode",
-      "rank": 149,
+      "slug": "148-relinkcode",
+      "rank": 148,
       "sourceRank": 370,
       "name": "RelinkCode",
       "url": "https://www.hvoyai.com/sites/relinkcodecom/",
@@ -4043,11 +4021,11 @@
       "supportsRefund": false,
       "supportsInvoice": true,
       "establishedDate": "2026-05-01",
-      "summary": "RelinkCode 支持 支付宝 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，尚未积累足够评分。该站可开发票。"
+      "summary": "RelinkCode 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站可开发票。"
     },
     {
-      "slug": "150-xaix",
-      "rank": 150,
+      "slug": "149-xaix",
+      "rank": 149,
       "sourceRank": 374,
       "name": "xAIx",
       "url": "https://www.hvoyai.com/sites/apixaixme/",
@@ -4061,11 +4039,11 @@
       "supportsRefund": false,
       "supportsInvoice": false,
       "establishedDate": "",
-      "summary": "xAIx 目前 接入了 70 种模型（暂未公开具体模型清单 等），在线率数据暂缺，尚未积累足够评分。"
+      "summary": "xAIx 支持 暂未公开付款方式 付款，接入了 70 种模型，其中含 暂未公开具体模型清单，尚未积累足够评分。"
     },
     {
-      "slug": "151-super-api",
-      "rank": 151,
+      "slug": "150-super-api",
+      "rank": 150,
       "sourceRank": 386,
       "name": "Super API",
       "url": "https://www.hvoyai.com/sites/superapibuzz/",
@@ -4079,11 +4057,11 @@
       "supportsRefund": false,
       "supportsInvoice": false,
       "establishedDate": "",
-      "summary": "Super API 接入了 80 种模型，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。"
+      "summary": "Super API 目前 接入了 80 种模型（暂未公开具体模型清单 等），在线率数据暂缺，尚未积累足够评分。"
     },
     {
-      "slug": "152-ai",
-      "rank": 152,
+      "slug": "151-ai",
+      "rank": 151,
       "sourceRank": 388,
       "name": "灵枢AI",
       "url": "https://www.hvoyai.com/sites/apilingshuaicc/",
@@ -4097,11 +4075,11 @@
       "supportsRefund": false,
       "supportsInvoice": false,
       "establishedDate": "2025-12-14",
-      "summary": "灵枢AI 支持 暂未公开付款方式 付款，接入了 2 种模型，其中含 暂未公开具体模型清单，尚未积累足够评分。"
+      "summary": "灵枢AI 接入了 2 种模型，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。"
     },
     {
-      "slug": "153-modcon",
-      "rank": 153,
+      "slug": "152-modcon",
+      "rank": 152,
       "sourceRank": 421,
       "name": "ModCon",
       "url": "https://www.hvoyai.com/sites/modcontop/",
@@ -4118,11 +4096,11 @@
       "supportsRefund": true,
       "supportsInvoice": false,
       "establishedDate": "2025-11-07",
-      "summary": "上线于 2025-11-07，ModCon 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，用户评分 5 分（3 人评价）。该站支持退款。"
+      "summary": "ModCon 支持 微信、支付宝 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，用户评分 5 分（3 人评价）。该站支持退款。"
     },
     {
-      "slug": "154-tokeness",
-      "rank": 154,
+      "slug": "153-tokeness",
+      "rank": 153,
       "sourceRank": 427,
       "name": "Tokeness",
       "url": "https://www.hvoyai.com/sites/tokenesscn/",
@@ -4141,11 +4119,11 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-05-20",
-      "summary": "Tokeness 接入了 1 种模型，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款，可开发票。"
+      "summary": "上线于 2026-05-20，Tokeness 目前 接入了 1 种模型（暂未公开具体模型清单 等），在线率数据暂缺，尚未积累足够评分。该站支持退款，可开发票。"
     },
     {
-      "slug": "155-ai",
-      "rank": 155,
+      "slug": "154-ai",
+      "rank": 154,
       "sourceRank": 429,
       "name": "聚星AI",
       "url": "https://www.hvoyai.com/sites/juxingaixyz/",
@@ -4163,11 +4141,11 @@
       "supportsRefund": false,
       "supportsInvoice": false,
       "establishedDate": "",
-      "summary": "聚星AI 支持 微信、支付宝、对公转账 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，用户评分 3 分（2 人评价）。"
+      "summary": "聚星AI 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。"
     },
     {
-      "slug": "156-ai",
-      "rank": 156,
+      "slug": "155-ai",
+      "rank": 155,
       "sourceRank": 431,
       "name": "章鱼中枢AI服务平台",
       "url": "https://www.hvoyai.com/sites/zhangyuapicom/",
@@ -4181,11 +4159,11 @@
       "supportsRefund": false,
       "supportsInvoice": false,
       "establishedDate": "2026-04-07",
-      "summary": "上线于 2026-04-07，章鱼中枢AI服务平台 目前 接入了 4 种模型（暂未公开具体模型清单 等），在线率数据暂缺，尚未积累足够评分。"
+      "summary": "章鱼中枢AI服务平台 支持 暂未公开付款方式 付款，接入了 4 种模型，其中含 暂未公开具体模型清单，尚未积累足够评分。"
     },
     {
-      "slug": "157-clauqeai",
-      "rank": 157,
+      "slug": "156-clauqeai",
+      "rank": 156,
       "sourceRank": 432,
       "name": "ClauqeAI",
       "url": "https://www.hvoyai.com/sites/apiclauqeai/",
@@ -4202,11 +4180,11 @@
       "supportsRefund": true,
       "supportsInvoice": false,
       "establishedDate": "2026-04-13",
-      "summary": "ClauqeAI 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款。"
+      "summary": "上线于 2026-04-13，ClauqeAI 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，用户评分 5 分（1 人评价）。该站支持退款。"
     },
     {
-      "slug": "158-sublyx",
-      "rank": 158,
+      "slug": "157-sublyx",
+      "rank": 157,
       "sourceRank": 446,
       "name": "Sublyx",
       "url": "https://www.hvoyai.com/sites/sublyxorg/",
@@ -4223,11 +4201,11 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-05-02",
-      "summary": "Sublyx 支持 微信、支付宝 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，尚未积累足够评分。该站支持退款，可开发票。"
+      "summary": "Sublyx 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款，可开发票。"
     },
     {
-      "slug": "159-rivo",
-      "rank": 159,
+      "slug": "158-rivo",
+      "rank": 158,
       "sourceRank": 449,
       "name": "Rivo",
       "url": "https://www.hvoyai.com/sites/rivoapicom/",
@@ -4246,11 +4224,11 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-03-01",
-      "summary": "上线于 2026-03-01，Rivo 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，尚未积累足够评分。该站支持退款，可开发票。"
+      "summary": "Rivo 支持 USDT、微信、支付宝、对公转账 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，尚未积累足够评分。该站支持退款，可开发票。"
     },
     {
-      "slug": "160-worldbase-ai",
-      "rank": 160,
+      "slug": "159-worldbase-ai",
+      "rank": 159,
       "sourceRank": 459,
       "name": "WorldBase.ai",
       "url": "https://www.hvoyai.com/sites/worldbaseai/",
@@ -4266,11 +4244,11 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2025-08-30",
-      "summary": "WorldBase.ai 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款，可开发票。"
+      "summary": "上线于 2025-08-30，WorldBase.ai 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，尚未积累足够评分。该站支持退款，可开发票。"
     },
     {
-      "slug": "161-sevnx",
-      "rank": 161,
+      "slug": "160-sevnx",
+      "rank": 160,
       "sourceRank": 463,
       "name": "SevnX",
       "url": "https://www.hvoyai.com/sites/sevnxlol/",
@@ -4287,11 +4265,11 @@
       "supportsRefund": false,
       "supportsInvoice": true,
       "establishedDate": "2026-05-01",
-      "summary": "SevnX 支持 微信、支付宝 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，用户评分 5 分（5 人评价）。该站可开发票。"
+      "summary": "SevnX 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站可开发票。"
     },
     {
-      "slug": "162-site",
-      "rank": 162,
+      "slug": "161-site",
+      "rank": 161,
       "sourceRank": 467,
       "name": "浮生云算",
       "url": "https://www.hvoyai.com/sites/fushengyunsuancom/",
@@ -4307,11 +4285,11 @@
       "supportsRefund": true,
       "supportsInvoice": false,
       "establishedDate": "2026-04-11",
-      "summary": "上线于 2026-04-11，浮生云算 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，用户评分 5 分（2 人评价）。该站支持退款。"
+      "summary": "浮生云算 支持 支付宝 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，用户评分 5 分（2 人评价）。该站支持退款。"
     },
     {
-      "slug": "163-api",
-      "rank": 163,
+      "slug": "162-api",
+      "rank": 162,
       "sourceRank": 479,
       "name": "柏api",
       "url": "https://www.hvoyai.com/sites/byeapitop/",
@@ -4327,11 +4305,11 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-05-31",
-      "summary": "柏api 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款，可开发票。"
+      "summary": "上线于 2026-05-31，柏api 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，用户评分 5 分（1 人评价）。该站支持退款，可开发票。"
     },
     {
-      "slug": "164-token-nexus",
-      "rank": 164,
+      "slug": "163-token-nexus",
+      "rank": 163,
       "sourceRank": 483,
       "name": "Token Nexus",
       "url": "https://www.hvoyai.com/sites/apiaiszmom/",
@@ -4345,11 +4323,11 @@
       "supportsRefund": false,
       "supportsInvoice": false,
       "establishedDate": "",
-      "summary": "Token Nexus 支持 暂未公开付款方式 付款，接入了 33 种模型，其中含 暂未公开具体模型清单，尚未积累足够评分。"
+      "summary": "Token Nexus 接入了 33 种模型，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。"
     },
     {
-      "slug": "165-ai",
-      "rank": 165,
+      "slug": "164-ai",
+      "rank": 164,
       "sourceRank": 492,
       "name": "星之柠AI",
       "url": "https://www.hvoyai.com/sites/aixzncraftcn/",
@@ -4366,11 +4344,11 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-05-23",
-      "summary": "上线于 2026-05-23，星之柠AI 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，尚未积累足够评分。该站支持退款，可开发票。"
+      "summary": "星之柠AI 支持 微信、支付宝 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，尚未积累足够评分。该站支持退款，可开发票。"
     },
     {
-      "slug": "166-dasuapi",
-      "rank": 166,
+      "slug": "165-dasuapi",
+      "rank": 165,
       "sourceRank": 501,
       "name": "DasuApi",
       "url": "https://www.hvoyai.com/sites/dasuapicom/",
@@ -4386,11 +4364,11 @@
       "supportsRefund": true,
       "supportsInvoice": false,
       "establishedDate": "2025-06-30",
-      "summary": "DasuApi 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款。"
+      "summary": "上线于 2025-06-30，DasuApi 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，用户评分 4.833333333333333 分（6 人评价）。该站支持退款。"
     },
     {
-      "slug": "167-linkai",
-      "rank": 167,
+      "slug": "166-linkai",
+      "rank": 166,
       "sourceRank": 504,
       "name": "LinkAi",
       "url": "https://www.hvoyai.com/sites/linkaishop/",
@@ -4406,11 +4384,11 @@
       "supportsRefund": false,
       "supportsInvoice": false,
       "establishedDate": "2026-06-01",
-      "summary": "LinkAi 支持 支付宝 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，用户评分 5 分（2 人评价）。"
+      "summary": "LinkAi 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。"
     },
     {
-      "slug": "168-cavoti-api",
-      "rank": 168,
+      "slug": "167-cavoti-api",
+      "rank": 167,
       "sourceRank": 516,
       "name": "Cavoti API",
       "url": "https://www.hvoyai.com/sites/cavoticom/",
@@ -4429,11 +4407,11 @@
       "supportsRefund": false,
       "supportsInvoice": true,
       "establishedDate": "2025-11-14",
-      "summary": "上线于 2025-11-14，Cavoti API 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，尚未积累足够评分。该站可开发票。"
+      "summary": "Cavoti API 支持 USDT、微信、支付宝、信用卡 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，尚未积累足够评分。该站可开发票。"
     },
     {
-      "slug": "169-xmapi",
-      "rank": 169,
+      "slug": "168-xmapi",
+      "rank": 168,
       "sourceRank": 524,
       "name": "XMAPI",
       "url": "https://www.hvoyai.com/sites/xbhuizcom/",
@@ -4452,11 +4430,11 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-03-06",
-      "summary": "XMAPI 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款，可开发票。"
+      "summary": "上线于 2026-03-06，XMAPI 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，尚未积累足够评分。该站支持退款，可开发票。"
     },
     {
-      "slug": "170-opendev",
-      "rank": 170,
+      "slug": "169-opendev",
+      "rank": 169,
       "sourceRank": 532,
       "name": "opendev",
       "url": "https://www.hvoyai.com/sites/opendev0911com/",
@@ -4472,11 +4450,11 @@
       "supportsRefund": true,
       "supportsInvoice": false,
       "establishedDate": "2026-05-01",
-      "summary": "opendev 支持 支付宝 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，尚未积累足够评分。该站支持退款。"
+      "summary": "opendev 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款。"
     },
     {
-      "slug": "171-ccrouter",
-      "rank": 171,
+      "slug": "170-ccrouter",
+      "rank": 170,
       "sourceRank": 534,
       "name": "CCRouter",
       "url": "https://www.hvoyai.com/sites/ccrouterai/",
@@ -4490,11 +4468,11 @@
       "supportsRefund": false,
       "supportsInvoice": false,
       "establishedDate": "2026-05-15",
-      "summary": "上线于 2026-05-15，CCRouter 目前 接入了 2 种模型（暂未公开具体模型清单 等），在线率数据暂缺，尚未积累足够评分。"
+      "summary": "CCRouter 支持 暂未公开付款方式 付款，接入了 2 种模型，其中含 暂未公开具体模型清单，尚未积累足够评分。"
     },
     {
-      "slug": "172-feng-ai",
-      "rank": 172,
+      "slug": "171-feng-ai",
+      "rank": 171,
       "sourceRank": 535,
       "name": "Feng AI",
       "url": "https://www.hvoyai.com/sites/apifengcx/",
@@ -4508,11 +4486,11 @@
       "supportsRefund": false,
       "supportsInvoice": false,
       "establishedDate": "2026-03-27",
-      "summary": "Feng AI 接入了 2 种模型，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。"
+      "summary": "上线于 2026-03-27，Feng AI 目前 接入了 2 种模型（暂未公开具体模型清单 等），在线率数据暂缺，尚未积累足够评分。"
     },
     {
-      "slug": "173-bingheapi",
-      "rank": 173,
+      "slug": "172-bingheapi",
+      "rank": 172,
       "sourceRank": 536,
       "name": "BingHeAPI",
       "url": "https://www.hvoyai.com/sites/apiaibinghexyz/",
@@ -4526,11 +4504,11 @@
       "supportsRefund": false,
       "supportsInvoice": false,
       "establishedDate": "2026-06-08",
-      "summary": "BingHeAPI 支持 暂未公开付款方式 付款，接入了 1 种模型，其中含 暂未公开具体模型清单，尚未积累足够评分。"
+      "summary": "BingHeAPI 接入了 1 种模型，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。"
     },
     {
-      "slug": "174-hiyo",
-      "rank": 174,
+      "slug": "173-hiyo",
+      "rank": 173,
       "sourceRank": 542,
       "name": "Hiyo",
       "url": "https://www.hvoyai.com/sites/codexhiyotop/",
@@ -4549,11 +4527,11 @@
       "supportsRefund": true,
       "supportsInvoice": false,
       "establishedDate": "2025-08-08",
-      "summary": "上线于 2025-08-08，Hiyo 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，用户评分 3 分（2 人评价）。该站支持退款。"
+      "summary": "Hiyo 支持 USDT、微信、支付宝、信用卡 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，用户评分 3 分（2 人评价）。该站支持退款。"
     },
     {
-      "slug": "175-tieapi",
-      "rank": 175,
+      "slug": "174-tieapi",
+      "rank": 174,
       "sourceRank": 545,
       "name": "TieAPI",
       "url": "https://www.hvoyai.com/sites/tieapicom/",
@@ -4572,11 +4550,11 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-06-11",
-      "summary": "TieAPI 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款，可开发票。"
+      "summary": "上线于 2026-06-11，TieAPI 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，尚未积累足够评分。该站支持退款，可开发票。"
     },
     {
-      "slug": "176-h-s-token",
-      "rank": 176,
+      "slug": "175-h-s-token",
+      "rank": 175,
       "sourceRank": 546,
       "name": "H&SのToken食堂",
       "url": "https://www.hvoyai.com/sites/gpthslifefun/",
@@ -4590,11 +4568,11 @@
       "supportsRefund": false,
       "supportsInvoice": false,
       "establishedDate": "2026-04-24",
-      "summary": "H&SのToken食堂 支持 暂未公开付款方式 付款，接入了 1 种模型，其中含 暂未公开具体模型清单，尚未积累足够评分。"
+      "summary": "H&SのToken食堂 接入了 1 种模型，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。"
     },
     {
-      "slug": "177-api",
-      "rank": 177,
+      "slug": "176-api",
+      "rank": 176,
       "sourceRank": 553,
       "name": "二狗 API",
       "url": "https://www.hvoyai.com/sites/ergouapicom/",
@@ -4613,11 +4591,11 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-04-01",
-      "summary": "上线于 2026-04-01，二狗 API 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，用户评分 4.2 分（5 人评价）。该站支持退款，可开发票。"
+      "summary": "二狗 API 支持 微信、支付宝、对公转账、信用卡 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，用户评分 4.2 分（5 人评价）。该站支持退款，可开发票。"
     },
     {
-      "slug": "178-apex",
-      "rank": 178,
+      "slug": "177-apex",
+      "rank": 177,
       "sourceRank": 554,
       "name": "Apex",
       "url": "https://www.hvoyai.com/sites/apiuniprepworld/",
@@ -4631,11 +4609,11 @@
       "supportsRefund": false,
       "supportsInvoice": false,
       "establishedDate": "2026-04-01",
-      "summary": "Apex 接入了 5 种模型，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。"
+      "summary": "上线于 2026-04-01，Apex 目前 接入了 5 种模型（暂未公开具体模型清单 等），在线率数据暂缺，尚未积累足够评分。"
     },
     {
-      "slug": "179-guiwuli-api",
-      "rank": 179,
+      "slug": "178-guiwuli-api",
+      "rank": 178,
       "sourceRank": 556,
       "name": "Guiwuli-Api",
       "url": "https://www.hvoyai.com/sites/apihepingantop/",
@@ -4652,11 +4630,11 @@
       "supportsRefund": false,
       "supportsInvoice": false,
       "establishedDate": "2026-05-20",
-      "summary": "Guiwuli-Api 支持 微信、支付宝 付款，接入了 8 种模型，其中含 暂未公开具体模型清单，用户评分 5 分（1 人评价）。"
+      "summary": "Guiwuli-Api 接入了 8 种模型，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。"
     },
     {
-      "slug": "180-jbbtoken",
-      "rank": 180,
+      "slug": "179-jbbtoken",
+      "rank": 179,
       "sourceRank": 558,
       "name": "JBBtoken",
       "url": "https://www.hvoyai.com/sites/jbbtokencn/",
@@ -4676,11 +4654,11 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-04-01",
-      "summary": "上线于 2026-04-01，JBBtoken 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，尚未积累足够评分。该站支持退款，可开发票。"
+      "summary": "JBBtoken 支持 USDT、微信、支付宝、对公转账、信用卡 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，尚未积累足够评分。该站支持退款，可开发票。"
     },
     {
-      "slug": "181-satuoapi",
-      "rank": 181,
+      "slug": "180-satuoapi",
+      "rank": 180,
       "sourceRank": 559,
       "name": "SaTuoAPI",
       "url": "https://www.hvoyai.com/sites/satuoapionline/",
@@ -4698,11 +4676,11 @@
       "supportsRefund": false,
       "supportsInvoice": true,
       "establishedDate": "2026-03-15",
-      "summary": "SaTuoAPI 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站可开发票。"
+      "summary": "上线于 2026-03-15，SaTuoAPI 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，用户评分 5 分（1 人评价）。该站可开发票。"
     },
     {
-      "slug": "182-apiclaude",
-      "rank": 182,
+      "slug": "181-apiclaude",
+      "rank": 181,
       "sourceRank": 561,
       "name": "APIClaude",
       "url": "https://www.hvoyai.com/sites/apiclaudecc/",
@@ -4716,11 +4694,11 @@
       "supportsRefund": false,
       "supportsInvoice": false,
       "establishedDate": "2026-05-07",
-      "summary": "APIClaude 支持 暂未公开付款方式 付款，接入了 16 种模型，其中含 暂未公开具体模型清单，尚未积累足够评分。"
+      "summary": "APIClaude 接入了 16 种模型，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。"
     },
     {
-      "slug": "183-sudobug",
-      "rank": 183,
+      "slug": "182-sudobug",
+      "rank": 182,
       "sourceRank": 563,
       "name": "SudoBug",
       "url": "https://www.hvoyai.com/sites/sudobugtop/",
@@ -4737,11 +4715,11 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-04-01",
-      "summary": "上线于 2026-04-01，SudoBug 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，用户评分 5 分（1 人评价）。该站支持退款，可开发票。"
+      "summary": "SudoBug 支持 微信、支付宝 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，用户评分 5 分（1 人评价）。该站支持退款，可开发票。"
     },
     {
-      "slug": "184-sadai",
-      "rank": 184,
+      "slug": "183-sadai",
+      "rank": 183,
       "sourceRank": 573,
       "name": "SadAI",
       "url": "https://www.hvoyai.com/sites/sadaicc/",
@@ -4758,11 +4736,11 @@
       "supportsRefund": true,
       "supportsInvoice": false,
       "establishedDate": "2026-05-07",
-      "summary": "SadAI 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款。"
+      "summary": "上线于 2026-05-07，SadAI 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，用户评分 2.7142857142857144 分（7 人评价）。该站支持退款。"
     },
     {
-      "slug": "185-z-api",
-      "rank": 185,
+      "slug": "184-z-api",
+      "rank": 184,
       "sourceRank": 577,
       "name": "Z-API",
       "url": "https://www.hvoyai.com/sites/apitmlabstore/",
@@ -4778,11 +4756,11 @@
       "supportsRefund": true,
       "supportsInvoice": false,
       "establishedDate": "2026-06-17",
-      "summary": "Z-API 支持 支付宝 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，用户评分 5 分（1 人评价）。该站支持退款。"
+      "summary": "Z-API 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款。"
     },
     {
-      "slug": "186-apiporter",
-      "rank": 186,
+      "slug": "185-apiporter",
+      "rank": 185,
       "sourceRank": 581,
       "name": "Apiporter",
       "url": "https://www.hvoyai.com/sites/apiportercom/",
@@ -4799,11 +4777,11 @@
       "supportsRefund": false,
       "supportsInvoice": true,
       "establishedDate": "2026-04-25",
-      "summary": "上线于 2026-04-25，Apiporter 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，用户评分 3.6666666666666665 分（3 人评价）。该站可开发票。"
+      "summary": "Apiporter 支持 支付宝、对公转账 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，用户评分 3.6666666666666665 分（3 人评价）。该站可开发票。"
     },
     {
-      "slug": "187-suixiang",
-      "rank": 187,
+      "slug": "186-suixiang",
+      "rank": 186,
       "sourceRank": 582,
       "name": "SuiXiang",
       "url": "https://www.hvoyai.com/sites/suixiangcom/",
@@ -4819,11 +4797,11 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-05-11",
-      "summary": "SuiXiang 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款，可开发票。"
+      "summary": "上线于 2026-05-11，SuiXiang 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，用户评分 5 分（2 人评价）。该站支持退款，可开发票。"
     },
     {
-      "slug": "188-astrarelay",
-      "rank": 188,
+      "slug": "187-astrarelay",
+      "rank": 187,
       "sourceRank": 584,
       "name": "Astrarelay",
       "url": "https://www.hvoyai.com/sites/astrarelaycom/",
@@ -4839,11 +4817,11 @@
       "supportsRefund": true,
       "supportsInvoice": false,
       "establishedDate": "2026-05-08",
-      "summary": "Astrarelay 支持 微信 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，尚未积累足够评分。该站支持退款。"
+      "summary": "Astrarelay 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款。"
     },
     {
-      "slug": "189-relaynest",
-      "rank": 189,
+      "slug": "188-relaynest",
+      "rank": 188,
       "sourceRank": 586,
       "name": "RelayNest",
       "url": "https://www.hvoyai.com/sites/relaynesttop/",
@@ -4859,11 +4837,11 @@
       "supportsRefund": false,
       "supportsInvoice": false,
       "establishedDate": "2026-06-01",
-      "summary": "上线于 2026-06-01，RelayNest 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，用户评分 5 分（1 人评价）。"
+      "summary": "RelayNest 支持 支付宝 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，用户评分 5 分（1 人评价）。"
     },
     {
-      "slug": "190-constreet",
-      "rank": 190,
+      "slug": "189-constreet",
+      "rank": 189,
       "sourceRank": 587,
       "name": "Constreet",
       "url": "https://www.hvoyai.com/sites/constreetcc/",
@@ -4881,11 +4859,11 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-05-02",
-      "summary": "Constreet 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款，可开发票。"
+      "summary": "上线于 2026-05-02，Constreet 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，尚未积累足够评分。该站支持退款，可开发票。"
     },
     {
-      "slug": "191-oimi-api",
-      "rank": 191,
+      "slug": "190-oimi-api",
+      "rank": 190,
       "sourceRank": 588,
       "name": "Oimi API开放平台",
       "url": "https://www.hvoyai.com/sites/platformoimixin/",
@@ -4903,11 +4881,11 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2025-11-01",
-      "summary": "Oimi API开放平台 支持 USDT、支付宝、对公转账 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，尚未积累足够评分。该站支持退款，可开发票。"
+      "summary": "Oimi API开放平台 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款，可开发票。"
     },
     {
-      "slug": "192-portal",
-      "rank": 192,
+      "slug": "191-portal",
+      "rank": 191,
       "sourceRank": 591,
       "name": "Portal",
       "url": "https://www.hvoyai.com/sites/portal123top/",
@@ -4923,11 +4901,11 @@
       "supportsRefund": false,
       "supportsInvoice": true,
       "establishedDate": "2026-06-22",
-      "summary": "上线于 2026-06-22，Portal 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，用户评分 5 分（1 人评价）。该站可开发票。"
+      "summary": "Portal 支持 支付宝 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，用户评分 5 分（1 人评价）。该站可开发票。"
     },
     {
-      "slug": "193-apizh",
-      "rank": 193,
+      "slug": "192-apizh",
+      "rank": 192,
       "sourceRank": 592,
       "name": "Apizh",
       "url": "https://www.hvoyai.com/sites/apizhaicom/",
@@ -4944,11 +4922,11 @@
       "supportsRefund": true,
       "supportsInvoice": false,
       "establishedDate": "2026-06-04",
-      "summary": "Apizh 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款。"
+      "summary": "上线于 2026-06-04，Apizh 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，尚未积累足够评分。该站支持退款。"
     },
     {
-      "slug": "194-site",
-      "rank": 194,
+      "slug": "193-site",
+      "rank": 193,
       "sourceRank": 594,
       "name": "天枢",
       "url": "https://www.hvoyai.com/sites/tianshunet/",
@@ -4967,11 +4945,11 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2025-12-05",
-      "summary": "天枢 支持 USDT、微信、支付宝、对公转账 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，尚未积累足够评分。该站支持退款，可开发票。"
+      "summary": "天枢 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款，可开发票。"
     },
     {
-      "slug": "195-top-mall",
-      "rank": 195,
+      "slug": "194-top-mall",
+      "rank": 194,
       "sourceRank": 595,
       "name": "Top Mall",
       "url": "https://www.hvoyai.com/sites/apitopmalluk/",
@@ -4988,11 +4966,11 @@
       "supportsRefund": true,
       "supportsInvoice": false,
       "establishedDate": "2026-06-18",
-      "summary": "上线于 2026-06-18，Top Mall 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，尚未积累足够评分。该站支持退款。"
+      "summary": "Top Mall 支持 微信、支付宝 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，尚未积累足够评分。该站支持退款。"
     },
     {
-      "slug": "196-api",
-      "rank": 196,
+      "slug": "195-api",
+      "rank": 195,
       "sourceRank": 597,
       "name": "卡皮巴拉API",
       "url": "https://www.hvoyai.com/sites/kapibalaasia/",
@@ -5011,11 +4989,11 @@
       "supportsRefund": false,
       "supportsInvoice": true,
       "establishedDate": "2026-05-13",
-      "summary": "卡皮巴拉API 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站可开发票。"
+      "summary": "上线于 2026-05-13，卡皮巴拉API 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，用户评分 5 分（1 人评价）。该站可开发票。"
     },
     {
-      "slug": "197-ohlaoo",
-      "rank": 197,
+      "slug": "196-ohlaoo",
+      "rank": 196,
       "sourceRank": 599,
       "name": "ohlaoo中转",
       "url": "https://www.hvoyai.com/sites/ohlaoocom/",
@@ -5033,11 +5011,11 @@
       "supportsRefund": true,
       "supportsInvoice": true,
       "establishedDate": "2026-04-10",
-      "summary": "ohlaoo中转 支持 USDT、支付宝、信用卡 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，尚未积累足够评分。该站支持退款，可开发票。"
+      "summary": "ohlaoo中转 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款，可开发票。"
     },
     {
-      "slug": "198-ai8",
-      "rank": 198,
+      "slug": "197-ai8",
+      "rank": 197,
       "sourceRank": 604,
       "name": "AI8大模型酒吧",
       "url": "https://www.hvoyai.com/sites/ai8my/",
@@ -5054,11 +5032,11 @@
       "supportsRefund": true,
       "supportsInvoice": false,
       "establishedDate": "2026-02-14",
-      "summary": "上线于 2026-02-14，AI8大模型酒吧 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，尚未积累足够评分。该站支持退款。"
+      "summary": "AI8大模型酒吧 支持 微信、支付宝 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，尚未积累足够评分。该站支持退款。"
     },
     {
-      "slug": "199-cybertruckai",
-      "rank": 199,
+      "slug": "198-cybertruckai",
+      "rank": 198,
       "sourceRank": 605,
       "name": "CyberTruckAI",
       "url": "https://www.hvoyai.com/sites/cybertruckaitop/",
@@ -5074,11 +5052,11 @@
       "supportsRefund": false,
       "supportsInvoice": true,
       "establishedDate": "2026-04-10",
-      "summary": "CyberTruckAI 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站可开发票。"
+      "summary": "上线于 2026-04-10，CyberTruckAI 目前 接入模型数量未公开（暂未公开具体模型清单 等），在线率数据暂缺，尚未积累足够评分。该站可开发票。"
     },
     {
-      "slug": "200-onehop",
-      "rank": 200,
+      "slug": "199-onehop",
+      "rank": 199,
       "sourceRank": 608,
       "name": "onehop",
       "url": "https://www.hvoyai.com/sites/onehopai/",
@@ -5096,7 +5074,29 @@
       "supportsRefund": true,
       "supportsInvoice": false,
       "establishedDate": "2026-06-08",
-      "summary": "onehop 支持 USDT、支付宝、信用卡 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，尚未积累足够评分。该站支持退款。"
+      "summary": "onehop 接入模型数量未公开，包含 暂未公开具体模型清单 等，在线率数据暂缺，响应速度数据暂缺。该站支持退款。"
+    },
+    {
+      "slug": "200-aigatehub",
+      "rank": 200,
+      "sourceRank": 610,
+      "name": "AIGateHub",
+      "url": "https://www.hvoyai.com/sites/apivllmproxycom/",
+      "modelCount": 0,
+      "models": [],
+      "uptime": null,
+      "latencyMs": null,
+      "userRating": 5,
+      "ratingCount": 2,
+      "paymentMethods": [
+        "USDT",
+        "支付宝",
+        "对公转账"
+      ],
+      "supportsRefund": true,
+      "supportsInvoice": true,
+      "establishedDate": "2026-04-24",
+      "summary": "AIGateHub 支持 USDT、支付宝、对公转账 付款，接入模型数量未公开，其中含 暂未公开具体模型清单，用户评分 5 分（2 人评价）。该站支持退款，可开发票。"
     }
   ]
 }
