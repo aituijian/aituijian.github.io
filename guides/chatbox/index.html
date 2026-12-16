@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="content-language" content="zh-CN">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatbox 接 AI 中转站教程：自定义提供方与 CORS 排错</title>
+<meta name="description" content="Chatbox 接入第三方 AI API 中转站：自定义提供方、API Host 与路径写法、手动添加新模型，以及解决网页版 Failed to fetch 跨域报错的方法。">
+<link rel="canonical" href="https://aituijian.github.io/guides/chatbox/">
+<link rel="alternate" hreflang="zh-CN" href="https://aituijian.github.io/guides/chatbox/">
+<link rel="alternate" hreflang="x-default" href="https://aituijian.github.io/guides/chatbox/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="中转站科普">
+<meta property="og:title" content="Chatbox 接 AI 中转站教程：自定义提供方与 CORS 排错">
+<meta property="og:description" content="Chatbox 接入第三方 AI API 中转站：自定义提供方、API Host 与路径写法、手动添加新模型，以及解决网页版 Failed to fetch 跨域报错的方法。">
+<meta property="og:url" content="https://aituijian.github.io/guides/chatbox/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Chatbox 怎么接 AI 中转站", "description": "Chatbox 接入第三方 AI API 中转站：自定义提供方、API Host 与路径写法、手动添加新模型，以及解决网页版 Failed to fetch 跨域报错的方法。", "inLanguage": "zh-CN", "dateModified": "2026-12-11", "mainEntityOfPage": "https://aituijian.github.io/guides/chatbox/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "中转站科普", "item": "https://aituijian.github.io/"}, {"@type": "ListItem", "position": 2, "name": "接入与排错指南", "item": "https://aituijian.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "Chatbox 怎么接 AI 中转站", "item": "https://aituijian.github.io/guides/chatbox/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Chatbox 网页版报 Failed to fetch 或 Network Error 怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "绝大多数是浏览器 CORS 跨域被拦截，不是中转站挂了。换用 Chatbox 桌面客户端通常立刻恢复。"}}, {"@type": "Question", "name": "Chatbox 里怎么调出站点里的最新模型？", "acceptedAnswer": {"@type": "Answer", "text": "在自定义提供方设置页点“新建模型”手动填入完整模型 ID，不要等客户端内置列表更新。"}}]}]}</script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?9f8f0ae7252eb5810e75bc1a3bed33d7";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#eef1ec"/><path d="M16 40 L28 22 L36 34 L48 18" stroke="#2f6b3a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="18" r="4" fill="#2f6b3a"/></svg>
+      中转站科普
+    </a>
+    <nav class="main-nav">
+      <a href="/#what-is">科普</a>
+      <a href="/guides/">接入指南</a>
+      <a href="/stations/">中转站推荐榜</a>
+      <a href="/#faq">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="container">
+      <p class="updated">接入与排错指南 · 更新于 2026-12-11</p>
+      <h1>Chatbox 怎么接 AI 中转站</h1>
+      <p>配好自定义提供方与模型 ID，并避开网页版 CORS 跨域拦截。</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <nav class="toc" aria-label="页面目录">
+      <h2>目录</h2>
+      <ol><li><a href="#steps">Chatbox 配置自定义中转站步骤</a></li><li><a href="#check">桌面端与网页版差异</a></li><li><a href="#tips">多线路管理建议</a></li></ol>
+    </nav>
+
+    <article>
+      <section id="steps">
+        <h2>Chatbox 配置自定义中转站步骤</h2>
+
+        <ol>
+          <li>打开 Chatbox → 左下角 <strong>设置 → 模型提供方</strong>。</li>
+          <li>选择 <strong>添加自定义提供方</strong>（或直接选 OpenAI API），API 模式选 <code>OpenAI API 兼容</code>（如果接原生 Claude 线路，选 <code>Claude API</code>）。</li>
+          <li>填写 <strong>API 域名（API Host）</strong>：通常填 <code>https://你的站点/v1</code>（部分旧版 Chatbox 填 <code>https://你的站点</code> 并由 API 路径栏补 <code>/v1/chat/completions</code>，注意查看界面给出的完整 URL 预览）。</li>
+          <li>粘贴 <strong>API 密钥</strong>，在模型列表里添加中转站支持的模型 ID 后保存。</li>
+        </ol>
+      </section>
+      <section id="check">
+        <h2>桌面端与网页版差异</h2>
+
+        <p><strong>网页版 Chatbox 受浏览器 CORS 跨域限制</strong>：如果中转站没有返回 <code>Access-Control-Allow-Origin</code> 响应头，网页版会直接报 <code>Failed to fetch</code>。使用桌面客户端（macOS / Windows / Linux）或移动端 App 可彻底绕开浏览器跨域问题。</p>
+      </section>
+      <section id="tips">
+        <h2>多线路管理建议</h2>
+
+        <p>建议在 Chatbox 中把主力中转站和备用中转站建为两个独立的自定义提供方，不要把新 Key 覆盖旧配置；某条线路晚高峰超时时，直接在对话顶部切换模型即可无缝续写。</p>
+      </section>
+
+      <section id="faq">
+        <h2>常见问题</h2>
+        <details class="faq-item"><summary>Chatbox 网页版报 Failed to fetch 或 Network Error 怎么办？</summary><p>绝大多数是浏览器 CORS 跨域被拦截，不是中转站挂了。换用 Chatbox 桌面客户端通常立刻恢复。</p></details>        <details class="faq-item"><summary>Chatbox 里怎么调出站点里的最新模型？</summary><p>在自定义提供方设置页点“新建模型”手动填入完整模型 ID，不要等客户端内置列表更新。</p></details>
+      </section>
+
+      <section id="next">
+        <h2>接下来看什么</h2>
+        <div class="cta-row"><a class="btn btn-outline" href="/guides/cherry-studio/">Cherry Studio 接入</a><a class="btn btn-outline" href="/guides/base-url/">Base URL 规范</a><a class="btn btn-outline" href="/guides/error-401/">401 排查</a></div>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>&copy; 2026 中转站科普 · 内容仅供参考，不构成任何担保或推荐</span>
+    <span><a href="/guides/">接入与排错指南</a> · <a href="/stations/">中转站推荐榜</a></span>
+  </div>
+</footer>
+</body>
+</html>

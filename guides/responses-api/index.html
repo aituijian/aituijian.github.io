@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="content-language" content="zh-CN">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responses API 与 Chat Completions 区别与切换指南</title>
+<meta name="description" content="对比 OpenAI Responses API（/v1/responses）与 Chat Completions（/v1/chat/completions）在 AI 中转站里的兼容差异，附一条 curl 检测方法与报错处理。">
+<link rel="canonical" href="https://aituijian.github.io/guides/responses-api/">
+<link rel="alternate" hreflang="zh-CN" href="https://aituijian.github.io/guides/responses-api/">
+<link rel="alternate" hreflang="x-default" href="https://aituijian.github.io/guides/responses-api/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="中转站科普">
+<meta property="og:title" content="Responses API 与 Chat Completions 区别与切换指南">
+<meta property="og:description" content="对比 OpenAI Responses API（/v1/responses）与 Chat Completions（/v1/chat/completions）在 AI 中转站里的兼容差异，附一条 curl 检测方法与报错处理。">
+<meta property="og:url" content="https://aituijian.github.io/guides/responses-api/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Responses API 与 Chat Completions 怎么选", "description": "对比 OpenAI Responses API（/v1/responses）与 Chat Completions（/v1/chat/completions）在 AI 中转站里的兼容差异，附一条 curl 检测方法与报错处理。", "inLanguage": "zh-CN", "dateModified": "2026-12-11", "mainEntityOfPage": "https://aituijian.github.io/guides/responses-api/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "中转站科普", "item": "https://aituijian.github.io/"}, {"@type": "ListItem", "position": 2, "name": "接入与排错指南", "item": "https://aituijian.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "Responses API 与 Chat Completions 怎么选", "item": "https://aituijian.github.io/guides/responses-api/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "我的 Python 脚本该用 Responses API 还是 Chat Completions？", "acceptedAnswer": {"@type": "Answer", "text": "如果只需要跨多家模型（GPT/Claude/DeepSeek/GLM）统一调用中转站，Chat Completions 兼容性最好；只有在必须用 Codex 或特定新模型参数时再切到 Responses API。"}}, {"@type": "Question", "name": "同一个中转站，为什么有的分组支持 Responses 有的不支持？", "acceptedAnswer": {"@type": "Answer", "text": "不同分组对应不同上游渠道和转换规则，部分老渠道只映射了 /v1/chat/completions。按 curl 实测结果选分组即可。"}}]}]}</script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?9f8f0ae7252eb5810e75bc1a3bed33d7";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#eef1ec"/><path d="M16 40 L28 22 L36 34 L48 18" stroke="#2f6b3a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="18" r="4" fill="#2f6b3a"/></svg>
+      中转站科普
+    </a>
+    <nav class="main-nav">
+      <a href="/#what-is">科普</a>
+      <a href="/guides/">接入指南</a>
+      <a href="/stations/">中转站推荐榜</a>
+      <a href="/#faq">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="container">
+      <p class="updated">接入与排错指南 · 更新于 2026-12-11</p>
+      <h1>Responses API 与 Chat Completions 怎么选</h1>
+      <p>新客户端常因默认走 /v1/responses 在老中转站报 404。先用一条 curl 测通，再决定开哪套接口。</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <nav class="toc" aria-label="页面目录">
+      <h2>目录</h2>
+      <ol><li><a href="#diff">Responses API 与 Chat Completions 有什么区别</a></li><li><a href="#errors">接中转站时的常见兼容报错</a></li><li><a href="#test">一条 curl 测站点支不支持 Responses API</a></li></ol>
+    </nav>
+
+    <article>
+      <section id="diff">
+        <h2>Responses API 与 Chat Completions 有什么区别</h2>
+
+        <p>OpenAI 生态目前并存两套请求端点，新客户端（如 Codex CLI 与新版 SDK）越来越倾向使用 Responses API：</p>
+        <table>
+          <thead><tr><th>对比维度</th><th>Chat Completions（传统）</th><th>Responses API（新版）</th></tr></thead>
+          <tbody>
+            <tr><td>请求路径</td><td><code>/v1/chat/completions</code></td><td><code>/v1/responses</code></td></tr>
+            <tr><td>输入字段</td><td><code>messages: [...]</code></td><td><code>input: "..."</code> 或结构化 items</td></tr>
+            <tr><td>中转站覆盖度</td><td>几乎 100% 支持</td><td>仅较新版本网关及指定分组支持</td></tr>
+            <tr><td>主要场景</td><td>聊天客户端、通用脚本、绝大多数多模型路由</td><td>Codex CLI、新版 GPT 推理与内置工具链路</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="errors">
+        <h2>接中转站时的常见兼容报错</h2>
+
+        <ul>
+          <li><strong>404 Not Found（<code>/v1/responses</code>）</strong>：站点尚未升级网关或未开启 Responses 转发。</li>
+          <li><strong>400 Unsupported parameter</strong>：把 <code>max_tokens</code> 传给了要求 <code>max_output_tokens</code> 的接口，或把 <code>reasoning.effort</code> 传给了老兼容层。</li>
+        </ul>
+      </section>
+      <section id="test">
+        <h2>一条 curl 测站点支不支持 Responses API</h2>
+
+        <pre><code>curl https://你的站点/v1/responses \
+  -H "Authorization: Bearer 你的Key" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"站点模型ID","input":"回复 ok 两个字母"}'</code></pre>
+        <p>返回 200 说明支持原生 Responses；若返回 404/501，在客户端设置中切回 <code>Chat Completions</code>，或更换支持 Responses 的分组。</p>
+      </section>
+
+      <section id="faq">
+        <h2>常见问题</h2>
+        <details class="faq-item"><summary>我的 Python 脚本该用 Responses API 还是 Chat Completions？</summary><p>如果只需要跨多家模型（GPT/Claude/DeepSeek/GLM）统一调用中转站，Chat Completions 兼容性最好；只有在必须用 Codex 或特定新模型参数时再切到 Responses API。</p></details>        <details class="faq-item"><summary>同一个中转站，为什么有的分组支持 Responses 有的不支持？</summary><p>不同分组对应不同上游渠道和转换规则，部分老渠道只映射了 /v1/chat/completions。按 curl 实测结果选分组即可。</p></details>
+      </section>
+
+      <section id="next">
+        <h2>接下来看什么</h2>
+        <div class="cta-row"><a class="btn btn-outline" href="/guides/codex/">Codex wire_api 配置</a><a class="btn btn-outline" href="/guides/base-url/">Base URL 规范</a><a class="btn btn-outline" href="/guides/errors/">报错排查总表</a></div>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>&copy; 2026 中转站科普 · 内容仅供参考，不构成任何担保或推荐</span>
+    <span><a href="/guides/">接入与排错指南</a> · <a href="/stations/">中转站推荐榜</a></span>
+  </div>
+</footer>
+</body>
+</html>

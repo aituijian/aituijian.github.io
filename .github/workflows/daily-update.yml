@@ -1,0 +1,73 @@
+name: Daily data update
+
+on:
+  schedule:
+    - cron: "5 1,5,9,13 * * *" # 09:05, 13:05, 17:05, 21:05 Asia/Shanghai
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions: {}
+
+concurrency:
+  group: daily-data-refresh
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main' && github.repository == 'aituijian/aituijian.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Check downloads and publication boundaries
+        run: python3 -m unittest discover -s scripts -p "test_*.py"
+
+      - name: Fetch latest source data
+        env:
+          EXPORT_DATA_API_KEY: ${{ secrets.EXPORT_DATA_API_KEY }}
+        run: python3 scripts/fetch_source.py
+
+      - name: Build and verify the allowlisted dist tree
+        run: python3 scripts/build_pages.py
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+          include-hidden-files: true
+
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Notify IndexNow from the deployed sitemap
+        continue-on-error: true
+        run: python3 scripts/submit_indexnow.py

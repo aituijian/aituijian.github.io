@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="content-language" content="zh-CN">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中转站报错排查表：401/403/404/429/529 快速定位</title>
+<meta name="description" content="按 HTTP 状态码定位 AI API 中转站报错：401 查密钥与鉴权，404 查 Base URL 与模型 ID，429 查限流余额，502/529 查上游超时过载。">
+<link rel="canonical" href="https://aituijian.github.io/guides/errors/">
+<link rel="alternate" hreflang="zh-CN" href="https://aituijian.github.io/guides/errors/">
+<link rel="alternate" hreflang="x-default" href="https://aituijian.github.io/guides/errors/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="中转站科普">
+<meta property="og:title" content="中转站报错排查表：401/403/404/429/529 快速定位">
+<meta property="og:description" content="按 HTTP 状态码定位 AI API 中转站报错：401 查密钥与鉴权，404 查 Base URL 与模型 ID，429 查限流余额，502/529 查上游超时过载。">
+<meta property="og:url" content="https://aituijian.github.io/guides/errors/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "中转站常见报错排查总表", "description": "按 HTTP 状态码定位 AI API 中转站报错：401 查密钥与鉴权，404 查 Base URL 与模型 ID，429 查限流余额，502/529 查上游超时过载。", "inLanguage": "zh-CN", "dateModified": "2026-12-11", "mainEntityOfPage": "https://aituijian.github.io/guides/errors/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "中转站科普", "item": "https://aituijian.github.io/"}, {"@type": "ListItem", "position": 2, "name": "接入与排错指南", "item": "https://aituijian.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "中转站常见报错排查总表", "item": "https://aituijian.github.io/guides/errors/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "401 和 403 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "401 表示身份验证失败（Key 本身无效、格式错或被禁用）；403 表示认出了你的 Key，但当前分组没有调用该模型或该客户端的权限。"}}, {"@type": "Question", "name": "网页后台能打开，为什么 API 请求一直超时？", "acceptedAnswer": {"@type": "Answer", "text": "面板和 API 网关常部署在不同节点或不同域名。用 curl -v 直接测试 API 域名，确认是否被本地代理或 DNS 污染。"}}]}]}</script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?9f8f0ae7252eb5810e75bc1a3bed33d7";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#eef1ec"/><path d="M16 40 L28 22 L36 34 L48 18" stroke="#2f6b3a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="18" r="4" fill="#2f6b3a"/></svg>
+      中转站科普
+    </a>
+    <nav class="main-nav">
+      <a href="/#what-is">科普</a>
+      <a href="/guides/">接入指南</a>
+      <a href="/stations/">中转站推荐榜</a>
+      <a href="/#faq">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="container">
+      <p class="updated">接入与排错指南 · 更新于 2026-12-11</p>
+      <h1>中转站常见报错排查总表</h1>
+      <p>客户端提示往往只有一句“请求失败”。先看底层 HTTP 状态码，按这张表三步定位原因。</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <nav class="toc" aria-label="页面目录">
+      <h2>目录</h2>
+      <ol><li><a href="#order">三步缩小排查范围</a></li><li><a href="#codes">按 HTTP 状态码快速对照</a></li><li><a href="#tips">排查时避免二次踩坑</a></li></ol>
+    </nav>
+
+    <article>
+      <section id="order">
+        <h2>三步缩小排查范围</h2>
+
+        <ol>
+          <li><strong>先测 curl 能不能通</strong>：curl 返回 200 说明站点正常，问题在客户端配置。</li>
+          <li><strong>换一个最常见模型复测</strong>：如果只有某个旗舰模型报错，说明是单条渠道或分组权限问题。</li>
+          <li><strong>保留 Request ID 与完整 JSON 错误体</strong>：去掉 Key 后再发给客服，能最快定位日志。</li>
+        </ol>
+      </section>
+      <section id="codes">
+        <h2>按 HTTP 状态码快速对照</h2>
+<table><thead><tr><th>状态码</th><th>常见原因</th><th>验证动作</th><th>深入排查</th></tr></thead><tbody><tr><td><code>401</code></td><td>密钥无效、格式不对、分组被停用或余额用尽</td><td>用 curl 核对 Bearer / x-api-key 请求头与后台余额</td><td><a href="/guides/error-401/">看 401 详细排查 →</a></td></tr><tr><td><code>403</code></td><td>密钥分组不含该模型，或触发 IP / UA 拦截</td><td>核对后台令牌绑定的分组权限与客户端限制</td><td>切换到有该模型权限的分组或新 Key</td></tr><tr><td><code>404</code></td><td>Base URL 多/少 /v1，或模型 ID 不在目录内</td><td>对照站点模型列表逐字核对路径与模型名</td><td><a href="/guides/base-url/">看 Base URL 对照 →</a></td></tr><tr><td><code>400</code></td><td>参数不兼容、上下文超限或接口协议选错</td><td>最小请求体二分排除；检查 Responses vs Chat</td><td><a href="/guides/context-length/">上下文超限</a> / <a href="/guides/responses-api/">接口协议</a></td></tr><tr><td><code>429</code></td><td>RPM/TPM 并发超限、余额不足或上游号池排队</td><td>查看返回头 Retry-After 并把并发降到 1 复测</td><td><a href="/guides/error-429/">看 429 详细方案 →</a></td></tr><tr><td><code>502 / 504 / 529</code></td><td>网关超时、上游模型过载或线路波动</td><td>换模型或换时段复测，保存 Request ID</td><td><a href="/guides/error-529/">看 502/529 应对 →</a></td></tr></tbody></table>
+      </section>
+      <section id="tips">
+        <h2>排查时避免二次踩坑</h2>
+
+        <ul>
+          <li>不要把带 <code>Authorization: Bearer sk-...</code> 的完整 curl 日志贴到公开群或 Issue 里。</li>
+          <li>报错时客户端自动高频重试可能触发风控或重复扣费，排查前先关掉自动重试。</li>
+          <li>先用最小额度把日常工作流跑通，再决定是否加值。</li>
+        </ul>
+      </section>
+
+      <section id="faq">
+        <h2>常见问题</h2>
+        <details class="faq-item"><summary>401 和 403 有什么区别？</summary><p>401 表示身份验证失败（Key 本身无效、格式错或被禁用）；403 表示认出了你的 Key，但当前分组没有调用该模型或该客户端的权限。</p></details>        <details class="faq-item"><summary>网页后台能打开，为什么 API 请求一直超时？</summary><p>面板和 API 网关常部署在不同节点或不同域名。用 curl -v 直接测试 API 域名，确认是否被本地代理或 DNS 污染。</p></details>
+      </section>
+
+      <section id="next">
+        <h2>接下来看什么</h2>
+        <div class="cta-row"><a class="btn btn-outline" href="/guides/error-401/">401 详细排查</a><a class="btn btn-outline" href="/guides/error-429/">429 限流解决</a><a class="btn btn-outline" href="/guides/error-529/">502/529 超时处理</a></div>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>&copy; 2026 中转站科普 · 内容仅供参考，不构成任何担保或推荐</span>
+    <span><a href="/guides/">接入与排错指南</a> · <a href="/stations/">中转站推荐榜</a></span>
+  </div>
+</footer>
+</body>
+</html>

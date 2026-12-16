@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="content-language" content="zh-CN">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中转站报 502/504/529 超时过载怎么办？原因与应对</title>
+<meta name="description" content="解析 AI API 中转站 502 网关错误、504/524 超时与 529 上游过载的原因，提供开启流式输出保活、拆任务与双线路容灾的实操应对步骤。">
+<link rel="canonical" href="https://aituijian.github.io/guides/error-529/">
+<link rel="alternate" hreflang="zh-CN" href="https://aituijian.github.io/guides/error-529/">
+<link rel="alternate" hreflang="x-default" href="https://aituijian.github.io/guides/error-529/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="中转站科普">
+<meta property="og:title" content="中转站报 502/504/529 超时过载怎么办？原因与应对">
+<meta property="og:description" content="解析 AI API 中转站 502 网关错误、504/524 超时与 529 上游过载的原因，提供开启流式输出保活、拆任务与双线路容灾的实操应对步骤。">
+<meta property="og:url" content="https://aituijian.github.io/guides/error-529/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "中转站报 502 / 504 / 529 怎么办", "description": "解析 AI API 中转站 502 网关错误、504/524 超时与 529 上游过载的原因，提供开启流式输出保活、拆任务与双线路容灾的实操应对步骤。", "inLanguage": "zh-CN", "dateModified": "2026-12-11", "mainEntityOfPage": "https://aituijian.github.io/guides/error-529/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "中转站科普", "item": "https://aituijian.github.io/"}, {"@type": "ListItem", "position": 2, "name": "接入与排错指南", "item": "https://aituijian.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "中转站报 502 / 504 / 529 怎么办", "item": "https://aituijian.github.io/guides/error-529/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么一跑深度思考模型就容易 504 或 524 超时？", "acceptedAnswer": {"@type": "Answer", "text": "思考模型在输出正文前会先思考几十秒甚至上百秒，期间如果没有流式心跳包返回，Cloudflare 等 CDN 会直接掐断连接。务必开启 stream 模式并缩短单次输入规模。"}}, {"@type": "Question", "name": "断流只输出了一半，中转站会扣费吗？", "acceptedAnswer": {"@type": "Answer", "text": "部分网关按已生成的 Token 计费，也有网关在超时异常时免扣。可以在后台日志中查看该条 Request ID 的实际扣费状态。"}}]}]}</script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?9f8f0ae7252eb5810e75bc1a3bed33d7";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#eef1ec"/><path d="M16 40 L28 22 L36 34 L48 18" stroke="#2f6b3a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="18" r="4" fill="#2f6b3a"/></svg>
+      中转站科普
+    </a>
+    <nav class="main-nav">
+      <a href="/#what-is">科普</a>
+      <a href="/guides/">接入指南</a>
+      <a href="/stations/">中转站推荐榜</a>
+      <a href="/#faq">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="container">
+      <p class="updated">接入与排错指南 · 更新于 2026-12-11</p>
+      <h1>中转站报 502 / 504 / 529 怎么办</h1>
+      <p>这类 5xx 报错几乎都不是你的 Key 问题。先开流式输出防超时，再用备用分组绕开拥堵节点。</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <nav class="toc" aria-label="页面目录">
+      <h2>目录</h2>
+      <ol><li><a href="#meaning">500 / 502 / 504 / 529 分别代表什么</a></li><li><a href="#fix">客户端立刻能做的 4 个调整</a></li><li><a href="#record">反馈客服时提供什么信息最有效</a></li></ol>
+    </nav>
+
+    <article>
+      <section id="meaning">
+        <h2>500 / 502 / 504 / 529 分别代表什么</h2>
+
+        <ul>
+          <li><strong>502 Bad Gateway</strong>：中转网关连不上上游服务器，或上游节点突然断开连接。</li>
+          <li><strong>504 Gateway Timeout</strong>：推理耗时过长（例如超长思考模型或大上下文未开启流式输出），超过了 CDN（如 Cloudflare 默认 100 秒）或网关超时时间。</li>
+          <li><strong>529 Overloaded</strong>：常见于 Anthropic 上游，表示官方算力或上游池瞬时过载。</li>
+          <li><strong>500 Internal Server Error</strong>：网关程序异常或上游未知错误。</li>
+        </ul>
+      </section>
+      <section id="fix">
+        <h2>客户端立刻能做的 4 个调整</h2>
+
+        <ol>
+          <li><strong>务必开启流式输出（<code>stream: true</code>）</strong>：非流式请求必须等整段回答生成完才返回首字节，超过 60–100 秒极易触发 Cloudflare 504/524 超时；开启流式后只要首字返回就能保活连接。</li>
+          <li><strong>适当调小 <code>max_tokens</code> 或拆分长任务</strong>：一次让模型输出上万字代码，断流概率会陡增。</li>
+          <li><strong>切换同站点其他分组或备用线路</strong>：502/529 多为上游线路波动，同一站点换一个分组往往立刻恢复。</li>
+          <li><strong>检查本地代理节点</strong>：如果只有你一个人 502/超时，切换或关闭本地梯子再试直连。</li>
+        </ol>
+      </section>
+      <section id="record">
+        <h2>反馈客服时提供什么信息最有效</h2>
+
+        <p>截图或复制三项信息（隐藏 Key）：<strong>精确发生时间、调用的模型 ID 与分组名、响应头里的 <code>x-request-id</code></strong>。同时核对后台日志，确认断流或 502 请求是否误扣了费用。</p>
+      </section>
+
+      <section id="faq">
+        <h2>常见问题</h2>
+        <details class="faq-item"><summary>为什么一跑深度思考模型就容易 504 或 524 超时？</summary><p>思考模型在输出正文前会先思考几十秒甚至上百秒，期间如果没有流式心跳包返回，Cloudflare 等 CDN 会直接掐断连接。务必开启 stream 模式并缩短单次输入规模。</p></details>        <details class="faq-item"><summary>断流只输出了一半，中转站会扣费吗？</summary><p>部分网关按已生成的 Token 计费，也有网关在超时异常时免扣。可以在后台日志中查看该条 Request ID 的实际扣费状态。</p></details>
+      </section>
+
+      <section id="next">
+        <h2>接下来看什么</h2>
+        <div class="cta-row"><a class="btn btn-outline" href="/guides/error-429/">429 限流解决</a><a class="btn btn-outline" href="/guides/errors/">报错排查总表</a><a class="btn btn-outline" href="/guides/verify-model/">检测是否降智</a></div>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>&copy; 2026 中转站科普 · 内容仅供参考，不构成任何担保或推荐</span>
+    <span><a href="/guides/">接入与排错指南</a> · <a href="/stations/">中转站推荐榜</a></span>
+  </div>
+</footer>
+</body>
+</html>
